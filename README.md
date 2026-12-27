@@ -23,6 +23,16 @@
 </table>
 </div>
 
+[![CI](https://github.com/savytskyi/corebase/actions/workflows/ci.yml/badge.svg)](https://github.com/savytskyi/corebase/actions/workflows/ci.yml)
+![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
+![Koa](https://img.shields.io/badge/Koa-33333D?logo=koa&logoColor=white)
+![Ember.js](https://img.shields.io/badge/Ember.js-E04E39?logo=emberdotjs&logoColor=white)
+![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?logo=redis&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+[![AGPL-3.0 License](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
+
 ## About Corebase
 
 Corebase is a self-hosted platform for barbershops, beauty salons, spas and other appointment-based businesses. It combines a management dashboard, public booking pages, an embeddable booking widget and a white-label mobile application for iOS and Android, backed by a shared API.
