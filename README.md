@@ -1,6 +1,7 @@
 <div align="center">
   <img src="docs/assets/corebase-app-icon.svg" alt="Corebase" width="80">
   <h1>Corebase</h1>
+  <img src="docs/assets/barbershop/barbershop.gif" alt="Corebase. Big tech for little shops. For free. Animated pixel-art barbershop with customers waiting, getting haircuts, and paying." width="640">
   <p><strong>Open-source booking and business management platform</strong></p>
   <p>
     <a href="#product-tour">Product tour</a> ·
@@ -9,18 +10,6 @@
     <a href="#development">Development</a>
   </p>
   <br>
-<table>
-  <tr>
-    <td align="center" valign="top" width="76.5%">
-      <a href="docs/assets/bookings-dashboard.webp"><img src="docs/assets/bookings-dashboard.webp" alt="Seven appointments at three Juniper Studio locations in the web dashboard" width="100%"></a><br>
-      <sub style="color: #818995"><em>Owner dashboard · Bookings</em></sub>
-    </td>
-    <td align="center" valign="top" width="23.5%">
-      <a href="docs/assets/mobile-home.webp"><img src="docs/assets/mobile-home.webp" alt="Juniper Studio services and specialists in the mobile app" width="100%"></a><br>
-      <sub style="color: #818995"><em>Mobile app · Home</em></sub>
-    </td>
-  </tr>
-</table>
 </div>
 
 [![CI](https://github.com/savytskyi/corebase/actions/workflows/ci.yml/badge.svg)](https://github.com/savytskyi/corebase/actions/workflows/ci.yml)
@@ -36,6 +25,19 @@
 ## About Corebase
 
 Corebase is a self-hosted platform for barbershops, beauty salons, spas and other appointment-based businesses. It combines a management dashboard, public booking pages, an embeddable booking widget and a white-label mobile application for iOS and Android, backed by a shared API.
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="76.5%">
+      <a href="docs/assets/bookings-dashboard.webp"><img src="docs/assets/bookings-dashboard.webp" alt="Seven appointments at three Juniper Studio locations in the web dashboard" width="100%"></a><br>
+      <sub style="color: #818995"><em>Owner dashboard · Bookings</em></sub>
+    </td>
+    <td align="center" valign="top" width="23.5%">
+      <a href="docs/assets/mobile-home.webp"><img src="docs/assets/mobile-home.webp" alt="Juniper Studio services and specialists in the mobile app" width="100%"></a><br>
+      <sub style="color: #818995"><em>Mobile app · Home</em></sub>
+    </td>
+  </tr>
+</table>
 
 ## Product tour
 
