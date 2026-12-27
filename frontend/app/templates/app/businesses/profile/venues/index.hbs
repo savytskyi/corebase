@@ -1,0 +1,65 @@
+{{page-title "Venues List"}}
+
+<div class="row">
+  <div class="col-12 mb-4">
+    <div class="card rounded-12 shadow-dark-80">
+      <div class="d-flex align-items-center px-4 py-3">
+        <h6 class="card-header-title mb-0">YOUR VENUES</h6>
+        <div class="ms-auto">
+          {{#if this.currentBusiness.isAdminOrAbove}}
+            <LinkTo class="btn btn-primary brand-bg-color" @route="app.businesses.profile.venues.create">
+              Create
+            </LinkTo>
+          {{/if}}
+        </div>
+      </div>
+      <div class="table-responsive mb-0">
+        {{#if this.sortedObjects}}
+          <table class="table card-table table-nowrap font-10pt">
+
+            <thead>
+            <tr>
+              <th class="user-photo-table-header">Name</th>
+              <th>Address</th>
+              <th>City</th>
+              <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            {{#each this.sortedObjects key="id" as |obj|}}
+              <tr class="clickable-row">
+                <td class="clickable-table-row">
+<LinkTo class="row-link stretched-link" @route="app.businesses.profile.venues.details.profile" @model={{obj.id}}>
+{{#if obj.imageUrl}}
+                    <img alt="" role="none" class="user-photo-list" src={{obj.imageUrl}}/>
+                  {{else}}
+                    <span class="user-photo-list-empty"></span>
+                  {{/if}}
+                  <span class="user-photo-text">
+                    {{obj.displayName}}
+                  </span>
+</LinkTo>
+</td>
+                <td class="clickable-table-row secondary-info"><FaIcon @icon="location-dot"/> {{obj.address1}}</td>
+                <td class="clickable-table-row secondary-info">{{obj.city}}</td>
+                <td class="secondary-info">
+                  <button type="button" class="link-button font-10pt secondary-info row-action" aria-label="Remove" {{on "click" (fn this.removeRecord obj)}}>
+                    <FaIcon @icon="trash"/>
+                  </button>
+                </td>
+              </tr>
+            {{/each}}
+            </tbody>
+          </table>
+
+        {{else}}
+          <EmptyList::Placeholder
+            @message="No venues created yet. You can easily create one, just press the + button."
+            @createNewRoute="app.businesses.profile.admins.create"/>
+        {{/if}}
+
+        {{outlet}}
+      </div>
+    </div>
+  </div>
+</div>

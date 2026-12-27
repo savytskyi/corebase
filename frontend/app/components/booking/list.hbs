@@ -1,0 +1,160 @@
+<div class="bg-gray-100" {{did-update this.open @business.id @venueId @employeeId @customerId}}>
+  <div class="row">
+    <div class="col-12 mb-4">
+      <div class="card rounded-12 shadow-dark-80">
+        <div class="card-body px-3 px-md-4">
+
+          <div class="d-flex align-items-center border-bottom border-gray-200 pb-3 mb-2">
+            {{#if @showTitle}}
+              <h6 class="card-header-title mb-0">{{@showTitle}}</h6>
+            {{/if}}
+
+              {{#if this.filter.date}}
+                <span class="badge badge-secondary small mx-2">
+                  {{moment-format this.filter.date 'MMM DD, YYYY'}}
+                </span>
+              {{/if}}
+            <div class="ms-auto">
+
+              <Dates::DatePopover class="btn btn-primary brand-bg-color" @date={{this.filter.date}} @onSelect={{fn this.setFilter "date"}}>
+                Show Calendar
+              </Dates::DatePopover>
+
+              <LinkTo class="btn btn-primary brand-bg-color" @route="app.businesses.profile.bookings.create">
+                Create Booking
+              </LinkTo>
+            </div>
+          </div>
+
+          <div class="table-responsive mb-0">
+            {{#if this.isEmpty}}
+              <EmptyList::Placeholder @message="No bookings so far."
+                                      @createNewRoute="app.businesses.profile.bookings.create"/>
+            {{else if this.isLoaded}}
+              <table class="table card-table table-nowrap font-10pt">
+                <thead>
+                <tr>
+
+                  {{#if @showPayments}}
+                    <th class="clickable-table-row">
+                      Payment
+                    </th>
+                  {{/if}}
+                  {{#if @showVenues}}
+                    <Lists::SortHeader @key="venue" @sortKey={{this.sortKey}} @isReversed={{this.isReversed}} @onSort={{this.sort}}>Venue</Lists::SortHeader>
+                  {{/if}}
+
+                  {{#if @showServices}}
+                    <Lists::SortHeader @key="service" @sortKey={{this.sortKey}} @isReversed={{this.isReversed}} @onSort={{this.sort}}>Service</Lists::SortHeader>
+                  {{/if}}
+
+                  {{#if @showEmployees}}
+                    <Lists::SortHeader @key="employee" @sortKey={{this.sortKey}} @isReversed={{this.isReversed}} @onSort={{this.sort}}>Employee</Lists::SortHeader>
+                  {{/if}}
+
+                  {{#if @showCustomers}}
+                    <Lists::SortHeader @key="customer" @sortKey={{this.sortKey}} @isReversed={{this.isReversed}} @onSort={{this.sort}}>Customer</Lists::SortHeader>
+                  {{/if}}
+
+                  {{#if @showComments}}
+                    <th>Comments</th>
+                  {{/if}}
+
+                  {{#if @showStartDate}}
+                    <Lists::SortHeader @key="date" @sortKey={{this.sortKey}} @isReversed={{this.isReversed}} @onSort={{this.sort}}>Start</Lists::SortHeader>
+                  {{/if}}
+
+                  {{#if @showEndDate}}
+                    <th>Finish</th>
+                  {{/if}}
+
+                  {{#if @showFullDate}}
+                    <Lists::SortHeader @key="date" @sortKey={{this.sortKey}} @isReversed={{this.isReversed}} @onSort={{this.sort}}>Date</Lists::SortHeader>
+                  {{/if}}
+
+                  {{#if @showRemove}}
+                    <td></td>
+                  {{/if}}
+                </tr>
+                <tr>
+                  {{#if @showPayments}}
+                    <Lists::FilterHeader @options={{this.availablePaymentTypes}} @selected={{this.filter.payment}} @onChange={{fn this.setFilter "payment"}} />
+                  {{/if}}
+                  {{#if @showVenues}}
+                    <Lists::FilterHeader @options={{this.venues}} @selected={{this.filter.venue}} @labelKey="displayName" @onChange={{fn this.setFilter "venue"}} />
+                  {{/if}}
+
+                  {{#if @showServices}}
+                    <Lists::FilterHeader @options={{this.services}} @selected={{this.filter.service}} @labelKey="displayName" @onChange={{fn this.setFilter "service"}} />
+                  {{/if}}
+
+                  {{#if @showEmployees}}
+                    <Lists::FilterHeader @options={{this.availableEmployees}} @selected={{this.filter.employee}} @labelKey="fullName" @onChange={{fn this.setFilter "employee"}} />
+                  {{/if}}
+
+                  {{#if @showCustomers}}
+                    <Lists::FilterHeader @options={{this.customers}} @search={{this.searchCustomers}} @selected={{this.filter.customer}} @labelKey="fullName" @onChange={{fn this.setFilter "customer"}} />
+                  {{/if}}
+
+                  {{#if @showComments}}
+                    <td></td>
+                  {{/if}}
+
+                  {{#if @showStartDate}}
+                    <td></td>
+                  {{/if}}
+
+                  {{#if @showEndDate}}
+                    <td></td>
+                  {{/if}}
+
+                  {{#if @showFullDate}}
+                    <td></td>
+                  {{/if}}
+
+                  {{#if @showRemove}}
+                    <td></td>
+                  {{/if}}
+                </tr>
+                </thead>
+                <tbody>
+                  {{#if this.bookings}}
+                    {{#each this.bookings key="id" as |obj|}}
+                      <Booking::ListRow
+                        @booking={{obj}}
+                            @showVenues={{@showVenues}}
+                        @showServices={{@showServices}}
+                        @showEmployees={{@showEmployees}}
+                        @showCustomers={{@showCustomers}}
+                        @showComments={{@showComments}}
+                        @showPayments={{@showPayments}}
+                        @showStartDate={{@showStartDate}}
+                        @showEndDate={{@showEndDate}}
+                        @showFullDate={{@showFullDate}}
+                        @showRemove={{@showRemove}}
+                        @onRemoveTap={{this.removeRecord}}
+                      />
+                    {{/each}}
+                  {{else}}
+                    <tr class="text-center">
+                    <td colspan="9">
+                        <span class="badge badge-danger">
+                          <FaIcon @icon="triangle-exclamation"/>&nbsp;
+                          No bookings match your filter criteria.
+                        </span>
+                      </td>
+                  </tr>
+                  {{/if}}
+                </tbody>
+              </table>
+
+            {{else if this.list.isLoading}}
+              <div class="text-center p-3"><FaIcon @icon="circle-notch" @spin={{true}}/></div>
+            {{/if}}
+            <Lists::Pager @list={{this.list}}/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

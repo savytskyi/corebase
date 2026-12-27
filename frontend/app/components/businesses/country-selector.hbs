@@ -1,0 +1,8 @@
+<PowerSelect class="wide-select"
+  @options={{this.availableCountries}}
+  @selected={{this.selectedCountry}}
+  @searchField="name"
+  @searchEnabled={{true}}
+  @onChange={{this.onCountryChange}} as |obj|>
+  {{obj.name}}
+</PowerSelect>

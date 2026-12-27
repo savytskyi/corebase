@@ -1,0 +1,27 @@
+<div class="grid-container">
+  <div class="row">
+    <div class="cell col-sm-12">
+      <div class="font-10pt">
+        <UiContainer::BackButton/>
+      </div>
+
+      <div class="margin-20"></div>
+      <div>
+        <h1 class="form-header montserrat-bold">CREATE NEW EMPLOYEE</h1>
+      </div>
+      <div class="col-sm-12"></div>
+      <div class="margin-20"></div>
+    </div>
+
+    <Users::EditableForm
+        @buttonClass="main-button purple-background"
+        @createMode={{true}}
+        @user={{this.model.user}}
+        @businessId={{this.model.business.id}}
+        @transitionTo='app.businesses.profile.employees'
+        @transitionToCancel='app.businesses.profile.employees'
+        @business={{this.model.business}}
+        @buttonText="Create"/>
+
+  </div>
+</div>

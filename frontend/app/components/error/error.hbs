@@ -1,0 +1,16 @@
+<main class="error-page d-grid text-center">
+  <section class="error-message" aria-labelledby="page-error-title">
+    <h1 id="page-error-title" class="display-2 mb-4">{{if @title @title "Ooops! Error!"}}</h1>
+    <p class="text-black-600">{{@message}}</p>
+    <img class="error-illustration img-fluid" alt="" role="none" src="/assets/images/pages/404.svg">
+    <div class="d-flex flex-column align-items-center gap-3">
+      <LinkTo class="btn btn-lg btn-primary" @route="app.businesses" @model="v1">Back to Businesses List</LinkTo>
+      {{#if this.session.isAuthenticated}}
+        <button type="button" class="btn btn-link btn-sm text-gray-600" {{on "click" this.logout}}>
+          <FaIcon @icon="arrow-right-from-bracket"/>
+          Logout
+        </button>
+      {{/if}}
+    </div>
+  </section>
+</main>

@@ -1,0 +1,22 @@
+{{#if this.isEditable}}
+  <Schedules::EditableForm
+    @objectWithSchedule={{this.model.venue}}
+    @onCancel={{this.stopEditing}}
+    @onDone={{this.stopEditing}}
+  />
+{{else}}
+
+  {{#if this.model.venue.hasSchedule}}
+    <Schedules::ViewForm
+      @objectWithSchedule={{this.model.venue}}/>
+  {{else}}
+    <div>
+      Schedule for the Venue is empty.
+    </div>
+  {{/if}}
+
+  {{#if this.currentBusiness.isAdminOrAbove}}
+      <button type="button" class="btn btn-primary brand-bg-color" {{on "click" this.toggleEditMode}}>Edit Schedule</button>
+  {{/if}}
+
+{{/if}}

@@ -1,0 +1,27 @@
+<div class="col-sm-12 margin-top-30">
+  <h3>FAQ</h3>
+  <p>Customize your frequently asked questions below.</p>
+
+  <div class="row">
+    {{#each this.allFaqs key="id" as |obj|}}
+      <Faq::EditableForm @faq={{obj}}/>
+    {{/each}}
+  </div>
+
+  <hr class="margin-30">
+
+  <h5>Add new Question:</h5>
+  <label for="question">Question</label>
+  <Input class="form-control" id="question" @value={{this.newFaqQuestion}}/>
+  <label for="answer">Answer</label>
+  <Textarea id="answer"
+            class="form-control"
+            @value={{this.newFaqAnswer}}
+            rows="3"
+  />
+  <button type="button" class="purple-link-button" {{on "click" this.create}}>Create</button>
+  {{#if this.isLoading}}
+    <FaIcon @icon="circle-notch" @spin={{true}}/> Saving...
+  {{/if}}
+
+</div>

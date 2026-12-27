@@ -1,0 +1,84 @@
+<nav class="workspace-nav" aria-label={{if @isCustomerSide "Customer navigation" "Business navigation"}}>
+  <div class="workspace-nav-controls">
+    <button type="button" class="btn workspace-mobile-toggle d-md-none" data-corebase-navigation-toggle="mobile"
+            aria-label="Toggle the menu" aria-controls="workspace-navigation" aria-expanded={{if @menuOpen "true" "false"}}
+            {{on "click" @toggleMenu}}>
+      {{#if @menuOpen}}
+        <img alt="" role="none" src="/assets/svg/icons/close1.svg">
+      {{else}}
+        <img alt="" role="none" src="/assets/svg/icons/hamburger1.svg">
+      {{/if}}
+    </button>
+    <button type="button" class="btn workspace-compact-toggle shadow-dark-80 d-none d-md-inline-flex"
+            data-corebase-navigation-toggle="desktop" aria-label="Compact navigation"
+            aria-pressed={{if @compact "true" "false"}} {{on "click" @toggleCompact}}>
+      <img alt="" role="none" src="/assets/svg/icons/chevrons-left1.svg">
+    </button>
+  </div>
+
+  <div class="workspace-navigation" id="workspace-navigation">
+    <LinkTo class="workspace-brand"
+            @route={{if @isCustomerSide "customer.customer-home.venues.index" "app.businesses.profile.bookings"}}
+            @models={{if @isCustomerSide this.customerAppLinkModel this.businessAppLinkModel}}
+            aria-label={{@business.displayName}}>
+      {{#if @business.imageUrl}}
+        <img class="workspace-business-logo" alt="" role="none" src={{@business.imageUrl}}>
+      {{else}}
+        <div class="workspace-business-logo monogram" aria-hidden="true">{{initials @business.displayName}}</div>
+      {{/if}}
+      <span>{{@business.displayName}}</span>
+    </LinkTo>
+
+    {{#if @isCustomerSide}}
+      <ul class="nav flex-column mb-2">
+        <UiContainer::NavDestination @label="Home" @icon="home" @route="customer.customer-home.venues.index" @models={{this.customerAppLinkModel}}/>
+        <UiContainer::NavDestination @label="Your Bookings" @icon="address-book" @route="customer.customer-home.bookings.index" @models={{this.customerAppLinkModel}}/>
+        <UiContainer::NavDestination @label="Payment Methods" @icon="credit-card" @route="customer.customer-home.payment-methods.index" @models={{this.customerAppLinkModel}}/>
+        <UiContainer::NavDestination @label="Messages" @icon="message" @route="customer.customer-home.messaging" @models={{this.customerAppLinkModel}} @unread={{@user.unreadRooms}}/>
+      </ul>
+    {{else}}
+      <ul class="nav flex-column mb-2" id="workspace-staff-menu">
+        <UiContainer::NavGroup @id="workspace-business-links" @label={{if this.currentBusiness.isManagerOrAbove "Business" "Work Section"}} @icon="/assets/svg/icons/fire.svg" @unread={{@user.unreadRooms}}>
+          {{#if this.currentBusiness.isManagerOrAbove}}
+            <UiContainer::NavDestination @label="Venues" @icon="building" @route="app.businesses.profile.venues" @models={{this.businessAppLinkModel}}/>
+            <UiContainer::NavDestination @label="Services" @icon="briefcase" @route="app.businesses.profile.services" @models={{this.businessAppLinkModel}}/>
+          {{/if}}
+          <UiContainer::NavDestination @label="Bookings" @icon="address-book" @route="app.businesses.profile.bookings" @models={{this.businessAppLinkModel}}/>
+          {{#if this.currentBusiness.isManagerOrAbove}}
+            <UiContainer::NavDestination @label="Transactions" @icon="arrow-right-arrow-left" @route="app.businesses.profile.transactions" @models={{this.businessAppLinkModel}}/>
+            <UiContainer::NavDestination @label="Reviews" @icon="star" @route="app.businesses.profile.reviews" @models={{this.businessAppLinkModel}}/>
+            <UiContainer::NavDestination @label="Notifications" @icon="envelope" @route="app.businesses.profile.notifications" @models={{this.businessAppLinkModel}}/>
+          {{/if}}
+          <UiContainer::NavDestination @label="Messages" @icon="message" @route="app.businesses.profile.messaging" @models={{this.businessAppLinkModel}} @unread={{@user.unreadRooms}}/>
+        </UiContainer::NavGroup>
+
+        <UiContainer::NavGroup @id="workspace-user-links" @label="Users" @icon="/assets/svg/icons/users.svg">
+          {{#if this.currentBusiness.isOwnerOrAbove}}
+            <UiContainer::NavDestination @label="Admins" @icon="user-shield" @route="app.businesses.profile.admins.index" @models={{this.businessAppLinkModel}}/>
+          {{/if}}
+          {{#if this.currentBusiness.isAdminOrAbove}}
+            <UiContainer::NavDestination @label="Managers" @icon="user-tie" @route="app.businesses.profile.managers.index" @models={{this.businessAppLinkModel}}/>
+          {{/if}}
+          {{#if this.currentBusiness.isEmployeeOrAbove}}
+            <UiContainer::NavDestination @label="Employees" @icon="users-gear" @route="app.businesses.profile.employees" @models={{this.businessAppLinkModel}}/>
+          {{/if}}
+          <UiContainer::NavDestination @label="Customers" @icon="users" @route="app.businesses.profile.users" @models={{this.businessAppLinkModel}}/>
+        </UiContainer::NavGroup>
+
+        {{#if this.currentBusiness.isOwnerOrAbove}}
+          <UiContainer::NavGroup @id="workspace-settings-links" @label="Settings" @icon="/assets/svg/icons/setting1.svg">
+            <UiContainer::NavDestination @label="Business Readiness" @icon="clipboard-check" @route="app.businesses.profile.readiness.index" @models={{this.businessAppLinkModel}}/>
+            <UiContainer::NavDestination @label="Web Widget" @icon="globe" @route="app.businesses.profile.web-widget.index" @models={{this.businessAppLinkModel}}/>
+            <UiContainer::NavDestination @label="Branding" @icon="mobile" @route="app.businesses.profile.mobile-app.index" @models={{this.businessAppLinkModel}}/>
+            <UiContainer::NavDestination @label="Business Details" @icon="cog" @route="app.businesses.profile.update" @models={{this.businessAppLinkModel}}/>
+            <UiContainer::NavDestination @label="Legal Docs Customization" @icon="cog" @route="app.businesses.profile.legal-documents" @models={{this.businessAppLinkModel}}/>
+            {{#unless @business.considerAccountVerified}}
+              <UiContainer::NavDestination @label="Business Verification" @icon="shield-halved" @route="app.businesses.profile.verification.index" @models={{this.businessAppLinkModel}}/>
+            {{/unless}}
+            <UiContainer::NavDestination @label="Payouts" @icon="money-bill" @route="app.businesses.profile.payouts.index" @models={{this.businessAppLinkModel}}/>
+          </UiContainer::NavGroup>
+        {{/if}}
+      </ul>
+    {{/if}}
+  </div>
+</nav>

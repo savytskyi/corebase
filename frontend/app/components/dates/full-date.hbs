@@ -1,0 +1,37 @@
+{{#if this.sameTimezone}}
+  {{#if @date}}
+    {{this.dateAtLocalTimezone}}
+  {{else}}
+    {{this.startAtLocalTimezone}} - {{this.endAtLocalTimezone}}
+  {{/if}}
+{{else}}
+  <div class="break-anywhere">
+    {{#if @date}}
+      {{this.dateAtVenueTimezone}}
+    {{else}}
+      {{this.startAtVenueTimezone}} - {{this.endAtVenueTimezone}}
+    {{/if}}
+    {{#if @multiline}}
+      <br/>
+    {{/if}}
+
+    <small class="grey-text">
+      {{this.selectedTimezone}}
+    </small>
+  </div>
+  <div>
+    <small>
+      {{#if @date}}
+        {{this.dateAtLocalTimezone}}
+      {{else}}
+        {{this.startAtLocalTimezone}} - {{this.endAtLocalTimezone}}
+      {{/if}}
+      {{#if @multiline}}
+        <br/>
+      {{/if}}
+      <small class="grey-text">
+        (your timezone, {{this.timezoneName}})
+      </small>
+    </small>
+  </div>
+{{/if}}

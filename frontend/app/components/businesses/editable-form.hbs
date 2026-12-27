@@ -1,0 +1,275 @@
+<div class="row">
+  <div class="col-12 mb-4">
+    <div class="card rounded-12 shadow-dark-80">
+      <div class="card-body px-3 px-md-4">
+        <div class="d-flex align-items-center pb-3 mb-2">
+          <div class="font-10pt">
+            <UiContainer::BackButton/>
+          </div>
+        </div>
+
+        <div class="align-items-center border-bottom border-gray-200 pb-3 mb-2">
+          <div class="row">
+            <div class="col-12">
+              {{#if @business.imageUrl}}
+                  <div class="user-photo-main">
+                    <img src={{@business.imageUrl}} alt={{@business.displayName}}/>
+                  </div>
+              {{/if}}
+              <h3 class="card-header-title mb-0">
+                {{@business.displayName}}
+              </h3>
+              {{#if this.currentBusiness.isAdminOrAbove}}
+                <small>
+                  <LinkTo @route="app.businesses.profile.verification.index" @model={{this.model.business.id}}>
+                    <FaIcon @icon="shield-halved"/>
+                    Business Verification
+                  </LinkTo>
+                </small>
+              {{else}}
+
+                <small>
+                  Business Details
+                </small>
+              {{/if}}
+
+              {{#if @showMainData}}
+                <div class="cell col-sm-12 margin-20">
+                  <b>
+                    Public Booking URL:
+                  </b>
+                  <button class="link-button" type="button" {{on "click" this.copyPubUrl}}>
+                    {{#if this.showCopiedText}}
+                      <span class="badge badge-success copy-badge">Copied!</span>
+                    {{else}}
+                      <span class="badge badge-primary copy-badge">{{@business.pubBookingUrl}}<FaIcon class="icon-after" @icon="copy"/></span>
+                    {{/if}}
+                  </button>
+                  <div>
+                    <small>
+                      Your customers can open it, and make a booking online. You can add the link to your website, or to
+                      any other visible online resource.
+                    </small>
+                  </div>
+                </div>
+              {{/if}}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <form>
+    <div class="grid-container">
+      <div class="row">
+        {{#if @showMainData}}
+
+          <div class="col-12 mb-4">
+            <div class="card rounded-12 shadow-dark-80">
+              <div class="card-body px-3 px-md-4">
+                <div class="d-flex align-items-center border-bottom border-gray-200 pb-3 mb-2">
+                  <h6 class="card-header-title mb-0">Main Details</h6>
+                </div>
+                <div class="row">
+
+                  <div class="col-sm-12 col-md-6 form-group">
+                    <label for="displayName">Display Name:</label>
+                    <Input class="form-control" id="displayName" @value={{@business.displayName}}/>
+                  </div>
+                  <div class="col-sm-12 col-md-6 form-group">
+                    <label for="companyLegalName">Company Name:</label>
+                    <Input class="form-control" id="companyLegalName" @value={{@business.companyLegalName}}/>
+                  </div>
+                  <div class="col-sm-12 col-md-6 form-group">
+                    <label for="urlHandle">
+                      Business URL Handle (letters and numbers only):
+                      <div>
+                        <small class="font-9pt">Used in your booking url: {{app-config "frontend_host"}}/customer/<b>business-handle</b>/booking/</small>
+                      </div>
+                    </label>
+                    <Input class="form-control" id="urlHandle" @value={{@business.urlHandle}} {{on "input"
+                                                                                                   this.updateUrlHandle}}/>
+                  </div>
+                  <div class="col-sm-12 col-md-6 form-group">
+                    <label for="website">Website URL:</label>
+                    <Input class="form-control" id="website" @value={{@business.website}}/>
+                  </div>
+                  <div class="col-sm-12 col-md-6 form-group">
+                    <label for="country">Country:</label>
+                    <Businesses::CountrySelector
+                      @currentCountry={{@business.country}}
+                      @onCountryChange={{this.onCountryChange}}/>
+                  </div>
+                  <div class="col-sm-12 col-md-6 form-group">
+                    <label for="state">State:</label>
+                    <Businesses::StateSelector @currentState={{@business.state}}
+                                               @country={{@business.country}}
+                                               @onStateChange={{this.onStateChange}}/>
+                  </div>
+                  <div class="col-sm-12 col-md-6 form-group">
+                    <label for="city">City:</label>
+                    <Input class="form-control" id="city" @value={{@business.city}}/>
+                  </div>
+                  <div class="col-sm-12 col-md-6 form-group">
+                    <label for="address1">Address 1:</label>
+                    <Input class="form-control" id="address1" @value={{@business.address1}}/>
+                  </div>
+                  <div class="col-sm-12 col-md-6 form-group">
+                    <label for="address2">Address 2:</label>
+                    <Input class="form-control" id="address2" @value={{@business.address2}}/>
+                  </div>
+                  <div class="col-sm-12 col-md-6 form-group">
+                    <label for="phone">Phone Number:</label>
+                    <PhoneNumbers::Input @object={{@business}} @onPhoneValidation={{this.onPhoneValidation}}/>
+                  </div>
+
+                  <div class="col-sm-12 col-md-6 form-group">
+                    <label for="email">Email Address:</label>
+                    <Input class="form-control" id="email" @value={{@business.email}} placeholder="Email Address"/>
+                  </div>
+
+                  <div class="col-sm-12 col-md-6 form-group">
+                    <label for="instagramUrl">Instagram URL:</label>
+                    <Input class="form-control" id="instagramUrl" @value={{@business.instagramUrl}}
+                           placeholder="https://instagram.com/example"/>
+                  </div>
+
+                  <div class="col-sm-12 col-md-6 form-group">
+                    <label for="facebookUrl">Facebook URL:</label>
+                    <Input class="form-control" id="facebookUrl" @value={{@business.facebookUrl}}
+                           placeholder="https://facebook.com/example"/>
+                  </div>
+
+                  <div class="col-sm-12 col-md-6 form-group">
+                    <label for="linkedIn">LinkedIn URL:</label>
+                    <Input class="form-control" id="linkedIn" @value={{@business.linkedinUrl}}
+                           placeholder="https://linkedin.com/example"/>
+                  </div>
+
+                  <div class="col-sm-12 col-md-6 form-group">
+                    <label for="tikTok">TikTok URL:</label>
+                    <Input class="form-control" id="tikTok" @value={{@business.tiktokUrl}}
+                           placeholder="https://tiktok.com/example"/>
+                  </div>
+
+                  <div class="col-sm-12 col-md-6 form-group">
+                    <label for="snapchat">Snapchat URL:</label>
+                    <Input class="form-control" id="snapchat" @value={{@business.snapchatUrl}}
+                           placeholder="https://snapchat.com/example"/>
+                  </div>
+                  <div class="col-sm-12 col-md-6 form-group">
+                    <label for="zip">ZIP:</label>
+                    <Input class="form-control" id="zip" @value={{@business.zip}}/>
+                  </div>
+                  <div class="col-sm-12 col-md-6 form-group">
+                    <label for="currencySymbol">Currency Symbol (e.g. $, €, £):</label>
+                    <Input class="form-control" id="currencySymbol" @value={{@business.currencySymbol}}/>
+                  </div>
+                  <div class="col-sm-12 col-md-6 form-group">
+                    <label for="currencyCode">Currency Code (AUD, CAD, CHF, EUR, GBP, NZD, USD):</label>
+                    <Input class="form-control" id="currencyCode" @value={{@business.currencyCode}}/>
+                  </div>
+                  <div class="col-sm-12 col-md-6 form-group">
+                    <label for="isCashPaymentsAvailable">
+                      <Input @type="checkbox" id="isCashPaymentsAvailable"
+                             @checked={{@business.isCashPaymentsAvailable}}
+                             disabled={{and @business.isCashPaymentsAvailable (not @business.isCardPaymentsAvailable)}}/>
+                      Customers can pay in cash on arrival
+                    </label>
+                    <small class="d-block">Can be turned off when the business can accept card payments.</small>
+                  </div>
+                  <div class="col-sm-12 col-md-6 form-group">
+                    <label for="businessDescription">Business Description <small>(shown to customers, in mobile
+                      apps</small>:</label>
+                    <Input class="form-control" id="businessDescription" @value={{@business.businessDescription}}/>
+                  </div>
+                  <div class="col-sm-12 col-md-6 form-group">
+                    <Files::Upload
+                      @obj={{@business}}
+                      @text="Business Logo Image (shown in mobile app)"
+                      @business={{@business}}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {{/if}}
+
+        {{#if @showMobileData}}
+          <div class="col-12 col-xl-6 mb-4">
+            <div class="card rounded-12 shadow-dark-80">
+              <div class="card-body px-3 px-md-4">
+                <div class="d-flex align-items-center border-bottom border-gray-200 pb-3 mb-2">
+                  <h6 class="card-header-title mb-0">Android App</h6>
+                </div>
+                <div class="form-group">
+                  <label for="androidPackageName">Android Package Name (only for Sign in with Apple on Android):</label>
+                  <Input class="form-control" id="androidPackageName" @value={{@business.androidPackageName}}/>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-xl-6 mb-4">
+            <div class="card rounded-12 shadow-dark-80">
+              <div class="card-body px-3 px-md-4">
+                <div class="d-flex align-items-center border-bottom border-gray-200 pb-3 mb-2">
+                  <h6 class="card-header-title mb-0">Application Colors</h6>
+                </div>
+                <div class="row">
+
+                  <div class="col-sm-12 col-md-6">
+                    <Picker
+                      @color={{@business.mobileAppColor_1}}
+                      @onDone={{this.onColorSelected}}
+                      @alpha={{false}}>
+                      <div class="color-square" style={{css background-color=@business.mobileAppColor_1}}></div>
+                      <label for="mobileAppColor_1">Mobile App Color 1:</label>
+                      <Input class="form-control" id="mobileAppColor_1" @value={{@business.mobileAppColor_1}}/>
+                    </Picker>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        {{/if}}
+
+        <div class="col-sm-12">
+          {{#if this.errorMessage}}
+            <span class="label alert">
+                  <FaIcon @icon="triangle-exclamation"/>
+                  Error:
+              {{this.errorMessage}}
+                </span>
+          {{/if}}
+        </div>
+
+        <div class="col-sm-12 col-md-6">
+          <button type="button" class="purple-link-button full-width" {{on "click" this.onDone}}>{{@buttonText}}</button>
+        </div>
+
+        {{#if @showMobileData}}
+          <div class="col-sm-12 margin-top-30">
+            <div class="row">
+              <div class="col-sm-12">
+                Application designs for selected colors (with fake template data):
+              </div>
+              <div class="col-sm-12 col-md-4">
+                <object class="app-preview" aria-label="App preview 1" type="image/svg+xml" data="/assets/svg/2.svg"></object>
+              </div>
+              <div class="col-sm-12 col-md-4">
+                <object class="app-preview" aria-label="App preview 2" type="image/svg+xml" data="/assets/svg/3.svg"></object>
+              </div>
+              <div class="col-sm-12 col-md-4">
+                <object class="app-preview" aria-label="App preview 3" type="image/svg+xml" data="/assets/svg/4.svg"></object>
+              </div>
+            </div>
+          </div>
+        {{/if}}
+      </div>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,99 @@
+<div class="row">
+  {{#if this.canEdit}}
+    <div class="form-group col-sm-12 col-md-6">
+      {{#unless @createMode}}
+        <label for="fullName">Full Name</label>
+      {{/unless}}
+      <Input id="fullName" class="form-control" placeholder="Full Name" @value={{@user.fullName}}/>
+    </div>
+  {{/if}}
+
+  <div class="form-group col-sm-12 col-md-6">
+    {{#unless @createMode}}
+      <label for="email">Email Address</label>
+    {{/unless}}
+    <Input id="email" class="form-control" @value={{@user.email}} placeholder="Email"/>
+    {{#if this.canEdit}}
+      <Users::EmailVerification @user={{@user}} @business={{@business}}/>
+    {{/if}}
+  </div>
+
+  {{#if this.canEdit}}
+    <div class="form-group col-sm-12 col-md-6">
+      {{#unless @createMode}}
+        <label for="phoneNumber">Phone Number</label>
+      {{/unless}}
+
+      <Users::PhoneVerification @user={{@user}} @business={{@business}}/>
+    </div>
+
+    {{#if @createMode}}
+      <div class="form-group col-sm-12 col-md-6"></div>
+    {{/if}}
+
+    {{#unless @createMode}}
+      <div class="form-group col-sm-12 col-md-6 reset-password">
+        <input id="resetPassword" type="checkbox" checked={{this.showPasswordFields}} {{on "change" this.togglePasswordReset}}>
+        <label for="resetPassword">
+          Reset Password?
+        </label>
+      </div>
+    {{/unless}}
+
+    {{#if this.shouldShowPassword}}
+      <div class="form-group col-sm-12 col-md-6">
+        {{#unless @createMode}}
+          <label for="password">Password</label>
+        {{/unless}}
+        <Input id="password"
+               class="form-control"
+               @value={{@user.password}}
+               @type="password"
+               placeholder="Password"
+               />
+      </div>
+
+      <div class="form-group col-sm-12 col-md-6">
+        {{#unless @createMode}}
+          <label for="passwordConfirmation">Password Confirmation</label>
+        {{/unless}}
+        <Input id="passwordConfirmation"
+               class="form-control"
+               @value={{@user.passwordConfirmation}}
+               placeholder="Password Confirmation"
+               @type="password"
+               />
+      </div>
+    {{/if}}
+
+    <Files::Upload
+      @text="Profile Photo"
+      @obj={{@user}}
+      @business={{@business}}
+    />
+  {{/if}}
+
+  <div class="form-group col-sm-12 margin-top-30 col-md-6">
+    {{#if this.askPassword}}
+      <Users::CurrentPassword @value={{this.currentPassword}} @onInput={{this.updateCurrentPassword}}/>
+    {{/if}}
+    {{#if this.isLoading}}
+      <FaIcon @icon="circle-notch" @spin={{true}}/>
+      Working...
+    {{else}}
+      <button type="button" class="btn btn-primary brand-bg-color full-width {{@buttonClass}}" {{on "click" this.save}}>{{@buttonText}}</button>
+    {{/if}}
+    {{#if this.errorMessage}}
+      <span class="badge badge-danger margin-top-10">
+            <FaIcon @icon="triangle-exclamation"/>&nbsp;
+            Error:
+        {{this.errorMessage}}
+          </span>
+    {{/if}}
+    {{#if @transitionToCancel}}
+      <div class="text-center margin-20">
+        <button class="link-button" type="button" {{on "click" this.onCancel}}><FaIcon @icon="xmark"/> Cancel</button>
+      </div>
+    {{/if}}
+  </div>
+</div>

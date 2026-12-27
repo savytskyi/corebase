@@ -1,0 +1,46 @@
+{{#if this.recipient}}
+  <div class="text-muted d-flex justify-content-center align-items-center px-2 py-2 mt-2">
+    <LinkTo @route={{this.recipientUrl}} @model={{this.recipient.id}}>
+      {{#if this.recipient.imageUrl}}
+        <img alt="" role="none" src={{this.recipient.imageUrl}} class="chat-avatar chat-avatar-sm">
+      {{else}}
+        <Users::AvatarPlaceholder @user={{this.recipient}} @size="40px"/>
+      {{/if}}
+      {{this.recipient.fullName}}
+    </LinkTo>
+  </div>
+{{/if}}
+<div class="pt-3 pe-3 chat-messages" {{did-insert this.setContainer}} {{did-update this.onRoomChange @messageRoom.id}}>
+  {{#if this.hasOlder}}
+    <button type="button" class="btn btn-link" {{on "click" this.loadOlder}}>Load older messages</button>
+  {{/if}}
+  {{#each this.messages key="id" as |msg|}}
+    <Messaging::MessageBubble @msg={{msg}} @user={{@me}}/>
+  {{else}}
+    {{#if (eq this.initialStatus "loaded")}}
+      <div class="text-center margin-top-30">No messages here yet...</div>
+    {{/if}}
+  {{/each}}
+  {{#if (eq this.initialStatus "loading")}}
+    <p class="text-center" role="status">Loading messages…</p>
+  {{else if (eq this.initialStatus "failed")}}
+    <p class="text-center" role="alert">Messages could not be loaded.</p>
+    <button type="button" class="btn btn-link" {{on "click" this.retryMessages}}>Retry messages</button>
+  {{/if}}
+</div>
+<div class="text-muted d-flex justify-content-start align-items-center pe-3 pt-3 mt-2">
+  <Users::AvatarPlaceholder @user={{@me}} @size="40px"/>
+  <Input @type="text" class="form-control form-control-lg chat-input"
+         @value={{this.message}}
+         @enter={{this.sendMessage}}
+         {{on "input" this.onDraftInput}}
+         aria-label="Message"
+         placeholder={{this.placeholderCustom}}/>
+  {{#if this.isSending}}
+    <FaIcon @icon="circle-notch" @spin={{true}}/>
+  {{else}}
+    <button type="button" class="link-button ms-3" aria-label="Send" {{on "click" this.sendMessage}}>
+      <FaIcon @icon="paper-plane"/>
+    </button>
+  {{/if}}
+</div>

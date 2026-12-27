@@ -1,0 +1,11 @@
+<Reviews::List
+  @showTitle="Employee Reviews"
+  @showCustomers={{true}}
+  @showEmployees={{false}}
+  @showVenues={{false}}
+  @showServices={{true}}
+  @showDate={{true}}
+  @showRating={{true}}
+  @showRemove={{this.currentBusiness.isManagerOrAbove}}
+  @reviews={{this.model.reviews}}
+/>

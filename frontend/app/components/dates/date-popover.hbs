@@ -1,0 +1,43 @@
+<button
+  type="button"
+  aria-expanded={{if this.isOpen "true" "false"}}
+  {{did-insert this.setButton}}
+  {{on "click" this.toggle}}
+  ...attributes
+>
+  {{yield}}
+</button>
+
+{{#if this.isOpen}}
+  <div class="calendar-container text-start" {{did-insert this.startPlacing}} {{will-destroy this.stopPlacing}}>
+    <div class="calendar-arrow bg-gray-100"></div>
+    <div class="card rounded-12 shadow-dark-80 bg-gray-100">
+      <div class="card-body px-3 px-md-4">
+        <div class="d-flex align-items-center border-bottom border-gray-200 pb-3 mb-2">
+          <h6 class="card-header-title mb-0">Select date</h6>
+          <div class="ms-auto">
+            <button type="button" class="btn btn-outline-primary" aria-label="Close Calendar" {{on "click" this.toggle}}>
+              <FaIcon @icon="xmark"/>
+            </button>
+          </div>
+        </div>
+        <EmberFlatpickr
+          aria-label="Date"
+          @locale="en"
+          @altInput={{true}}
+          @altInputClass="hidden-calendar-input"
+          @enableTime={{false}}
+          @date={{or @date null}}
+          @inline={{true}}
+          @onChange={{this.select}}
+        />
+        <div class="margin-20">
+          <button type="button" class="btn btn-primary" {{on "click" this.toggle}}>Close Calendar</button>
+          {{#if @date}}
+            <button type="button" class="btn btn-primary" {{on "click" this.reset}}>Reset Date</button>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+  </div>
+{{/if}}

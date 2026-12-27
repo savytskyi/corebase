@@ -1,0 +1,15 @@
+<div class="row">
+  {{#each this.openDays key="day" as |open|}}
+    <div class="col-sm-12 col-md-6 col-lg-4">
+      <h4 class="text-capitalize">{{open.day}}:</h4>
+      {{#each open.timeframes as |timeframe|}}
+        <div>
+          {{moment-format (moment timeframe.start "HH:mm") "HH:mm"}}
+          -
+          {{moment-format (moment timeframe.end "HH:mm") "HH:mm"}}
+        </div>
+      {{/each}}
+      <div class="margin-30"></div>
+    </div>
+  {{/each}}
+</div>

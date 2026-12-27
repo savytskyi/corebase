@@ -1,0 +1,26 @@
+<div class="grid-container">
+  <div class="row">
+    <div class="cell col-sm-12 text-center">
+      <div class="booking-error-icon">
+        <FaIcon @icon="triangle-exclamation"/>
+      </div>
+
+      <h1 class="montserrat-bold">Booked!</h1>
+      <p class="montserrat-bold text-danger ">However, the payment has failed. Open the booking details to try again{{#if this.model.business.isCashPaymentsAvailable}}, use another card, or pay in cash{{else}} or use another card{{/if}}.</p>
+      <p class="montserrat">
+        We will wait for you at
+        <br/>
+        {{#if this.model.booking.venue.address1}}
+          {{this.model.booking.venue.address1}}
+        {{/if}}
+        <Dates::FullDate @venue={{this.model.booking.venue}}
+                         @date={{this.model.booking.startAt}}
+                         @dateFormat="MMM DD, HH:mm"/>.
+      </p>
+      <p>
+        <LinkTo class="purple-link-button" @route="customer.customer-home.bookings.details.profile" @model={{this.model.booking.id}}>Open Booking Details</LinkTo>
+      </p>
+
+    </div>
+  </div>
+</div>

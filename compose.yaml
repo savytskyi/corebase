@@ -1,0 +1,78 @@
+name: corebase
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DATABASE_NAME:-corebase}
+      POSTGRES_USER: ${DATABASE_USER:-corebase}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?set DATABASE_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Runs the database migrations on every start, then the API. Keep one replica.
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: '3000'
+      API_PREFIX: /api/v1
+      PUBLIC_URL: ${PUBLIC_URL:?set PUBLIC_URL in .env}
+      TRUST_PROXY: 'true'
+      DATABASE_HOST: db
+      DATABASE_PORT: '5432'
+      DATABASE_SSL: 'false'
+      REDIS_HOST: redis
+      REDIS_PORT: '6379'
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # Serves the web app and forwards /api/v1 to the backend. Web settings are
+  # compiled in, so rebuild after changing them: docker compose up -d --build
+  web:
+    build:
+      context: ./frontend
+      args:
+        API_HOST: ${PUBLIC_URL:?set PUBLIC_URL in .env}
+        API_PREFIX: api/v1
+        FRONTEND_HOST: ${PUBLIC_URL}
+        BRAND_NAME: ${BRAND_NAME:-Corebase}
+        SUPPORT_EMAIL: ${SUPPORT_EMAIL:-}
+        STRIPE_PUBLISHABLE_KEY: ${STRIPE_PUBLISHABLE_KEY:-}
+        TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
+        GOOGLE_MAPS_API_KEY: ${GOOGLE_MAPS_API_KEY:-}
+        IPINFO_TOKEN: ${IPINFO_TOKEN:-}
+        MIXPANEL_TOKEN: ${MIXPANEL_TOKEN:-}
+        MIXPANEL_API_HOST: ${MIXPANEL_API_HOST:-}
+        ROLLBAR_ACCESS_TOKEN: ${ROLLBAR_ACCESS_TOKEN:-}
+        ROLLBAR_ENDPOINT: ${ROLLBAR_ENDPOINT:-}
+        FIREBASE_CONFIG: ${FIREBASE_CONFIG:-}
+        META_PIXEL_ID: ${META_PIXEL_ID:-}
+    restart: unless-stopped
+    ports:
+      - '${HTTP_BIND:-127.0.0.1:8080}:80'
+    depends_on:
+      - backend
+
+volumes:
+  db-data:

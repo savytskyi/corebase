@@ -1,0 +1,56 @@
+<div class="row">
+  <div class="col-sm-12 col-md-6">
+    <Schedules::VenueSelector @venues={{this.venuesArray}} @schedules={{this.schedulesArray}} @selected={{this.selectedVenue}} @onSelect={{this.onSelectVenueAndSchedule}}/>
+    {{#if this.isEditable}}
+      {{#if this.selectedSchedule}}
+        <div class="mt-3">
+
+          <button type="button" class="font-10pt btn btn-primary" {{on "click" this.copyFromVenue}}>
+            <FaIcon @icon="copy" class="me-2"/>
+            Copy Schedule from Venue
+          </button>
+
+          <button type="button" class="font-10pt btn btn-danger" {{on "click" this.removeSchedule}}>
+            <FaIcon @icon="trash" class="me-2"/>
+            Remove Schedule
+          </button>
+        </div>
+      {{/if}}
+    {{/if}}
+  </div>
+</div>
+
+<div class="row mt-5">
+  {{#if this.selectedVenue}}
+    {{#if this.selectedSchedule}}
+
+      {{#if this.isEditable}}
+        <Schedules::EditableForm
+          @onCancel={{this.onCancel}}
+          @onDone={{this.onDone}}
+          @objectWithSchedule={{this.selectedSchedule}}/>
+      {{else}}
+        <Schedules::ViewForm
+          @objectWithSchedule={{this.selectedSchedule}}/>
+
+        {{#if this.currentBusiness.isAdminOrAbove}}
+          <button type="button" class="btn btn-primary brand-bg-color" {{on "click" this.toggleEditMode}}>Edit Schedule</button>
+        {{/if}}
+      {{/if}}
+    {{else}}
+      <div class="col-sm-12 col-md-6">
+        <div>
+          No Schedule was created for the selected Venue. <br>
+          The selected Employee is not available for a booking at {{this.selectedVenue.displayName}}.
+        </div>
+        <div>
+          {{#if this.currentBusiness.isAdminOrAbove}}
+            <button class="link-button" type="button" {{on "click" this.createSchedule}}><FaIcon @icon="plus"/> Add Schedule for {{this.selectedVenue.displayName}}</button>
+          {{else}}
+            Please request your manager or business owner to add the schedule if required.
+          {{/if}}
+        </div>
+      </div>
+    {{/if}}
+  {{/if}}
+</div>

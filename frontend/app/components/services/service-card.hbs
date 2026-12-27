@@ -1,0 +1,21 @@
+<div class="col-sm-12 col-md-6 profile-form-container">
+
+    <div class="card padding-10">
+      <div>
+        <b>Service #{{this.readableIndex}}:</b>
+        {{@bookingItem.service.displayName}}
+      </div>
+
+      <div>
+        <b>Employee:</b>
+        {{@bookingItem.employee.fullName}}
+      </div>
+
+      <div>
+        <b>Price:</b>
+        <Prices::show @currency={{@business.currencySymbol}}
+                      @price={{this.price}}/>
+      </div>
+    </div>
+
+  </div>

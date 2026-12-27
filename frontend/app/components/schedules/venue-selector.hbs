@@ -1,0 +1,11 @@
+<span class="form-label">Employee's Schedules at Venues:</span>
+<PowerSelect
+  @searchField="displayName"
+  @searchEnabled={{true}}
+  @options={{@venues}}
+  @selected={{@selected}}
+  @onChange={{this.updateVenue}}
+  as |obj|
+>
+  {{obj.displayName}}
+</PowerSelect>

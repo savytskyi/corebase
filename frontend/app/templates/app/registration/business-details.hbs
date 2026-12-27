@@ -1,0 +1,136 @@
+<div class="container">
+  <div class="row g-0 align-items-center margin-30">
+    <div class="col-md-12">
+      <div class="card border-gray-200 rounded-12 shadow-dark-80 p-4 p-md-5">
+        <div class="maintenance-left">
+          <h1 class="h2">Business Details <small>(1 of 2)</small></h1>
+          <nav class="breadcrumb-arrows" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item active">1. Welcome</li>
+              <li class="breadcrumb-item text-primary" aria-current="page">2. Business Details</li>
+              <li class="breadcrumb-item active">3. Venue Details</li>
+            </ol>
+          </nav>
+
+          <p class="">
+          </p>
+          <p class="">Please provide the Business Details below:</p>
+          <div class="row">
+            <div class="col-sm-12 col-md-6 form-group">
+              <label class="form-label form-label-lg">Business Name</label>
+              <Input class="form-control form-control-xl" aria-label="Business Display Name" @value={{this.model.business.displayName}} placeholder="Business Display Name"/>
+              <small class="grey-text">The name you would like your users to see</small>
+            </div>
+            <div class="col-sm-12 col-md-6 form-group">
+              <label class="form-label form-label-lg">Company Legal Name</label>
+              <Input class="form-control form-control-xl" aria-label="Company Legal Name" @value={{this.model.business.companyLegalName}} placeholder="Company Legal Name"/>
+              <small class="grey-text">Actual company name (Later used to connect to bank accounts)</small>
+            </div>
+            <div class="col-sm-12 col-md-6 form-group">
+              <label class="form-label form-label-lg">Business Owner Full Name</label>
+              <Input class="form-control form-control-xl" aria-label="Full Name" @value={{this.model.user.fullName}} placeholder="Full Name"/>
+            </div>
+            <div class="col-sm-12 col-md-6 form-group">
+              <label class="form-label form-label-lg">Website URL</label>
+              <Input class="form-control form-control-xl" aria-label="Website URL" @value={{this.model.business.website}} placeholder="Website URL"/>
+            </div>
+            <div class="col-sm-12 col-md-6 col-lg-4 form-group">
+              <label class="form-label form-label-lg">Industry</label>
+              <PowerSelect class="wide-select"
+                @searchField="name"
+                @searchEnabled={{true}}
+                @options={{this.availableIndustries}}
+                @selected={{this.selectedIndustry}}
+                @onChange={{this.onIndustryChange}} as |obj|>
+                {{obj.name}}
+              </PowerSelect>
+            </div>
+            <div class="col-sm-12 col-md-6 col-lg-4 form-group">
+              <label class="form-label form-label-lg">Business Registration Type</label>
+              <PowerSelect class="wide-select"
+                @searchEnabled={{true}}
+                @searchField="name"
+                @options={{this.registrationTypes}}
+                @selected={{this.selectedRegistrationType}}
+                @onChange={{this.onRegistrationTypeChange}} as |obj|>
+                {{obj.name}}
+              </PowerSelect>
+            </div>
+            <div class="col-sm-12 col-md-6 col-lg-4 form-group">
+              <label class="form-label form-label-lg">Business Country</label>
+
+                    <Businesses::CountrySelector
+                      @currentCountry={{this.model.business.country}}
+                      @onCountryChange={{this.onCountryChange}}/>
+            </div>
+            <div class="col-sm-12 col-md-6 col-lg-4 form-group">
+              <label class="form-label form-label-lg">Business State</label>
+                    <Businesses::StateSelector @currentState={{this.model.business.state}}
+                      @country={{this.model.business.country}}
+                      @onStateChange={{this.onStateChange}}/>
+
+            </div>
+            <div class="col-sm-12 col-md-6 col-lg-4 form-group">
+              <label class="form-label form-label-lg">Business City</label>
+              <Input class="form-control form-control-xl" aria-label="Business City" @value={{this.model.business.city}} placeholder="Business City"/>
+            </div>
+            <div class="col-sm-12 col-md-6 col-lg-4 form-group">
+              <label class="form-label form-label-lg">ZIP</label>
+              <Input class="form-control form-control-xl" aria-label="ZIP" @value={{this.model.business.zip}} placeholder="ZIP"/>
+            </div>
+            <div class="col-sm-12 col-md-6 form-group">
+              <label class="form-label form-label-lg">Address 1</label>
+              <Input class="form-control form-control-xl" aria-label="Address 1" @value={{this.model.business.address1}} placeholder="Address 1"/>
+            </div>
+            <div class="col-sm-12 col-md-6 form-group">
+              <label class="form-label form-label-lg">Address 2</label>
+              <Input class="form-control form-control-xl" aria-label="Address 2" @value={{this.model.business.address2}} placeholder="Address 2"/>
+            </div>
+            <div class="col-sm-12 col-md-6 form-group">
+              <label class="form-label form-label-lg">Phone Number</label>
+              <PhoneNumbers::Input @object={{this.model.business}} @inputClass="form-control form-control-xl" @onPhoneValidation={{this.onPhoneValidation}}/>
+            </div>
+            <div class="col-sm-12 col-md-6 form-group">
+              <label class="form-label form-label-lg">Business Email Address</label>
+              <Input class="form-control form-control-xl" aria-label="Contact Email Address" @value={{this.model.business.email}} placeholder="Contact Email Address"/>
+            </div>
+            <div class="col-sm-12 col-md-6 form-group">
+              <label class="form-label form-label-lg">Currency</label>
+              <PowerSelect class="wide-select"
+                @options={{this.availableCurrencies}}
+                @selected={{this.selectedCurrency}}
+                @searchField="code"
+                @searchEnabled={{true}}
+                @onChange={{this.onCurrencyChange}} as |obj|>
+                {{#if obj.symbol}}
+                  {{obj.code}}, {{obj.symbol}}
+                {{else}}
+                  {{obj.code}}
+                {{/if}}
+              </PowerSelect>
+            </div>
+            {{#if this.model.business.currencyCode}}
+              {{#unless this.model.business.currencySymbol}}
+                <div class="col-sm-12 col-md-6">
+                  <label class="form-label form-label-lg">Currency Symbol</label>
+                  <Input class="form-control form-control-xl" aria-label="Currency Symbol" @value={{this.model.business.currencySymbol}} placeholder="Currency Symbol"/>
+                  <small class="grey-text">Shown to users in the app</small>
+                </div>
+              {{/unless}}
+            {{/if}}
+            <div class="col-sm-12 margin-top-20">
+              <button type="button" {{on "click" this.saveData}} class="purple-link-button">
+                {{#if this.isLoading}}
+                  <FaIcon @icon="circle-notch" @spin={{true}}/> Saving...
+                {{else}}
+                  CONTINUE
+                {{/if}}
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

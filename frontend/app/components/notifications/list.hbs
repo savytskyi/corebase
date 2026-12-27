@@ -1,0 +1,71 @@
+<div class="row">
+  <div class="col-sm-12">
+    <div class="card rounded-12 shadow-dark-80">
+      <div class="card-body px-3 px-md-4">
+        {{#if @showTitle}}
+
+          <div class="d-flex align-items-center border-bottom border-gray-200 pb-3 mb-2">
+            <h6 class="card-header-title mb-0">{{@showTitle}}</h6>
+            <div class="ms-auto">
+              {{#if this.currentBusiness.isAdminOrAbove}}
+                <LinkTo class="btn btn-primary brand-bg-color" @route="app.businesses.profile.notifications.create">
+                  Create Notification
+                </LinkTo>
+              {{/if}}
+            </div>
+          </div>
+        {{/if}}
+        <div class="table-responsive mb-0">
+          {{#if this.sortedNotifications}}
+            <table class="table card-table table-nowrap font-10pt">
+              <thead>
+              <tr>
+                <th class="clickable-table-row">
+                  Date
+                </th>
+
+                <th class="clickable-table-row">
+                  Push Title
+                </th>
+
+                <th class="clickable-table-row">
+                  Email Subject
+                </th>
+
+                <th></th>
+              </tr>
+              </thead>
+              <tbody>
+              {{#each this.sortedNotifications key="id" as |obj|}}
+                <tr class="clickable-row">
+                  <td class="clickable-table-row secondary-info">
+<LinkTo class="row-link stretched-link" @route="app.businesses.profile.notifications.details.profile" @model={{obj.id}}>
+<span class="user-photo-text">
+                      {{moment-format obj.createdAt 'MMM DD, HH:mm'}}
+                    </span>
+</LinkTo>
+</td>
+                  <td class="clickable-table-row secondary-info">
+                    {{obj.pushTitle}}
+                  </td>
+                  <td class="clickable-table-row secondary-info">
+                    {{obj.emailSubject}}
+                  </td>
+                  <td class="secondary-info">
+                    <button type="button" class="link-button font-10pt secondary-info row-action" aria-label="Remove" {{on "click" (fn this.removeRecord obj)}}>
+                      <FaIcon @icon="trash"/>
+                    </button>
+                  </td>
+                </tr>
+              {{/each}}
+              </tbody>
+            </table>
+
+          {{else}}
+            <EmptyList::Placeholder @message="No notifications yet."/>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

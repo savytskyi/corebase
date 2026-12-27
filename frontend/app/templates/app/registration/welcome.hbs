@@ -1,0 +1,38 @@
+<div class="container">
+  <div class="row g-0 align-items-center margin-30">
+    <div class="col-md-12">
+      <div class="card border-gray-200 rounded-12 shadow-dark-80 p-4 p-md-5">
+        <div class="maintenance-left">
+          <h1 class="h2">Welcome!</h1>
+          <nav class="breadcrumb-arrows" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item text-primary" aria-current="page">1. Welcome</li>
+              <li class="breadcrumb-item active">2. Business Details</li>
+              <li class="breadcrumb-item active" >3. Venue Details</li>
+            </ol>
+          </nav>
+
+          <p class="">You have succesfully created a business account!</p>
+          <p class="">
+            Before starting using {{app-config "brand_name"}}, we will need to setup your business for you.
+            It will take you about <b>2-3 minutes max</b>.
+          </p>
+          <p>
+            We will ask you to provide some basic information about your business and your venues:
+            name, location, and contact details. If business details and venue details are the same,
+            you can just copy them over.
+          </p>
+          <p>
+            <b>No credit card</b> is required. And you can start using {{app-config "brand_name"}} right after these <b>two steps</b>.
+          </p>
+
+          <div class="col-sm-12 margin-top-20">
+            <button type="button" {{on "click" this.continue}} class="purple-link-button">
+                CONTINUE
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

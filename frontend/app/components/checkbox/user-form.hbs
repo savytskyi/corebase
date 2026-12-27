@@ -1,0 +1,23 @@
+<div class="cell col-sm-12">
+  <input id={{@id}} type="checkbox" checked={{this.isSelected}} {{on "change" this.updateSelection}}/>
+
+  <label for={{@id}}>
+    {{#if @obj.fullName}}
+      {{@obj.fullName}}
+    {{/if}}
+    {{#if @obj.displayName}}
+      {{@obj.displayName}}
+    {{/if}}
+    {{#if this.isLoading}}
+      <FaIcon @icon="circle-notch" @spin={{true}}/>
+    {{/if}}
+  </label>
+
+  {{#if this.errorMessage}}
+    <span class="label alert">
+      <FaIcon @icon="triangle-exclamation"/>
+      Error:
+      {{this.errorMessage}}
+    </span>
+  {{/if}}
+</div>

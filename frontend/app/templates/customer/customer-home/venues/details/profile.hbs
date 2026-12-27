@@ -1,0 +1,111 @@
+<div class="bg-gray-100">
+  <div class="row">
+    <div class="col-12 mb-4">
+      <div class="card rounded-12 shadow-dark-80">
+        <div class="card-body px-3 px-md-4">
+
+          <div class="d-flex align-items-center">
+            <h4 class="card-header-title mb-0">{{this.model.venue.displayName}}</h4>
+            <div class="ms-auto">
+              <LinkTo class="btn btn-primary brand-bg-color" @route="customer.customer-home.bookings.create">
+                Make a booking
+              </LinkTo>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12">
+      {{#if this.model.services}}
+        <h2>Our Services:</h2>
+        <div class="row">
+          {{#each this.model.services key="id" as |obj|}}
+
+            <div class="col-12 col-md-6 col-lg-4 col-xl-3">
+              <LinkTo @route="customer.customer-home.services.details.profile" @model={{obj.id}}>
+                <figure class="card card-body app-card mb-4 mx-2 transition-3d-hover p-0 min-width-200">
+                  <div class="app-animation cover-photo">
+                    <img src={{obj.imageUrl}} alt="Service Cover">
+                  </div>
+                  <figcaption class="p-4 text-black-600">
+                    <h5 class="stretched-link">
+                      {{obj.displayName}}
+                    </h5>
+                    <div class="col-sm-12 profile-form-container">
+                      <div>
+                        <b>
+                          Price:
+                        </b>
+                        <Prices::show
+                          @currency={{this.model.business.currencySymbol}}
+                          @price={{obj.priceInCents}}/>
+                      </div>
+                      <div>
+                        <b>
+                          Duration:
+                        </b>
+                        <Durations::show @duration={{obj.durationInMinutes}}/>
+                      </div>
+                    </div>
+                  </figcaption>
+                </figure>
+              </LinkTo>
+            </div>
+          {{/each}}
+        </div>
+      {{else}}
+
+        <div class="card rounded-12 shadow-dark-80">
+          <div class="card-body px-3 px-md-4">
+
+            <EmptyList::Placeholder @message="No services so far."/>
+          </div>
+        </div>
+      {{/if}}
+    </div>
+
+    <div class="col-12 mb-5 p-4">
+
+      <LinkTo class="w-100 btn btn-primary brand-bg-color py-4" @route="customer.customer-home.bookings.create">
+        Make a booking
+      </LinkTo>
+
+    </div>
+
+    <div class="col-12">
+      {{#if this.model.employees}}
+        <h2>Our Employees:</h2>
+        <div class="row mt-3">
+          {{#each this.model.employees key="id" as |obj|}}
+
+            <div class="col-sm-6 col-md-4 col-lg-2">
+              <LinkTo @route="customer.customer-home.employees.details.profile" @model={{obj.id}}>
+                <div class="text-center pb-3 min-width-150">
+                  <Users::AvatarInitials @user={{obj}} @size="100px" @class="d-flex align-self-center mb-2 margin-auto"/>
+                  <div class="text-center text-black">
+                    {{obj.fullName}}
+                  </div>
+                </div>
+
+              </LinkTo>
+            </div>
+          {{/each}}
+        </div>
+      {{else}}
+
+        <div class="card rounded-12 shadow-dark-80">
+          <div class="card-body px-3 px-md-4">
+
+            <EmptyList::Placeholder @message="No employees so far."/>
+          </div>
+        </div>
+      {{/if}}
+    </div>
+
+    <div class="col-12 mb-5 p-4">
+      <LinkTo class="w-100 btn btn-primary brand-bg-color py-4" @route="customer.customer-home.bookings.create">
+        Make a booking
+      </LinkTo>
+    </div>
+  </div>
+</div>

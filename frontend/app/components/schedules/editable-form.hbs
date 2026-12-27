@@ -1,0 +1,31 @@
+<div class="row">
+  <div class="col-12 col-lg-10 col-xl-8">
+    <div class="accordion" id="schedule-days">
+      {{#each this.days as |day|}}
+        <div class="accordion-item">
+          <Schedules::OneDaySchedule
+            @day={{day}}
+            @schedule={{@objectWithSchedule}}
+          />
+        </div>
+      {{/each}}
+    </div>
+  </div>
+</div>
+<div class="row mt-3">
+  <div class="col-sm-12 col-md-6 col-lg-4">
+    <button
+      type="button"
+      class="btn btn-primary brand-bg-color"
+      {{on "click" this.onDone}}
+    >Save Schedule</button>
+    <button
+      type="button"
+      class="link-button ms-3 small"
+      {{on "click" this.onCancel}}
+    ><FaIcon @icon="xmark" /> Cancel</button>
+    {{#if this.errorMessage}}
+      <p>{{this.errorMessage}}</p>
+    {{/if}}
+  </div>
+</div>

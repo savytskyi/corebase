@@ -1,0 +1,8 @@
+<div class="account-layout">
+  <header class="account-banner">
+    {{app-config "brand_name"}}
+  </header>
+  <main class="account-panel {{if @centered "align-items-center"}} {{if @customer "account-panel-customer"}}">
+    {{yield}}
+  </main>
+</div>

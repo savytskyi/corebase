@@ -1,0 +1,61 @@
+<div class="row">
+  <div class="col-sm-12 col-md-6 col-lg-4 profile-form-container">
+    <b>Venue Managers ({{this.model.venue.managers.length}} of {{this.model.business.managers.length}}):</b>
+    <div class="grid-container">
+      <div class="row">
+        {{#each this.model.business.managers key="id" as |obj|}}
+          <Checkbox::UserForm
+            @obj={{obj}}
+            @id="manager_{{obj.id}}"
+            @arrayKey="managers"
+            @inverseKey="venues"
+            @array={{this.model.venue.managers}}
+            @objectToSave={{this.model.venue}}
+          />
+        {{/each}}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-12 col-md-6 col-lg-4 profile-form-container">
+    <b>Venue Employees ({{this.model.venue.employees.length}} of {{this.model.business.employees.length}}):</b>
+    <div class="grid-container">
+      <div class="row">
+        {{#each this.model.business.employees key="id" as |obj|}}
+          <Checkbox::UserForm
+            @obj={{obj}}
+            @id="employee_{{obj.id}}"
+            @arrayKey="employees"
+            @inverseKey="venues"
+            @array={{this.model.venue.employees}}
+            @objectToSave={{this.model.venue}}
+          />
+        {{/each}}
+        <LinkTo class="mt-4" @route="app.businesses.profile.employees.create">
+          + Invite Employee
+        </LinkTo>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-12 col-md-6 col-lg-4 profile-form-container">
+    <b>Available Services ({{this.model.venue.services.length}} of {{this.model.services.length}}):</b>
+    <div class="grid-container">
+      <div class="row">
+        {{#each this.model.services key="id" as |obj|}}
+          <Checkbox::UserForm
+            @obj={{obj}}
+            @id="service_{{obj.id}}"
+            @arrayKey="services"
+            @inverseKey="venues"
+            @array={{this.model.venue.services}}
+            @objectToSave={{this.model.venue}}
+          />
+        {{/each}}
+        <LinkTo class="mt-4" @route="app.businesses.profile.services.create">
+          + Create Service
+        </LinkTo>
+      </div>
+    </div>
+  </div>
+</div>

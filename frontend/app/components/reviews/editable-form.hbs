@@ -1,0 +1,75 @@
+<form {{on "submit" this.onDone}}>
+  <div class="row">
+    <div class="form-group col-md-6">
+      <label for="venueId">Venue:</label>
+      <PowerSelect
+        @searchEnabled={{true}}
+        @searchField="displayName"
+        @options={{@venues}}
+        @selected={{@review.venue}}
+        @onChange={{this.updateVenue}} as |obj|>
+        {{obj.displayName}}
+      </PowerSelect>
+    </div>
+
+    <div class="form-group col-md-6">
+      <label for="bookingId">Booking:</label>
+      <PowerSelect
+        @searchEnabled={{true}}
+        @searchField="startAt"
+        @options={{this.bookingsForVenue}}
+        @selected={{@review.booking}}
+        @onChange={{this.updateBooking}} as |obj|>
+        {{obj.venueId}}: {{obj.startAt}} - {{obj.endAt}}
+      </PowerSelect>
+    </div>
+
+    <div class="form-group col-md-6">
+      <label for="serviceId">Service:</label>
+      <PowerSelect
+        @searchEnabled={{true}}
+        @searchField="displayName"
+        @options={{this.servicesForBooking}}
+        @selected={{this.selectedService}}
+        @onChange={{this.updateService}} as |obj|>
+        {{obj.displayName}}
+      </PowerSelect>
+    </div>
+
+    <div class="form-group col-md-6">
+      <label for="comments">Comments:</label>
+      <Input class="form-control" id="comments" @value={{@review.comments}}/>
+    </div>
+
+    <div class="form-group col-md-6">
+      <label for="rating">Rating:</label>
+      <Reviews::Stars @rating={{@review.rating}} @editable={{true}} @onRatingChange={{this.onRatingChange}}/>
+    </div>
+
+    <div class="col-sm-12">
+      <hr>
+    </div>
+
+    <Files::Upload
+      @multiple="true"
+      @showImagesGrid={{true}}
+      @imageParent={{@review}}
+      @imageIdKey="reviewId"
+      @imageKey="review"
+      @text="Upload New Review Image"
+      @business={{@business}}
+    />
+
+    <div class="col-sm-12 col-md-6margin-top-10">
+      <button type="submit" class="main-button">{{@buttonText}}</button>
+      {{#if @transitionToCancel}}
+        <div class="text-center margin-20">
+          <button class="link-button" type="button" {{on "click" this.onCancel}}><FaIcon @icon="xmark"/> Cancel</button>
+        </div>
+      {{/if}}
+      {{#if this.errorMessage}}
+        <p>{{this.errorMessage}}</p>
+      {{/if}}
+    </div>
+  </div>
+</form>

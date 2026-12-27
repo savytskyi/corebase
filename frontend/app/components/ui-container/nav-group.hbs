@@ -1,0 +1,18 @@
+<li class="nav-item">
+  <button type="button" class="nav-link workspace-link workspace-group-button collapsed"
+          data-bs-toggle="collapse" data-bs-target="#{{@id}}" aria-controls={{@id}}
+          aria-expanded="false" title={{@label}}>
+    <img class="workspace-link-icon" alt="" role="none" src={{@icon}}>
+    <span>{{@label}}</span>
+    {{#if @unread}}
+      <span class="unread-messages-dot" aria-label="Unread messages">
+        <FaIcon @icon="circle-dot"/>
+      </span>
+    {{/if}}
+  </button>
+  <div class="collapse" id={{@id}} data-bs-parent="#workspace-staff-menu">
+    <ul class="nav flex-column workspace-submenu">
+      {{yield}}
+    </ul>
+  </div>
+</li>

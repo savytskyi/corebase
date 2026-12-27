@@ -1,0 +1,65 @@
+<div class="card rounded-12 shadow-dark-80">
+  <div class="px-3 px-md-4 py-3 border-bottom border-gray-200 d-flex align-items-center">
+    <h6 class="mb-0 py-1">
+      {{#if @selectedSlot}}
+        Selected Booking Time:
+      {{else}}
+        Select Booking Time:
+      {{/if}}
+    </h6>
+    <div class="ms-auto">
+    </div>
+  </div>
+  <div class="card-body px-3 px-md-4">
+    <div class="row">
+      {{#if @date}}
+        <div class="table-responsive mb-0">
+          <table class="table card-table table-nowrap">
+            <thead>
+            <tr>
+              <th>{{this.selectedDateReadable}}</th>
+              <th>Employee</th>
+            </tr>
+            </thead>
+            <tbody>
+            {{#if @selectedSlot}}
+              <Booking::TimeframePerEmployee
+                @timeframe={{@selectedSlot}}
+                @venue={{@booking.venue}}
+                @selectedTime={{@booking.startAt}}
+                @business={{@business}}
+                @selectedEmployee={{@selectedEmployee}}
+                @employee={{@selectedEmployee}}
+                @isStatic={{true}}
+                @onReset={{@onReset}}
+              />
+            {{else}}
+              {{#each @slots as |slot|}}
+                {{#each slot.employees as |employee|}}
+                  <Booking::TimeframePerEmployee
+                    @timeframe={{slot}}
+                    @venue={{@booking.venue}}
+                    @selectedTime={{@booking.startAt}}
+                    @business={{@business}}
+                    @selectedEmployee={{@selectedEmployee}}
+                    @employee={{employee}}
+                    @onSelect={{@onSelect}}
+                  />
+                {{/each}}
+              {{/each}}
+            {{/if}}
+            </tbody>
+          </table>
+        </div>
+      {{else}}
+        <b>
+          Please select a date in the calendar.
+        </b>
+      {{/if}}
+    </div>
+
+    <div class="row g-0 align-items-center checklist-box px-4 py-3 border-top border-gray-200">
+
+    </div>
+  </div>
+</div>

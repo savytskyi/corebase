@@ -1,0 +1,35 @@
+{{page-title "Signup"}}
+
+<div class="login-form p-3 p-sm-5">
+  <h1 class="mb-3">Confirm your email address</h1>
+  <p>
+    Enter the password you chose when you signed up as <b>{{this.model.email}}</b>.
+  </p>
+  <form {{on "submit" this.verifyCode}}>
+    <div class="mb-4">
+      <label class="form-label form-label-lg" for="password">Password</label>
+      <input
+        class="form-control form-control-lg"
+        type="password"
+        id="password"
+        autocomplete="current-password"
+        value={{this.password}}
+        {{on "input" this.updatePassword}}
+      >
+    </div>
+    <button type="submit" class="btn btn-xl btn-primary" disabled={{this.sendingData}}>
+      {{#if this.sendingData}}
+        <FaIcon @icon="circle-notch" @spin={{true}}/>
+      {{/if}}
+      Confirm
+    </button>
+  </form>
+  {{#if this.errorMessage}}
+    <p class="text-danger mt-3" role="alert">{{this.errorMessage}}</p>
+  {{/if}}
+  <p class="mt-4">
+    You did not sign up, or do not know the password?
+    <LinkTo @route="signup">Create an account</LinkTo>
+    with a password of your own. This link then stops working.
+  </p>
+</div>

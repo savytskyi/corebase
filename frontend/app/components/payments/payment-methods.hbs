@@ -1,0 +1,42 @@
+<div class="bg-white rounded-12 shadow-dark-80 mb-3">
+  <div class="border-bottom border-gray-200 px-4 px-md-5 py-4 d-flex align-items-center">
+    <h5 class="mb-0">Payment Methods</h5>
+  </div>
+  <div class="px-4 px-md-5 py-4">
+
+    {{#each @allCards key="id" as |obj|}}
+      <div class="d-flex align-items-center">
+        <div class="d-md-flex align-items-center">
+          <span class="me-3 mb-2">
+            <FaIcon @icon="credit-card"/>
+          </span>
+          <div>
+            <h6 class="font-weight-normal">
+              Card, ending in {{obj.lastDigits}}
+            </h6>
+            <small>
+              <button type="button" class="link-button grey-text" {{on "click" (fn this.removeCard obj)}}>
+                {{#if this.loadingRemoveCard}}
+                  <FaIcon @icon="circle-notch" @spin={{true}}/> Removing...
+                {{else}}
+                  <FaIcon @icon="trash"/>
+                  Remove
+                {{/if}}
+              </button>
+            </small>
+          </div>
+        </div>
+        <div class="ms-auto dropdown">
+        </div>
+        <hr class="bg-gray-200 my-4">
+      </div>
+    {{else}}
+      <div class="col-sm-12 padding-10">
+        <div>
+          No payment methods added yet. You can add one with the <b>Add Payment Method</b> form.
+        </div>
+      </div>
+
+    {{/each}}
+  </div>
+</div>

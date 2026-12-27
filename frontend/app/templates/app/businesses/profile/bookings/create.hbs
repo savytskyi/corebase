@@ -1,0 +1,31 @@
+<div class="grid-container">
+  <div class="row">
+    <div class="cell col-sm-12">
+      <div class="font-10pt">
+        <UiContainer::BackButton/>
+      </div>
+      <div class="margin-20"></div>
+      <div>
+        <h1 class="form-header montserrat-bold">CREATE NEW BOOKING</h1>
+      </div>
+      <div class="col-sm-12"></div>
+      <div class="margin-20"></div>
+    </div>
+
+      {{! The form keeps what was chosen, so every booking needs one of its own. }}
+      {{#each (array this.model.booking) key="@identity" as |booking|}}
+        <Booking::EditableForm
+          @venues={{this.model.venues}}
+          @services={{this.model.services}}
+          @employees={{this.model.employees}}
+          @customers={{this.model.customers}}
+          @booking={{booking}}
+          @business={{this.model.business}}
+          @transitionTo='app.businesses.profile.bookings'
+          @transitionToCancel='app.businesses.profile.bookings'
+          @userWhoCreatesBooking={{this.model.user}}
+          @buttonText="Create"/>
+      {{/each}}
+
+  </div>
+</div>

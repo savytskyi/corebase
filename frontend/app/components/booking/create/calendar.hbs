@@ -1,0 +1,13 @@
+<EmberFlatpickr
+  @locale="en"
+  @altInput={{true}}
+  @altInputClass="hidden-calendar-input"
+  @enableTime={{false}}
+  @date={{@date}}
+  @minDate={{this.today}}
+  @enable={{this.enabledDates}}
+  @inline={{true}}
+  @onReady={{this.onReady}}
+  @onChange={{this.onChange}}
+  {{did-update this.redraw @dates}}
+/>

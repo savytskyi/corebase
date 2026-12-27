@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="374" viewBox="0 0 840 374" role="img" aria-labelledby="title description">
+  <title id="title">Corebase application architecture</title>
+  <desc id="description">The Ember.js web dashboard, customer booking pages and embeddable widget share a Node.js and Koa API with the white-label Flutter app for iOS and Android. The API handles booking, scheduling and payments, uses PostgreSQL and Redis, and connects to optional external services.</desc>
+  <defs>
+    <style>
+      svg { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .canvas { fill: #191625; stroke: #494057; }
+      .client { fill: #252033; stroke: #5d506f; }
+      .api { fill: #34284d; stroke: #9279be; }
+      .data { fill: #222b3a; stroke: #596c83; }
+      .external { fill: #252033; stroke: #8d7e9f; stroke-dasharray: 4 4; }
+      .heading { fill: #f4effc; font-size: 21px; font-weight: 650; }
+      .copy { fill: #d1c7df; font-size: 17px; }
+      .accent { fill: #d5c1f9; }
+      .connection, .arrow { fill: none; stroke: #ad9cbe; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+      .optional { stroke-dasharray: 4 4; }
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path class="arrow" d="M4 2l5 4-5 4"/>
+    </marker>
+  </defs>
+
+  <rect class="canvas" x="0.5" y="0.5" width="839" height="373" rx="14"/>
+  <g aria-hidden="true">
+    <path class="connection" d="M218 114v16h404v-16"/>
+    <path class="connection" d="M420 130v18" marker-end="url(#arrow)"/>
+    <path class="connection" d="M218 222v30" marker-end="url(#arrow)"/>
+    <path class="connection optional" d="M622 222v30"/>
+  </g>
+
+  <g>
+    <rect class="client" x="24" y="24" width="388" height="90" rx="9"/>
+    <text class="heading" x="44" y="52">Web <tspan class="copy">· Ember.js</tspan></text>
+    <text class="copy" x="44" y="76">Management dashboard</text>
+    <text class="copy" x="44" y="98">Booking pages and embeddable widget</text>
+  </g>
+  <g>
+    <rect class="client" x="428" y="24" width="388" height="90" rx="9"/>
+    <text class="heading" x="448" y="52">Mobile <tspan class="copy">· Flutter</tspan></text>
+    <text class="copy" x="448" y="76">White-label app for iOS and Android</text>
+  </g>
+
+  <g>
+    <rect class="api" x="24" y="148" width="792" height="74" rx="9"/>
+    <text class="heading" x="44" y="178">Shared API <tspan class="copy accent">· Node.js / Koa</tspan></text>
+    <text class="copy" x="44" y="202">Business logic for booking, scheduling and payments</text>
+  </g>
+
+  <g>
+    <rect class="data" x="24" y="252" width="388" height="98" rx="9"/>
+    <text class="heading" x="44" y="283">Data</text>
+    <text class="copy" x="44" y="307">PostgreSQL and Redis</text>
+  </g>
+  <g>
+    <rect class="external" x="428" y="252" width="388" height="98" rx="9"/>
+    <text class="heading" x="448" y="283">Optional integrations</text>
+    <text class="copy" x="448" y="307">Stripe Connect, email and SMS</text>
+    <text class="copy" x="448" y="329">File storage and push notifications</text>
+  </g>
+</svg>

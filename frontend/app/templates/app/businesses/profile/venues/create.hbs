@@ -1,0 +1,23 @@
+{{page-title "Create a Venue"}}
+<div class="grid-container">
+  <div class="row">
+    <div class="cell col-sm-12">
+      <div class="font-10pt">
+        <UiContainer::BackButton/>
+      </div>
+
+      <div class="margin-20"></div>
+      <div>
+        <h1 class="form-header montserrat-bold">CREATE NEW VENUE</h1>
+      </div>
+      <div class="col-sm-12"></div>
+      <div class="margin-20"></div>
+    </div>
+    <Venues::EditableForm
+      @venue={{this.model.venue}}
+      @business={{this.model.business}}
+      @transitionTo='app.businesses.profile.venues'
+      @transitionToCancel='app.businesses.profile.venues'
+      @buttonText="Create"/>
+  </div>
+</div>

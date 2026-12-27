@@ -1,0 +1,24 @@
+<div class="p-3">
+  <div class="input-group rounded mb-3 chat-search">
+    <Input @type="search"
+           class="form-control rounded chat-search"
+           placeholder="Search" aria-label="Search"
+           aria-describedby="search-addon" @value={{this.searchQuery}} />
+    <span class="input-group-text border-0" id="search-addon">
+      <FaIcon @icon="search"/>
+    </span>
+  </div>
+  <div data-simplebar class="chat-list">
+    <ul class="list-unstyled mb-0">
+      {{#each this.shownRooms key="id" as |room|}}
+        <Messaging::ListRow @room={{room}} @business={{@business}} @meId={{@me.id}} @chatScreenRoute={{@chatScreenRoute}} />
+      {{/each}}
+      {{#each this.contactGroups key="title" as |group|}}
+        <li>{{group.title}}:</li>
+        {{#each group.users key="id" as |user|}}
+          <Messaging::ListRow @user={{user}} @business={{@business}} @meId={{@me.id}} @onRoomCreate={{this.onRoomCreate}} @chatScreenRoute={{@chatScreenRoute}} />
+        {{/each}}
+      {{/each}}
+    </ul>
+  </div>
+</div>

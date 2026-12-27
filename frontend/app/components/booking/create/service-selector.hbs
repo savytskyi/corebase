@@ -1,0 +1,37 @@
+<div class="card h-100 rounded-12 shadow-dark-80">
+  <div class="px-3 px-md-4 py-3 border-bottom border-gray-200 d-flex align-items-center">
+    <h6 class="mb-0 py-1">Select Services:</h6>
+    <div class="ms-auto">
+    </div>
+  </div>
+  <div class="card-body px-3 px-md-4">
+    <div class="check-list">
+      <div class="row">
+        {{#each this.availableServices key="id" as |service|}}
+          <Booking::Checkbox
+            @service={{service}}
+            @booking={{@booking}}
+            @bookingItems={{@booking.bookingItems}}
+            @onChange={{@onServicesUpdate}}
+            @business={{@business}}
+          />
+        {{else}}
+          <div class="form-check mb-3 pt-1">
+            No services available for the selected venue: {{@booking.venue.displayName}}
+          </div>
+        {{/each}}
+      </div>
+
+    </div>
+  </div>
+  <div class="row g-0 align-items-center checklist-box px-4 py-3 border-top border-gray-200">
+    {{#if @booking.bookingItems.length}}
+      <div class="form-check pt-1">
+        Selected services: {{@booking.bookingItems.length}}; Total duration: {{this.totalServicesDuration}}min.
+      </div>
+      <div class="form-check mb-3 ">
+        Available Employees: {{@eligibleEmployees.length}} of {{@employees.length}}
+      </div>
+    {{/if}}
+  </div>
+</div>

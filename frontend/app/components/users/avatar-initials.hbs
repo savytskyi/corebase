@@ -1,0 +1,10 @@
+{{#if @user.imageUrl}}
+  <div style={{css width=@size height=@size line-height=@size}} class="custom_avatar {{@class}}">
+    <img src={{@user.imageUrl}} class="custom_avatar_img" alt="Booking Cover">
+    <span class="custom_avatar_text">{{@user.initials}}</span>
+  </div>
+{{else}}
+  <div style={{css width=@size height=@size line-height=@size}} class="d-inline-flex align-items-center justify-content-center rounded-circle {{@class}}">
+    {{@user.initials}}
+  </div>
+{{/if}}

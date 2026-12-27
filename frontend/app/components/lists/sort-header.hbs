@@ -1,0 +1,8 @@
+<th aria-sort={{if (eq @key @sortKey) (if @isReversed "descending" "ascending")}}>
+  <button type="button" class="link-button sort-button" {{on "click" (fn @onSort @key)}}>
+    {{yield}}
+    {{#if (eq @key @sortKey)}}
+      <FaIcon @icon={{if @isReversed "chevron-up" "chevron-down"}}/>
+    {{/if}}
+  </button>
+</th>

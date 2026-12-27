@@ -1,0 +1,68 @@
+{{page-title "Transactions List"}}
+<div class="row">
+  <div class="col-12 mb-4">
+    <div class="card rounded-12 shadow-dark-80">
+      <div class="d-flex align-items-center px-4 py-3">
+        <h6 class="card-header-title mb-0">TRANSACTIONS</h6>
+        <div class="ms-auto">
+        </div>
+      </div>
+      <div class="table-responsive mb-0">
+        {{#if this.sortedObjects}}
+          <table class="table card-table table-nowrap">
+            <thead>
+            <tr>
+              <th class="user-photo-table-header">Customer Name</th>
+              <th>Booking Date</th>
+              <th>Amount Paid</th>
+              <th>Cleared</th>
+              <th>Paid with</th>
+            </tr>
+            </thead>
+            <tbody>
+            {{#each this.sortedObjects key="id" as |obj|}}
+              <tr class="clickable-row">
+                <td class="clickable-table-row">
+<LinkTo class="row-link stretched-link" @route="app.businesses.profile.transactions.details.profile" @model={{obj.id}}>
+{{#if obj.user.imageUrl}}
+                    <img alt="" role="none" class="user-photo-list" src={{obj.user.imageUrl}}/>
+                  {{else}}
+                    <Users::AvatarPlaceholder @user={{obj.user}} @size="20pt" @class=""/>
+                  {{/if}}
+                  <span class="user-photo-text">
+                    {{obj.user.fullName}}
+                  </span>
+</LinkTo>
+</td>
+                <td class="clickable-table-row secondary-info"><FaIcon @icon="clock"/> {{#if obj.booking.startAt}}<Dates::FullDate @venue={{obj.booking.venue}} @date={{obj.booking.startAt}} @dateFormat="ddd, MMM DD, HH:mm"/>{{/if}}</td>
+                <td class="clickable-table-row secondary-info">
+                  <Prices::show @currency={{this.model.business.currencySymbol}}
+                                @price={{obj.amountInCents}}/>
+                </td>
+                <td class="clickable-table-row secondary-info">
+                  {{#if (eq obj.paymentMethodType "cash")}}
+                    <FaIcon @icon="check"/>
+                  {{else if obj.isGivenBack}}
+                    <FaIcon @icon="rotate-left"/> Refunded
+                  {{else if obj.stripeCleared}}
+                    <FaIcon @icon="check"/> {{moment-format obj.clearedAt 'MMM DD, HH:mm'}}
+                  {{else}}
+                    <FaIcon @icon="xmark"/>
+                  {{/if}}
+                </td>
+                <td class="clickable-table-row secondary-info">{{#if (eq obj.paymentMethodType "cash")}}Cash{{else if obj.paymentMethod.lastDigits}}{{obj.paymentMethod.readablePaymentMethodType}} (*{{obj.paymentMethod.lastDigits}}){{else}}Card{{/if}}</td>
+              </tr>
+            {{/each}}
+            </tbody>
+          </table>
+
+        {{else}}
+          <EmptyList::Placeholder @message="No transactions so far."/>
+        {{/if}}
+        <Lists::Pager @list={{this.model.transactions}}/>
+        {{outlet}}
+
+      </div>
+    </div>
+  </div>
+</div>

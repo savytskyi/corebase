@@ -1,0 +1,10 @@
+{{#each this.stars key="value" as |star|}}
+  {{#if @editable}}
+    <button type="button" class="link-button" aria-label="{{star.value}} of 5" {{on "click" (fn this.rate star.value)}}>
+      <FaIcon @icon="star" class={{star.className}}/>
+    </button>
+  {{else}}
+    <FaIcon @icon="star" class={{star.className}}/>
+  {{/if}}
+{{/each}}
+{{@rating}}

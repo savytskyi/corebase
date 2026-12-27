@@ -1,0 +1,18 @@
+<th class="font-10pt">
+  <PowerSelect
+    class="list-filter"
+    @dropdownClass="font-10pt"
+    @searchField={{@labelKey}}
+    @searchEnabled={{if @labelKey true false}}
+    @options={{@options}}
+    @search={{@search}}
+    @selected={{@selected}}
+    @onChange={{@onChange}} as |option|>
+    {{this.label option}}
+  </PowerSelect>
+  {{#if @selected}}
+    <button type="button" class="link-button text-decoration-underline" {{on "click" this.clear}}>
+      <FaIcon @icon="circle-xmark"/> Clear Filter
+    </button>
+  {{/if}}
+</th>

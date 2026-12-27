@@ -1,0 +1,28 @@
+<div class="col-sm-12 margin-top-30">
+  <h3>Terms of Service</h3>
+  <p>Below you can provide your custom Terms of Service text.</p>
+  <p>
+    Public link:
+    <button class="link-button" type="button" {{on "click" this.copyPubUrl}}>
+      {{#if this.showCopiedText}}
+        <span class="badge badge-success copy-badge">
+        Copied!
+      </span>
+      {{else}}
+        <span class="badge badge-primary copy-badge">
+        {{this.document.pubTOSUrl}}
+          <FaIcon class="icon-after" @icon="copy"/>
+      </span>
+      {{/if}}
+    </button>
+  </p>
+  <Textarea aria-label="Terms of service"
+    class="form-control"
+    @value={{this.document.termsOfService}}
+    rows="10"
+  />
+  <button type="button" class="purple-link-button" {{on "click" this.save}}>Save</button>
+  {{#if this.isLoading}}
+    <FaIcon @icon="circle-notch" @spin={{true}}/> Saving...
+  {{/if}}
+</div>

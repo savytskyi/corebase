@@ -1,0 +1,44 @@
+<div class="row">
+  <div class="col-12 mb-4">
+    <div class="card rounded-12 shadow-dark-80">
+      <div class="card-body px-3 px-md-4">
+        <div class="align-items-center pb-3 mb-2">
+          <div class="font-10pt">
+            <UiContainer::BackButton/>
+          </div>
+        </div>
+
+        <div class="align-items-center border-bottom border-gray-200 pb-3 mb-2">
+          <div class="row">
+            {{#if this.model.venue.imageUrl}}
+              <div class="col-12 col-md-auto">
+                <div class="user-photo-main">
+                  <img src={{this.model.venue.imageUrl}} alt={{this.model.venue.displayName}}/>
+                </div>
+              </div>
+            {{else}}
+              <div class="col-12 col-md-auto">
+                <div class="user-photo-main monogram" aria-hidden="true">{{initials this.model.venue.displayName}}</div>
+              </div>
+            {{/if}}
+            <div class="col-12 col-md">
+              <h3 class="card-header-title mb-0">{{this.model.venue.displayName}}</h3>
+              <div class="align-items-center pb-3 mb-2">
+                <div class="margin-10"></div>
+                <div class="btn-group margin-top-10" role="group" aria-label="Basic example">
+                  <LinkTo class="btn btn-primary brand-bg-color profile-link"  @route="app.businesses.profile.venues.details.profile" @model={{this.model}}>Main Data</LinkTo>
+                  <LinkTo class="btn btn-primary brand-bg-color profile-link"  @route="app.businesses.profile.venues.details.settings" @model={{this.model}}>Settings</LinkTo>
+                  <LinkTo class="btn btn-primary brand-bg-color profile-link"  @route="app.businesses.profile.venues.details.schedule" @model={{this.model}}>Schedule</LinkTo>
+                  <LinkTo class="btn btn-primary brand-bg-color profile-link"  @route="app.businesses.profile.venues.details.bookings" @model={{this.model}}>Bookings</LinkTo>
+                  <LinkTo class="btn btn-primary brand-bg-color profile-link"  @route="app.businesses.profile.venues.details.images" @model={{this.model}}>Images</LinkTo>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {{outlet}}
+      </div>
+    </div>
+  </div>
+</div>

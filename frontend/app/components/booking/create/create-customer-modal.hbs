@@ -1,0 +1,15 @@
+<div class="modal fade" id="new-customer-modal" tabindex="-1" aria-labelledby="new-customer-modalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="new-customer-modalLabel">Create Customer</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <Users::CreateCustomer
+          @businessId={{@business.id}}
+          @onCreate={{this.onCustomerCreate}}/>
+      </div>
+    </div>
+  </div>
+</div>

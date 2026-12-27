@@ -1,0 +1,113 @@
+<form {{on "submit" this.onDone}}>
+  <div class="row">
+    <div class="form-group col-md-6">
+      <label for="displayName">Display Name:</label>
+      <Input class="form-control" id="displayName" @value={{@venue.displayName}} placeholder="Display Name"/>
+    </div>
+
+    <div class="form-group col-md-6">
+      <label for="legalName">Legal Name:</label>
+      <Input class="form-control" id="legalName" @value={{@venue.legalName}} placeholder="Legal Name"/>
+    </div>
+
+    <div class="form-group col-md-6">
+      <label for="country">Country:</label>
+      <Input class="form-control" id="country" @value={{@venue.country}} placeholder="Coutry"/>
+    </div>
+
+    <div class="form-group col-md-6">
+      <label for="state">State:</label>
+      <Input class="form-control" id="state" @value={{@venue.state}} placeholder="State"/>
+    </div>
+
+    <div class="form-group col-md-6">
+      <label for="city">City:</label>
+      <Input class="form-control" id="city" @value={{@venue.city}} placeholder="City"/>
+    </div>
+
+    <div class="form-group col-md-6">
+      <label for="zip">ZIP:</label>
+      <Input class="form-control" id="zip" @value={{@venue.zip}} placeholder="ZIP Code"/>
+    </div>
+
+    <div class="form-group col-md-6">
+      <label for="address1">Address 1:</label>
+      <Input class="form-control" id="address1" @value={{@venue.address1}} placeholder="Address 1"/>
+    </div>
+
+    <div class="form-group col-md-6">
+      <label for="address2">Address 2:</label>
+      <Input class="form-control" id="address2" @value={{@venue.address2}} placeholder="Address 2"/>
+    </div>
+
+    <div class="form-group col-md-6">
+      <label for="phone">Phone Number:</label>
+
+      <PhoneNumbers::Input @object={{@venue}} @onPhoneValidation={{this.onPhoneValidation}}/>
+    </div>
+
+    <div class="form-group col-md-6">
+      <label for="email">Email Address:</label>
+      <Input class="form-control" id="email" @value={{@venue.email}} placeholder="Email Address"/>
+    </div>
+
+    <div class="form-group col-md-6">
+      <label for="instagramUrl">Instagram URL:</label>
+      <Input class="form-control" id="instagramUrl" @value={{@venue.instagramUrl}} placeholder="https://instagram.com/example"/>
+    </div>
+
+    <div class="form-group col-md-6">
+      <label for="facebookUrl">Facebook URL:</label>
+      <Input class="form-control" id="facebookUrl" @value={{@venue.facebookUrl}} placeholder="https://facebook.com/example"/>
+    </div>
+
+    <div class="form-group col-md-6">
+      <label for="linkedIn">LinkedIn URL:</label>
+      <Input class="form-control" id="linkedIn" @value={{@venue.linkedinUrl}} placeholder="https://linkedin.com/example"/>
+    </div>
+
+    <div class="form-group col-md-6">
+      <label for="tikTok">TikTok URL:</label>
+      <Input class="form-control" id="tikTok" @value={{@venue.tiktokUrl}} placeholder="https://tiktok.com/example"/>
+    </div>
+
+    <div class="form-group col-md-6">
+      <label for="snapchat">Snapchat URL:</label>
+      <Input class="form-control" id="snapchat" @value={{@venue.snapchatUrl}} placeholder="https://snapchat.com/example"/>
+    </div>
+
+    <div class="form-group col-md-6">
+      <label for="timezoneName">Timezone:</label>
+      <Venues::EditTimezone
+        @venue={{@venue}}/>
+    </div>
+
+    <div class="form-group col-md-6">
+      <label for="">Please set the location of the venue below:</label>
+      <GoogleMaps::Display
+        @editable={{true}}
+        @venue={{@venue}}/>
+    </div>
+
+    <div class="form-group col-md-6">
+      <Files::Upload
+        @obj={{@venue}}
+        @text="Venue Photo"
+        @business={{@business}}
+      />
+    </div>
+
+    <div class="form-group col-md-6">
+      <div class="margin-20"></div>
+      <button type="submit" class="main-button">{{@buttonText}}</button>
+      {{#if @transitionToCancel}}
+        <div class="text-center margin-20">
+          <button class="link-button" type="button" {{on "click" this.onCancel}}><FaIcon @icon="xmark"/> Cancel</button>
+        </div>
+      {{/if}}
+      {{#if this.errorMessage}}
+        <p>{{this.errorMessage}}</p>
+      {{/if}}
+    </div>
+  </div>
+</form>

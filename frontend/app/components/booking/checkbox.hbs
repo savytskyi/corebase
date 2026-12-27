@@ -1,0 +1,14 @@
+<div class="col-sm-12 col-md-6 col-xl-3">
+  <div class="form-check mb-3 pt-1 px-4 px-md-3">
+    <input class="form-check-input" id={{@service.id}} type="checkbox" checked={{this.isSelected}} {{on "change" this.toggle}}/>
+    <label class="form-check-label ms-2" for={{@service.id}}>
+      {{@service.displayName}}
+      <small class="grey-text">
+
+        (<Prices::show @currency={{@business.currencySymbol}}
+                       @price={{@service.priceInCents}}/>,
+        {{#if @service.durationInMinutes}}<Durations::show @duration={{@service.durationInMinutes}}/>{{/if}})
+      </small>
+    </label>
+  </div>
+</div>

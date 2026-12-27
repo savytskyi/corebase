@@ -1,0 +1,125 @@
+<div class="row">
+
+  <div class="col-12">
+        <div class="d-flex align-items-center pb-3 mb-2">
+          <div class="font-10pt">
+            <UiContainer::BackButton/>
+          </div>
+        </div>
+  </div>
+</div>
+
+<div class="row">
+
+  <div class="col-lg-4">
+    <div class="bg-white rounded-12 shadow-dark-80 mb-3">
+      <div class="border-bottom border-gray-200 px-4 px-md-5 py-4 d-flex align-items-center">
+        <h5 class="mb-0">Push</h5>
+      </div>
+      <div class="px-4 px-md-5 py-4">
+        <div>
+          <b>Title:</b>
+          {{this.model.notification.pushTitle}}
+        </div>
+        <div>
+          <b>Message:</b>
+          {{this.model.notification.pushMessage}}
+        </div>
+        {{#if (or this.model.notification.pushSuccess this.model.notification.pushErrors)}}
+          <div>
+            <b>Accepted by provider / failed:</b>
+            {{this.model.notification.pushSuccess}} : {{this.model.notification.pushErrors}}
+          </div>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="bg-white rounded-12 shadow-dark-80 mb-3">
+      <div class="border-bottom border-gray-200 px-4 px-md-5 py-4 d-flex align-items-center">
+        <h5 class="mb-0">Email</h5>
+      </div>
+      <div class="px-4 px-md-5 py-4">
+        <div>
+          <b>Subject:</b>
+          {{this.model.notification.emailSubject}}
+        </div>
+        <div>
+          <b>Body:</b>
+          {{this.model.notification.emailBody}}
+        </div>
+        {{#if (or this.model.notification.emailSuccess this.model.notification.emailErrors)}}
+          <div>
+            <b>Accepted by provider / failed:</b>
+            {{this.model.notification.emailSuccess}} : {{this.model.notification.emailErrors}}
+          </div>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+
+  {{#if this.model.notification.smsBody}}
+    <div class="col-lg-4">
+      <div class="bg-white rounded-12 shadow-dark-80 mb-3">
+        <div class="border-bottom border-gray-200 px-4 px-md-5 py-4 d-flex align-items-center">
+          <h5 class="mb-0">SMS:</h5>
+        </div>
+        <div class="px-4 px-md-5 py-4">
+          <div>
+            <b>SMS Body:</b>
+            {{this.model.notification.smsBody}}
+          </div>
+          <div>Not sent: text messages are not supported.</div>
+        </div>
+      </div>
+    </div>
+  {{/if}}
+
+  <div class="col-sm-12">
+    <div class="card rounded-12 shadow-dark-80">
+      <div class="card-body px-3 px-md-4">
+
+        <div class="d-flex align-items-center border-bottom border-gray-200 pb-3 mb-2">
+          <h6 class="card-header-title mb-0">Notification Details</h6>
+          <div class="ms-auto">
+          </div>
+        </div>
+
+        <div class="table-responsive mb-0">
+          {{#if this.sortedUsers}}
+            <table class="table card-table table-nowrap font-10pt">
+              <thead>
+              <tr>
+                <th class="clickable-table-row">
+                  Full Name
+                </th>
+
+                <th class="clickable-table-row">
+                  Email
+                </th>
+
+                <th class="clickable-table-row">
+                  Phone #
+                </th>
+
+                <th>Delivery status</th>
+                <th>Read Status</th>
+              </tr>
+              </thead>
+              <tbody>
+              {{#each this.sortedUsers key="id" as |obj|}}
+                <Notifications::NotificationDetailsRow @obj={{obj}} @notification={{this.model.notification}}/>
+
+              {{/each}}
+              </tbody>
+            </table>
+
+          {{else}}
+            <EmptyList::Placeholder @message="No notifications yet."/>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

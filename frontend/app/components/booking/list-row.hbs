@@ -1,0 +1,103 @@
+<tr class="clickable-row">
+  {{#if @showPayments}}
+    <td class="clickable-table-row">
+      {{#if @booking.cancelledAt}}
+        <div class="warning-red">
+          Cancelled <FaIcon @icon="ban"/>
+        </div>
+      {{else}}
+        {{#if @booking.usesCash}}
+          {{if @booking.cashReceipt "Paid in cash" "Cash on arrival"}}
+          <FaIcon @icon="coins"/>
+        {{else if (eq @booking.paymentState "paid")}}
+          Paid
+          ✅
+        {{else if (or (eq @booking.paymentState "refunded") (eq @booking.paymentState "refund_pending"))}}
+          Refunded
+          <FaIcon @icon="rotate-left"/>
+        {{else}}
+          Waiting
+          🛑
+        {{/if}}
+      {{/if}}
+    </td>
+  {{/if}}
+  {{#if @showVenues}}
+    <td class="clickable-table-row">{{@booking.venue.displayName}}</td>
+  {{/if}}
+  {{#if @showServices}}
+    <td class="clickable-table-row secondary-info">
+      <ul>
+        {{#each @booking.bookingItems key="id" as |item|}}
+          <li>
+            {{item.service.displayName}}
+          </li>
+        {{/each}}
+      </ul>
+    </td>
+  {{/if}}
+  {{#if @showEmployees}}
+    <td class="clickable-table-row secondary-info">
+      <ul>
+        {{#each @booking.bookingItems key="id" as |item|}}
+          <li>
+            {{item.employee.fullName}}
+          </li>
+        {{/each}}
+      </ul>
+    </td>
+  {{/if}}
+  {{#if @showCustomers}}
+    <td class="clickable-table-row secondary-info">{{@booking.customer.fullName}}</td>
+  {{/if}}
+  {{#if @showComments}}
+    <td class="clickable-table-row text-wrap secondary-info comments-cell">{{@booking.comments}}</td>
+  {{/if}}
+  {{#if @showStartDate}}
+    <td class="clickable-table-row secondary-info">
+      <LinkTo class="row-link stretched-link" @route="app.businesses.profile.bookings.details.profile" @model={{@booking.id}}>
+        <Dates::FullDate @venue={{@booking.venue}}
+                       @date={{@booking.startAt}}
+                       @dateFormat="MMM DD, HH:mm"/>
+      </LinkTo>
+      {{#if @booking.cancelledAt}}
+
+        <span class="label alert">
+        <FaIcon @icon="ban"/> Cancelled on <Dates::FullDate @venue={{@booking.venue}} @date={{@booking.cancelledAt}} @dateFormat="MMM DD, HH:mm"/>
+      </span>
+      {{/if}}
+    </td>
+  {{/if}}
+  {{#if @showEndDate}}
+    <td class="clickable-table-row secondary-info">
+      <Dates::FullDate @venue={{@booking.venue}}
+                       @date={{@booking.endAt}}
+                       @dateFormat="HH:mm"/>
+    </td>
+  {{/if}}
+  {{#if @showFullDate}}
+    <td class="clickable-table-row secondary-info dates-cell">
+      <LinkTo class="row-link stretched-link" @route="app.businesses.profile.bookings.details.profile" @model={{@booking.id}}>
+        <Dates::FullDate @venue={{@booking.venue}}
+                       @startAt={{@booking.startAt}}
+                       @endAt={{@booking.endAt}}
+                        @multiline={{true}}
+                       @startAtFormat="MMM DD, HH:mm"
+                       @endAtFormat="HH:mm"/>
+      </LinkTo>
+      {{#if @booking.cancelledAt}}
+        <span class="label alert">
+        <FaIcon @icon="ban"/> Cancelled on <Dates::FullDate @venue={{@booking.venue}} @date={{@booking.cancelledAt}} @dateFormat="MMM DD, HH:mm"/>
+      </span>
+      {{/if}}
+    </td>
+  {{/if}}
+
+  {{#if @showRemove}}
+    <td class="secondary-info">
+      <button type="button" class="link-button font-10pt secondary-info row-action" aria-label="Remove" {{on "click" (fn @onRemoveTap @booking)}}>
+        <FaIcon @icon="trash"/>
+      </button>
+    </td>
+  {{/if}}
+</tr>

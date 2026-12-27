@@ -1,0 +1,21 @@
+<div class="col-sm-12 col-md-6 profile-form-container">
+  <b>Service name:</b>
+  {{this.model.service.displayName}}
+</div>
+<div class="col-sm-12 col-md-6 profile-form-container">
+  <b>Price:</b>
+  <Prices::show @currency={{this.model.business.currencySymbol}} @price={{this.model.service.priceInCents}}/>
+</div>
+<div class="col-sm-12 col-md-6 profile-form-container">
+  <b>Duration:</b>
+  <Durations::show @duration={{this.model.service.durationInMinutes}}/> <small class="grey-text">(or {{this.model.service.durationInMinutes}} min.)</small>
+</div>
+<div class="col-sm-12 col-md-6 profile-form-container">
+  <b>Description:</b>
+  {{this.model.service.description}}
+</div>
+<div class="col-sm-12 col-md-6 profile-form-container">
+  <small>
+    <LinkTo @route="app.businesses.profile.services.details.update" @model={{this.model}}>Edit</LinkTo>
+  </small>
+</div>

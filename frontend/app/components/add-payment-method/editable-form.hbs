@@ -1,0 +1,93 @@
+<div class="row">
+  {{#if this.isLoadingIntent}}
+    <div>
+      <FaIcon @icon="circle-notch" @spin={{true}}/>
+      Loading...
+    </div>
+  {{/if}}
+
+  {{#if @createIban}}
+    <div class="row">
+      <div class="col-sm-12 col-md-6 col-lg-4 form-group">
+        <span class="form-label">Country:</span>
+        <Businesses::CountrySelector
+          @onCountryChange={{this.onCountryChange}}
+          @currentCountry={{@business.country}}
+        />
+      </div>
+      <div class="col-sm-12 col-md-6 col-lg-4 form-group">
+        <span class="form-label">Currency:</span>
+        <PowerSelect
+          @options={{this.availableCurrencies}}
+          @selected={{this.selectedCurrency}}
+          @onChange={{this.onCurrencyChange}} as |obj|>
+          {{obj}}
+        </PowerSelect>
+      </div>
+      <div class="col-sm-12 col-md-6 col-lg-4 form-group">
+        <span class="form-label">Account Holder Type:</span>
+        <PowerSelect
+          @searchEnabled={{true}}
+          @searchField="name"
+          @options={{this.registrationTypes}}
+          @selected={{this.selectedRegistrationType}}
+          @onChange={{this.onRegistrationTypeChange}} as |obj|>
+          {{obj.name}}
+        </PowerSelect>
+      </div>
+      <div class="col-sm-12 col-md-6 form-group">
+        <label for="bankAccountNumber">Account Number (or IBAN):</label>
+        <Input class="form-control" id="bankAccountNumber" @value={{this.bankAccountNumber}}/>
+      </div>
+      {{#if this.shouldShowRoutingNumber}}
+        <div class="col-sm-12 col-md-6 form-group">
+          <label for="bankRoutingNumber">Routing Number (if applicable):</label>
+          <Input class="form-control" id="bankRoutingNumber" @value={{this.bankRoutingNumber}}/>
+        </div>
+      {{/if}}
+      <div class="col-sm-12 col-md-6 form-group">
+        <label for="bankAccountHolderName">Account Holder Name:</label>
+        <Input class="form-control" id="bankAccountHolderName" @value={{this.bankAccountHolderName}}/>
+      </div>
+      {{#if this.askPassword}}
+        <div class="col-sm-12 col-md-6 form-group">
+          <Users::CurrentPassword @value={{this.currentPassword}} @onInput={{this.updateCurrentPassword}}/>
+        </div>
+      {{/if}}
+    </div>
+  {{/if}}
+
+  {{#if @createCard}}
+    <div class="col-sm-12 margin-20">
+      <div class="card-field">
+        <div id="card-element"></div>
+      </div>
+      <div>{{this.cardErrors}}</div>
+    </div>
+  {{/if}}
+
+  {{#if this.errorMessage}}
+    <div class="col-sm-12 margin-20">
+      <span class="badge badge-danger">
+        <FaIcon @icon="ban"/>
+        Something went wrong. Error:
+      </span>
+      <p>
+        {{this.errorMessage}}
+      </p>
+    </div>
+  {{/if}}
+</div>
+
+{{#if this.stripeClientSecret}}
+  <div class="card-field-actions">
+    {{#if this.isLoadingSaving}}
+      <FaIcon @icon="circle-notch" @spin={{true}}/>
+      Saving...
+    {{else if @createCard}}
+      <button type="button" class="purple-link-button" {{on "click" this.savePaymentDetails}}>Save Payment Details</button>
+    {{else}}
+      <button type="button" class="purple-link-button" {{on "click" this.savePayoutDetails}}>Save Payout Details</button>
+    {{/if}}
+  </div>
+{{/if}}

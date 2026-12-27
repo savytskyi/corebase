@@ -1,0 +1,165 @@
+<div class="row">
+  <div class="col-sm-12">
+    <div class="card rounded-12 shadow-dark-80">
+      <div class="card-body px-3 px-md-4">
+        {{#if @showTitle}}
+
+          <div class="d-flex align-items-center border-bottom border-gray-200 pb-3 mb-2">
+            <h6 class="card-header-title mb-0">{{@showTitle}}</h6>
+            <div class="ms-auto">
+              <Dates::DatePopover class="btn btn-primary brand-bg-color" @date={{this.filter.date}} @onSelect={{fn this.setFilter "date"}}>
+                Show Calendar
+              </Dates::DatePopover>
+              {{#if this.currentBusiness.isAdminOrAbove}}
+                <LinkTo class="btn btn-primary brand-bg-color" @route="app.businesses.profile.reviews.create">
+                  Create Review
+                </LinkTo>
+              {{/if}}
+            </div>
+          </div>
+        {{/if}}
+        <div class="table-responsive mb-0">
+          {{#if this.reviews.length}}
+            <table class="table card-table table-nowrap font-10pt">
+              <thead>
+              <tr>
+                {{#if @showCustomers}}
+                  <Lists::SortHeader @key="customer" @sortKey={{this.sortKey}} @isReversed={{this.isReversed}} @onSort={{this.sort}}>Customer</Lists::SortHeader>
+                {{/if}}
+
+                {{#if @showEmployees}}
+                  <Lists::SortHeader @key="employee" @sortKey={{this.sortKey}} @isReversed={{this.isReversed}} @onSort={{this.sort}}>Employee</Lists::SortHeader>
+                {{/if}}
+
+                {{#if @showVenues}}
+                  <Lists::SortHeader @key="venue" @sortKey={{this.sortKey}} @isReversed={{this.isReversed}} @onSort={{this.sort}}>Venue</Lists::SortHeader>
+                {{/if}}
+
+                {{#if @showServices}}
+                  <Lists::SortHeader @key="service" @sortKey={{this.sortKey}} @isReversed={{this.isReversed}} @onSort={{this.sort}}>Service</Lists::SortHeader>
+                {{/if}}
+
+                {{#if @showDate}}
+                  <Lists::SortHeader @key="date" @sortKey={{this.sortKey}} @isReversed={{this.isReversed}} @onSort={{this.sort}}>Date</Lists::SortHeader>
+                {{/if}}
+
+                {{#if @showRating}}
+                  <Lists::SortHeader @key="rating" @sortKey={{this.sortKey}} @isReversed={{this.isReversed}} @onSort={{this.sort}}>Rating</Lists::SortHeader>
+                {{/if}}
+
+                {{#if @showRemove}}
+                  <td></td>
+                {{/if}}
+              </tr>
+              <tr>
+                {{#if @showCustomers}}
+                  <Lists::FilterHeader @options={{this.availableCustomers}} @selected={{this.filter.customer}} @labelKey="fullName" @onChange={{fn this.setFilter "customer"}} />
+                {{/if}}
+                {{#if @showEmployees}}
+                  <Lists::FilterHeader @options={{this.availableEmployees}} @selected={{this.filter.employee}} @labelKey="fullName" @onChange={{fn this.setFilter "employee"}} />
+                {{/if}}
+
+                {{#if @showVenues}}
+                  <Lists::FilterHeader @options={{this.availableVenues}} @selected={{this.filter.venue}} @labelKey="displayName" @onChange={{fn this.setFilter "venue"}} />
+                {{/if}}
+
+                {{#if @showServices}}
+                  <Lists::FilterHeader @options={{this.availableServices}} @selected={{this.filter.service}} @labelKey="displayName" @onChange={{fn this.setFilter "service"}} />
+                {{/if}}
+
+                {{#if @showDate}}
+                  <td></td>
+                {{/if}}
+
+                {{#if @showRating}}
+                  <td></td>
+                {{/if}}
+
+                {{#if @showRemove}}
+                  <td></td>
+                {{/if}}
+
+              </tr>
+              </thead>
+              <tbody>
+              {{#each this.sorted key="id" as |obj|}}
+                <tr class="clickable-row">
+                  {{#if @showCustomers}}
+                    <td class="clickable-table-row secondary-info">
+                      {{#if obj.customer.imageUrl}}
+                        <img alt="" role="none" class="user-photo-list" src={{obj.customer.imageUrl}}/>
+                      {{else}}
+                        <span class="user-photo-list-empty"></span>
+                      {{/if}}
+                      <span class="user-photo-text">
+                        {{obj.customer.fullName}}
+                      </span>
+                    </td>
+                  {{/if}}
+                  {{#if @showEmployees}}
+                    <td class="clickable-table-row secondary-info">
+                      <ul>
+
+                        {{#each obj.employees key="id" as |employee|}}
+                          <li>
+                            {{employee.fullName}}
+                          </li>
+                        {{/each}}
+                      </ul>
+                    </td>
+                  {{/if}}
+                  {{#if @showVenues}}
+                    <td class="clickable-table-row secondary-info">{{obj.venue.displayName}}</td>
+                  {{/if}}
+                  {{#if @showServices}}
+                    <td class="clickable-table-row secondary-info">
+                      <ul>
+
+                        {{#each obj.services key="id" as |service|}}
+                          <li>
+                            {{service.displayName}}
+                          </li>
+                        {{/each}}
+                      </ul>
+                    </td>
+                  {{/if}}
+                  {{#if @showDate}}
+                  <td class="clickable-table-row secondary-info">
+                    <LinkTo class="row-link stretched-link" @route="app.businesses.profile.reviews.details.profile" @model={{obj.id}}>
+                      {{#if obj.booking.startAt}}<Dates::FullDate @venue={{obj.venue}} @date={{obj.booking.startAt}} @dateFormat="ddd, MMM DD"/>{{/if}}
+                    </LinkTo>
+                  </td>
+                  {{/if}}
+                  {{#if @showRating}}
+                    <td class="clickable-table-row secondary-info">
+                      <div class="text-nowrap">
+                        <Reviews::Stars @rating={{obj.rating}}/>
+                      </div>
+                      <div>
+                        <small>
+                          {{obj.shortComment}}
+                        </small>
+                      </div>
+                    </td>
+                  {{/if}}
+
+                  {{#if @showRemove}}
+                    <td class="secondary-info">
+                      <button type="button" class="link-button font-10pt secondary-info row-action" aria-label="Remove" {{on "click" (fn this.removeRecord obj)}}>
+                        <FaIcon @icon="trash"/>
+                      </button>
+                    </td>
+                  {{/if}}
+                </tr>
+              {{/each}}
+              </tbody>
+            </table>
+
+          {{else}}
+            <EmptyList::Placeholder @message="No reviews yet."/>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

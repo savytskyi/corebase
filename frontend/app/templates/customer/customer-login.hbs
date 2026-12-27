@@ -1,0 +1,10 @@
+{{page-title "Login"}}
+<UiContainer::AuthLayout @centered={{true}} @customer={{true}}>
+  <Users::CustomerLogin
+    @allowLoginsBoth={{true}}
+    @businessUrlHandle={{this.model.businessUrlHandle}}
+    @businessId={{this.model.businessId}}
+    @onLogin={{this.onLogin}}
+    @business={{this.model.business}}
+  />
+</UiContainer::AuthLayout>

@@ -1,0 +1,19 @@
+{{#if this.canAddCard}}
+  <div class="bg-white rounded-12 shadow-dark-80 mb-3">
+    <div class="border-bottom border-gray-200 px-4 px-md-5 py-4 d-flex align-items-center">
+      <h5 class="mb-0">Add Payment Method:</h5>
+    </div>
+    <div class="px-4 px-md-5 py-4">
+
+      <AddPaymentMethod::EditableForm
+        @business={{@business}}
+        @createCard={{@createCard}}
+        @onCreate={{@onCardAdd}}
+      />
+    </div>
+  </div>
+{{else if @showUnavailableMessage}}
+  <div class="bg-white rounded-12 shadow-dark-80 mb-3 px-4 px-md-5 py-4">
+    This business does not accept card payments online.{{#if @business.isCashPaymentsAvailable}} You can book and pay in cash.{{/if}}
+  </div>
+{{/if}}

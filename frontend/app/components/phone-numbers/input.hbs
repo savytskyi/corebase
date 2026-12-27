@@ -1,0 +1,28 @@
+<div class="row phone-input">
+  <div class="col-md-6">
+    <input
+      type="tel"
+      class="{{@inputClass}} form-control"
+      aria-label="Phone number"
+      value={{this.initialNumber}}
+      {{did-insert this.setUp}}
+      {{did-update this.fillIn @object.phoneNumber}}
+      {{will-destroy this.tearDown}}
+      {{on "keyup" this.onInput}}
+      {{on "change" this.onInput}}
+      {{on "blur" this.validate}}
+    />
+  </div>
+  <div class="col-md-6 phone-input-status">
+    {{#if this.validationError}}
+      <span class="label alert">
+        <FaIcon @icon="triangle-exclamation"/>
+        {{this.validationError}}
+      </span>
+    {{else if this.wasChecked}}
+      <span class="label success">
+        <FaIcon @icon="check"/>
+      </span>
+    {{/if}}
+  </div>
+</div>

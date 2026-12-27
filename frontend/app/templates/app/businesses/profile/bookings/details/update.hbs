@@ -1,0 +1,20 @@
+<div class="row">
+  <div class="col-sm-12">
+    <h1 class="form-header montserrat-bold">CHANGE BOOKING</h1>
+  </div>
+
+  {{! The form keeps what was chosen, so every booking needs one of its own. }}
+  {{#each (array this.model.draft) key="@identity" as |booking|}}
+    <Booking::EditableForm
+      @venues={{this.model.venues}}
+      @services={{this.model.services}}
+      @employees={{this.model.employees}}
+      @customers={{this.model.customers}}
+      @booking={{booking}}
+      @original={{this.model.booking}}
+      @business={{this.model.business}}
+      @transitionTo='app.businesses.profile.bookings.details.profile'
+      @transitionToCancel='app.businesses.profile.bookings.details.profile'
+      @buttonText="Save changes"/>
+  {{/each}}
+</div>

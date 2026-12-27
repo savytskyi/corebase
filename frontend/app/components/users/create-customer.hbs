@@ -1,0 +1,35 @@
+<div class="row">
+  <div class="form-group col-sm-12 col-lg-6">
+    <label for="fullName">Full Name</label>
+    <Input id="fullName" class="form-control" placeholder="Full Name" @value={{this.newUser.fullName}}/>
+  </div>
+
+  <div class="form-group col-sm-12 col-lg-6">
+    <label for="email">Email Address</label>
+    <Input id="email" class="form-control" @value={{this.newUser.email}} placeholder="Email"/>
+  </div>
+
+  <div class="form-group col-sm-12">
+    <label for="phoneNumber">Phone Number</label>
+    <PhoneNumbers::Input @object={{this.newUser}}/>
+
+  </div>
+</div>
+<div class="row">
+  <div class="form-group col-sm-12 margin-top-30">
+    {{#if this.isLoading}}
+      <FaIcon @icon="circle-notch" @spin={{true}}/>
+      Working...
+    {{else}}
+      <button type="button" class="btn btn-primary brand-bg-color full-width main-button purple-background" {{on "click" this.createCustomer}}>Create</button>
+    {{/if}}
+    {{#if this.errorMessage}}
+      <span class="badge badge-danger margin-top-10">
+            <FaIcon @icon="triangle-exclamation"/>&nbsp;
+            Error:
+        {{this.errorMessage}}
+          </span>
+    {{/if}}
+    
+  </div>
+</div>

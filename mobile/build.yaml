@@ -1,0 +1,7 @@
+targets:
+  $default:
+    builders:
+      hive_generator:
+        # Only model files define Hive adapters.
+        generate_for:
+          - lib/models/**

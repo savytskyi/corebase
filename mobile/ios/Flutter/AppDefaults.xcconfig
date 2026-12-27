@@ -1,0 +1,10 @@
+// Defaults; App.xcconfig (untracked, see App.example.xcconfig) overrides them.
+APP_BUNDLE_IDENTIFIER = com.example.corebase
+APP_DEVELOPMENT_TEAM =
+APP_DISPLAY_NAME = Corebase
+GOOGLE_MAPS_API_KEY =
+FACEBOOK_APP_ID =
+FACEBOOK_CLIENT_TOKEN =
+GOOGLE_REVERSED_CLIENT_ID = googlesignin-not-configured
+
+#include? "App.xcconfig"

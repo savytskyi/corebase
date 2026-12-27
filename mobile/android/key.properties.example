@@ -1,0 +1,7 @@
+# Copy to key.properties (untracked) to sign release builds with your own key.
+# Create a key: keytool -genkey -v -keystore upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+# storeFile is relative to android/app, or absolute.
+storeFile=/absolute/path/to/upload.jks
+storePassword=
+keyAlias=upload
+keyPassword=

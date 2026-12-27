@@ -1,0 +1,25 @@
+<div class="card mb-4 rounded-12 shadow-dark-80">
+  <div class="card-body p-3 p-xl-3 p-xxl-4">
+    <div class="row align-items-center">
+      <div class="col">
+        <span class="small text-gray-600 d-block mb-1">Employee: </span>
+        <PowerSelect
+          @searchField="fullName"
+          @searchEnabled={{true}}
+          @options={{@employees}}
+          @selected={{@selectedEmployee}}
+          @onChange={{this.updateEmployee}} as |obj|>
+          {{obj.fullName}}
+        </PowerSelect>
+
+      </div>
+      <div class="col-auto">
+        {{#if @selectedEmployee.imageUrl}}
+          <span class="profile-photo rounded-circle d-inline-flex">
+            <img class="w-100 h-100" src={{@selectedEmployee.imageUrl}} alt="Avatars">
+          </span>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+</div>

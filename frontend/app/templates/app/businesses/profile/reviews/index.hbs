@@ -1,0 +1,22 @@
+{{page-title "Reviews List"}}
+
+<div class="row">
+  <div class="col-12 mb-4">
+    <div class="card rounded-12 shadow-dark-80">
+
+      <Reviews::List
+        @showTitle="REVIEWS LIST"
+        @showCustomers={{true}}
+        @showEmployees={{true}}
+        @showVenues={{true}}
+        @showServices={{true}}
+        @showDate={{true}}
+        @showRating={{true}}
+        @showRemove={{this.currentBusiness.isManagerOrAbove}}
+        @reviews={{this.model.reviews}}
+      />
+
+      {{outlet}}
+    </div>
+  </div>
+</div>

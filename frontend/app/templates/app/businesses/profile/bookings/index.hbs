@@ -1,0 +1,16 @@
+{{page-title "Bookings List"}}
+
+  <Booking::List
+    @showTitle="BOOKINGS LIST"
+    @showVenues={{true}}
+    @showServices={{true}}
+    @showEmployees={{true}}
+    @showCustomers={{false}}
+    @showComments={{false}}
+    @showStartDate={{false}}
+    @showEndDate={{false}}
+    @showRemove={{false}}
+    @showPayments={{true}}
+    @showFullDate={{true}}
+    @business={{this.model.business}}
+  />

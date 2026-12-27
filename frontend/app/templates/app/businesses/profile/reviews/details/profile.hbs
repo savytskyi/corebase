@@ -1,0 +1,106 @@
+<div class="d-flex align-items-center border-bottom border-gray-200 pb-3 mb-2">
+  <h3 class="card-header-title mb-0">Review Details</h3>
+  {{#if this.currentBusiness.isAdminOrAbove}}
+    <div class="ms-auto">
+      <small>
+        <LinkTo @route="app.businesses.profile.reviews.details.update" @model={{this.model}}>Edit</LinkTo>
+      </small>
+    </div>
+  {{/if}}
+</div>
+
+<div class="row">
+
+  <div class="col-sm-12">
+    <div class="margin-10"></div>
+  </div>
+
+  {{#if this.model.review.service}}
+    <div class="col-sm-12 col-md-6 profile-form-container">
+      <b>Service:</b>
+      {{this.model.review.service.displayName}}
+    </div>
+  {{/if}}
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <b>Venue:</b>
+    {{this.model.review.venue.displayName}}
+  </div>
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <b>Booking Date:</b>
+    <LinkTo @route="app.businesses.profile.bookings.details.profile" @model={{this.model.review.booking.id}}>
+      {{#if this.model.review.booking.startAt}}<Dates::FullDate @venue={{this.model.review.venue}} @date={{this.model.review.booking.startAt}} @dateFormat="ddd, MMM DD, HH:mm"/>{{/if}}
+    </LinkTo>
+  </div>
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <b>Customer:</b>
+    {{this.model.review.customer.fullName}}
+  </div>
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <div class="custom-grid-container">
+      <div class="custom-grid-left">
+        <b class="float-left">Employees:</b>
+      </div>
+      <div class="custom-grid-right">
+        <ul>
+          {{#each this.model.review.employees key="id" as |empl|}}
+            <li>
+              <LinkTo @route="app.businesses.profile.employees.details.profile" @model={{empl.id}}>
+                {{empl.fullName}}
+              </LinkTo>
+            </li>
+          {{/each}}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <div class="custom-grid-container">
+      <div class="custom-grid-left">
+        <b class="float-left">Services:</b>
+      </div>
+      <div class="custom-grid-right">
+        <ul>
+          {{#each this.model.review.services key="id" as |service|}}
+            <li>
+              <LinkTo @route="app.businesses.profile.services.details.profile" @model={{service.id}}>
+                {{service.displayName}}
+              </LinkTo>
+            </li>
+          {{/each}}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <b>Rating:</b>
+    <Reviews::Stars @rating={{this.model.review.rating}}/>
+  </div>
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <b>Comments:</b>
+    {{this.model.review.comments}}
+  </div>
+
+  {{#if this.model.review.images}}
+    <div class="col-sm-12 margin-20">
+      <hr>
+      <h3>Review Photos</h3>
+    </div>
+
+    <Files::Display
+      @images={{this.model.review.images}}
+    />
+  {{else}}
+    <div class="col-sm-12 col-md-6 profile-form-container">
+      <b>Photos:</b>
+      None added
+    </div>
+  {{/if}}
+
+</div>

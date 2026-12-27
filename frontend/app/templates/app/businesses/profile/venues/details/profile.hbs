@@ -1,0 +1,106 @@
+{{page-title "Venue Details"}}
+
+<div class="row">
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <b>Legal name:</b>
+    {{this.model.venue.legalName}}
+  </div>
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <b>Business Type:</b>
+    {{this.model.venue.type}}
+  </div>
+
+  {{#unless this.model.venue.latitude}}
+    <div class="col-sm-12 col-md-6 profile-form-container">
+      <div>
+        🛑
+        <span class="warning-red">
+        Please set location on the map, so users can find your place easier.
+      </span>
+      </div>
+      <div class="margin-top-10">
+
+        {{#if this.currentBusiness.isAdminOrAbove}}
+
+          <LinkTo @route="app.businesses.profile.venues.details.update" @model={{this.model}}>Set the location</LinkTo>
+        {{/if}}
+      </div>
+    </div>
+  {{/unless}}
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <b>Country:</b>
+    {{this.model.venue.country}}
+  </div>
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <b>State:</b>
+    {{this.model.venue.state}}
+  </div>
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <b>City:</b>
+    {{this.model.venue.city}}
+  </div>
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <b>ZIP Code:</b>
+    {{this.model.venue.zip}}
+  </div>
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <b>Address 1:</b>
+    {{this.model.venue.address1}}
+  </div>
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    {{#if this.model.venue.addresss2}}
+      <b>Address 2:</b>
+      {{this.model.venue.address2}}
+    {{/if}}
+  </div>
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <b>Timezone:</b>
+    {{this.model.venue.timezoneName}}
+    {{#unless this.model.venue.timezoneName}}
+      <div>
+        🛑
+        <span class="warning-red">
+          Please set Timezone so we can convert booking times for different timezones if needed.
+        </span>
+      </div>
+
+    {{/unless}}
+  </div>
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+
+    {{#if this.currentBusiness.isAdminOrAbove}}
+
+      <LinkTo class="btn btn-primary brand-bg-color" @route="app.businesses.profile.venues.details.update" @model={{this.model}}>Edit Profile</LinkTo>
+    {{/if}}
+  </div>
+
+</div>
+
+{{#if this.model.venue.latitude}}
+  <div class="col-sm-12 profile-form-container ">
+    <b>
+      Location on Map:
+      <small>
+        {{#if this.currentBusiness.isAdminOrAbove}}
+
+          <LinkTo @route="app.businesses.profile.venues.details.update" @model={{this.model}}>(edit)</LinkTo>
+        {{/if}}
+      </small>
+    </b>
+    <div class="margin-top-10">
+      <GoogleMaps::Display
+        @editable={{false}}
+        @venue={{this.model.venue}}/>
+
+    </div>
+  </div>
+{{/if}}

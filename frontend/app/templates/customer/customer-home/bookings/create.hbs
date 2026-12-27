@@ -1,0 +1,42 @@
+<div class="container">
+  <div class="row">
+    <div class="cell col-sm-12">
+      <div class="margin-20"></div>
+      <div>
+        <h1 class="form-header montserrat-bold">
+          NEW BOOKING
+          <small>
+            at {{this.model.business.displayName}}
+          </small>
+        </h1>
+      </div>
+      {{#if this.session.isAuthenticated}}
+      <div class="col-sm-12">
+        <small>
+          <button class="link-button" type="button" {{on "click" this.logout}}>
+            <FaIcon @icon="right-from-bracket"/>
+            Logout
+          </button>
+        </small>
+      </div>
+      {{/if}}
+      <div class="margin-20"></div>
+    </div>
+
+    {{! The form keeps what was chosen, so every booking needs one of its own. }}
+    {{#each (array this.model.booking) key="@identity" as |booking|}}
+      <Booking::EditableForm
+        @customerMode={{true}}
+        @currentCustomer={{this.model.user}}
+        @venues={{this.model.venues}}
+        @services={{this.model.services}}
+        @employees={{this.model.employees}}
+        @booking={{booking}}
+        @business={{this.model.business}}
+        @transitionTo='customer.customer-home.bookings.details.booking-done'
+        @transitionToCancel='customer.customer-home.bookings.index'
+        @paymentMethods={{this.model.paymentMethods}}
+        @buttonText="Finalize"/>
+    {{/each}}
+  </div>
+</div>

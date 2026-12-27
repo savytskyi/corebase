@@ -1,0 +1,105 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    defaults: {run: {working-directory: backend}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version-file: .nvmrc}
+      - run: sudo apt-get update && sudo apt-get install -y postgresql redis-server
+      - run: yarn install --frozen-lockfile
+      - run: yarn lint
+      - name: Architecture, configuration and unit tests
+        run: yarn test
+      - run: PG_BIN="$(printf '%s\n' /usr/lib/postgresql/*/bin | sort -V | tail -n 1)" yarn test:security
+  frontend:
+    runs-on: ubuntu-24.04
+    defaults: {run: {working-directory: frontend}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version-file: .nvmrc}
+      - run: yarn install --frozen-lockfile
+      - run: yarn lint
+      - run: yarn build
+      - run: yarn test:ember
+  mobile:
+    runs-on: ubuntu-24.04
+    defaults: {run: {working-directory: mobile}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: {flutter-version: 3.50.1}
+      - run: flutter pub get --enforce-lockfile
+      - name: Verify the generated Hive adapters
+        run: |
+          dart run build_runner build --delete-conflicting-outputs
+          git diff --exit-code -- lib/models
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+  # With the JDK of docs/mobile.md. Signed with the debug key and not kept.
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults: {run: {working-directory: mobile}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 25, cache: gradle}
+      - uses: subosito/flutter-action@v2
+        with: {flutter-version: 3.50.1}
+      - run: flutter config --jdk-dir "$JAVA_HOME"
+      - run: sdkmanager "platforms;android-37.0"
+      - run: flutter pub get --enforce-lockfile
+      # Release, because it also shrinks the code and links the resources.
+      - run: flutter build apk --release --dart-define-from-file=config.example.json
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 45
+    defaults: {run: {working-directory: mobile}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: {flutter-version: 3.50.1}
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+          working-directory: mobile/ios
+      - run: flutter precache --ios
+      - run: flutter pub get --enforce-lockfile
+      - name: Install locked iOS dependencies
+        run: bundle exec pod install --deployment
+        working-directory: mobile/ios
+      - name: Build for the iOS simulator
+        run: bundle exec flutter build ios --simulator --debug --no-pub --dart-define-from-file=config.example.json
+        env:
+          BUNDLE_GEMFILE: ios/Gemfile
+  # The clients against the real API and a throwaway PostgreSQL.
+  integration:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix: {client: [web, mobile]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version-file: .nvmrc}
+      - run: sudo apt-get update && sudo apt-get install -y postgresql redis-server
+      - run: yarn install --frozen-lockfile
+        working-directory: backend
+      - if: matrix.client == 'web'
+        run: yarn install --frozen-lockfile
+        working-directory: frontend
+      - if: matrix.client == 'mobile'
+        uses: subosito/flutter-action@v2
+        with: {flutter-version: 3.50.1}
+      - if: matrix.client == 'mobile'
+        run: flutter pub get --enforce-lockfile
+        working-directory: mobile
+      - run: PG_BIN="$(printf '%s\n' /usr/lib/postgresql/*/bin | sort -V | tail -n 1)" yarn test:integration ${{ matrix.client }}
+        working-directory: backend

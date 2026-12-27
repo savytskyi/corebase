@@ -1,0 +1,15 @@
+{{page-title "Notifications List"}}
+
+<div class="row">
+  <div class="col-12 mb-4">
+    <div class="card rounded-12 shadow-dark-80">
+
+      <Notifications::List
+        @showTitle="NOTIFICATIONS LIST"
+        @notifications={{this.model.notifications}}
+      />
+
+      {{outlet}}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,38 @@
+{{page-title "Businesses List"}}
+<main class="business-directory bg-gray-100">
+  <div class="container">
+    <h1 class="h4 mb-0 ps-md-3">Your Businesses List</h1>
+    <section class="card rounded-12 shadow-dark-80 mt-4" aria-labelledby="business-directory-title">
+      <header class="d-flex align-items-center justify-content-between gap-3 px-4 py-3">
+        <h2 id="business-directory-title" class="card-header-title">Select the businesses below:</h2>
+        <LinkTo class="btn btn-primary brand-bg-color" @route="app.registration.business-details">Create</LinkTo>
+      </header>
+      <div class="table-responsive">
+        <table class="table card-table table-nowrap">
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Address</th>
+              <th scope="col">Venues #</th>
+              <th scope="col">Employees #</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each this.sortedObjects key="id" as |business|}}
+              <tr class="clickable-row">
+                <td>
+                  <LinkTo class="row-link stretched-link underline-blue" @route="app.businesses.profile.readiness" @model={{business.id}}>
+                    {{business.displayName}}
+                  </LinkTo>
+                </td>
+                <td>{{business.address1}}, {{business.city}}</td>
+                <td>{{business.venues.length}}</td>
+                <td>{{business.employees.length}}</td>
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>

@@ -1,0 +1,110 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'dev.flutter.flutter-gradle-plugin'
+    id 'com.google.gms.google-services' apply false
+}
+
+// Firebase is optional: the plugin is only applied when you add your own config.
+if (file('google-services.json').exists() ||
+        !fileTree(dir: 'src', include: '**/google-services.json').isEmpty()) {
+    apply plugin: 'com.google.gms.google-services'
+}
+
+// Values passed with --dart-define-from-file=config.json, shared with Dart code.
+def dartDefines = [:]
+if (project.hasProperty('dart-defines')) {
+    project.property('dart-defines').split(',').each { encoded ->
+        def pair = new String(encoded.decodeBase64(), 'UTF-8').split('=', 2)
+        if (pair.length == 2) dartDefines[pair[0]] = pair[1]
+    }
+}
+def facebookAppId = dartDefines['FACEBOOK_APP_ID'] ?: '0'
+def facebookConfigured = facebookAppId != '0' && dartDefines['FACEBOOK_CLIENT_TOKEN']
+
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('key.properties')
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+android {
+    namespace "com.example.corebase"
+    compileSdkVersion 37
+    ndkVersion flutter.ndkVersion
+
+    buildFeatures {
+        resValues = true
+    }
+
+    compileOptions {
+        coreLibraryDesugaringEnabled true
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+    }
+
+    defaultConfig {
+        applicationId dartDefines['APP_ID'] ?: 'com.example.corebase'
+        resValue "string", "app_name", dartDefines['APP_NAME'] ?: 'Corebase'
+        resValue "string", "facebook_app_id", facebookAppId
+        resValue "string", "fb_login_protocol_scheme", "fb${facebookAppId}"
+        resValue "string", "facebook_client_token", dartDefines['FACEBOOK_CLIENT_TOKEN'] ?: 'not-configured'
+        manifestPlaceholders += [
+                googleMapsApiKey: dartDefines['GOOGLE_MAPS_API_KEY'] ?: '',
+                // Stops the Facebook SDK from contacting Facebook when unused.
+                facebookAutoInit: facebookConfigured ? 'true' : 'false',
+        ]
+        // You can update the following values to match your application needs.
+        // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-build-configuration.
+        minSdkVersion flutter.minSdkVersion
+        targetSdkVersion flutter.targetSdkVersion
+        versionCode flutter.versionCode
+        versionName flutter.versionName
+        multiDexEnabled true
+    }
+
+    signingConfigs {
+        // Your own key, described in the untracked android/key.properties.
+        if (keystoreProperties['storeFile']) {
+            release {
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+                storeFile file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            // Without key.properties, release builds are signed with the debug
+            // key so they can be tried locally; stores will reject them.
+            signingConfig keystoreProperties['storeFile'] ? signingConfigs.release : signingConfigs.debug
+
+            // Three lines below added as per
+            // https://pub.dev/packages/flutter_local_notifications
+            // https://stackoverflow.com/questions/52428973/how-to-minify-a-flutter-app-with-proguard
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+
+            ndk.debugSymbolLevel = 'FULL'
+        }
+    }
+}
+
+flutter {
+    source '../..'
+}
+
+dependencies {
+    implementation "androidx.multidex:multidex:2.0.1"
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
+}

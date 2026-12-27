@@ -1,0 +1,40 @@
+<div class="bg-white rounded-12 shadow-dark-80 mb-3">
+    {{#if @showLargeHeader}}
+      <div class="border-bottom border-gray-200 px-3 px-md-4 py-4 d-flex ">
+        <h5 class="mb-0">Select Payment Method:</h5>
+      </div>
+    {{/if}}
+
+    <div class="px-3 px-md-4 py-4">
+      {{#unless @showLargeHeader}}
+        <span class="small text-gray-600 d-block mb-1">
+          Payment Method:
+        </span>
+      {{/unless}}
+      {{#if this.canShowPaymentMethods}}
+        <PowerSelect
+          @placeholder={{if this.acceptsCash "Cash on arrival" "Select a card"}}
+          @allowClear={{this.acceptsCash}}
+          @searchEnabled={{true}}
+          @options={{this.allPaymentMethods}}
+          @selected={{@selected}}
+          @onChange={{this.onPaymentMethodChange}} as |obj|>
+          *{{obj.lastDigits}}
+        </PowerSelect>
+      {{else}}
+        <input aria-label="Payment method" type="text" disabled value={{if this.acceptsCash "Cash on arrival" (if this.acceptsCards "Please add a card" "Online booking unavailable")}} class="form-control">
+      {{/if}}
+    </div>
+  </div>
+
+  {{#if (and @allowCreate this.acceptsCards)}}
+    {{#if @booking.customer}}
+
+      <Payments::AddPaymentMethod
+        @business={{@business}}
+        @createCard={{true}}
+        @onCardAdd={{this.onCardAdd}}
+      />
+
+    {{/if}}
+  {{/if}}

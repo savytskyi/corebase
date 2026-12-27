@@ -1,0 +1,10 @@
+{{#unless this.isMe}}
+  <button type="button" class={{@class}} disabled={{this.isLoading}} {{on "click" this.open}}>
+    {{#if this.isLoading}}
+      <FaIcon @icon="circle-notch" @spin={{true}}/>
+      Loading...
+    {{else}}
+      {{yield}}
+    {{/if}}
+  </button>
+{{/unless}}

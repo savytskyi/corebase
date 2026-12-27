@@ -1,0 +1,22 @@
+<div class="grid-container">
+  <div class="row">
+    <div class="cell col-sm-12">
+      <div class="font-10pt">
+        <UiContainer::BackButton/>
+      </div>
+
+      <div class="margin-20"></div>
+      <div>
+        <h1 class="form-header montserrat-bold">CREATE NEW SERVICE</h1>
+      </div>
+      <div class="col-sm-12"></div>
+      <div class="margin-20"></div>
+    </div>
+    <Services::EditableForm
+      @service={{this.model.service}}
+      @business={{this.model.business}}
+      @transitionTo='app.businesses.profile.services'
+      @transitionToCancel='app.businesses.profile.services'
+      @buttonText="Create"/>
+  </div>
+</div>

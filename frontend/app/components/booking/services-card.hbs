@@ -1,0 +1,45 @@
+<div class="card rounded-12 shadow-dark-80">
+  <div class="card-body px-3 px-md-4">
+    <div class="d-flex align-items-center border-bottom border-gray-200 pb-3 mb-2">
+      <div class="col">
+
+        <h4 class="card-header-title mb-0">Selected Services:</h4>
+        <small>
+          ({{@booking.bookingItems.length}} services, total price:
+          <Prices::show @currency={{@business.currencySymbol}}
+                        @price={{@booking.totalPrice}}/>)
+        </small>
+      </div>
+    </div>
+
+    {{#each @booking.bookingItems as |obj index|}}
+      <Services::ServiceCard
+        @bookingItem={{obj}}
+        @index={{index}}
+        @business={{@business}}/>
+    {{/each}}
+
+    <div class="cell col-sm-12 margin-top-10">
+      {{#if this.isCancelling}}
+        <FaIcon @icon="circle-notch" @spin={{true}}/> Cancelling...
+      {{else}}
+        {{#if @booking.cancelledAt}}
+          <span class="badge badge-danger">
+                  <FaIcon @icon="ban"/>
+                  Cancelled on <Dates::FullDate @venue={{@booking.venue}} @date={{@booking.cancelledAt}} @dateFormat="MMM DD, HH:mm"/>
+                </span>
+        {{else}}
+          <button class="link-button" type="button" {{on "click" this.removeRecord}}>
+            <small>
+              {{#if (eq @booking.paymentState "paid")}}
+                Cancel booking and Make a Refund
+              {{else}}
+                Cancel Booking
+              {{/if}}
+            </small>
+          </button>
+        {{/if}}
+      {{/if}}
+    </div>
+  </div>
+</div>

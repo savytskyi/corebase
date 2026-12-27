@@ -1,0 +1,129 @@
+<div class="p-3 p-sm-5">
+  <div class="ms-lg-4">
+    {{#if @business}}
+      <h1 class="mb-3">{{@business.displayName}}</h1>
+      {{#if this.canChoose}}
+        <div>
+          Login
+          {{#if this.phoneSelected}}
+            with phone number
+          {{else}}
+            with email
+          {{/if}}
+        </div>
+      {{/if}}
+    {{else}}
+      <h1 class="mb-3">
+        Login
+        {{#if this.phoneSelected}}
+          <small>with phone number</small>
+        {{else}}
+          <small>with email</small>
+        {{/if}}
+      </h1>
+    {{/if}}
+  </div>
+  <div class="login-form ms-lg-4">
+    {{#if this.canChoose}}
+      <div class="col-sm-12">
+        <div class="btn-group" role="group" aria-label="Login Options">
+          {{#if this.phoneSelected}}
+            <button type="button" {{on "click" this.selectPhoneLogin}} class="btn btn-primary brand-bg-color">Phone Login</button>
+            <button type="button" {{on "click" this.selectEmailLogin}} class="btn btn-secondary">Email Login</button>
+          {{else}}
+            <button type="button" {{on "click" this.selectPhoneLogin}} class="btn btn-secondary">Phone Login</button>
+            <button type="button" {{on "click" this.selectEmailLogin}} class="btn btn-primary brand-bg-color">Email Login</button>
+          {{/if}}
+        </div>
+      </div>
+    {{/if}}
+
+    {{#if this.canSignIn}}
+    <div class="col-sm-12 margin-top-20">
+      {{#if this.codeSent}}
+        {{#if this.phoneSelected}}
+          <div>
+                    <span class="label success">
+                      <FaIcon @icon="check"/>
+                    </span>
+            The verification code has been sent to your phone number: {{this.phoneNumber}}.
+          </div>
+          <div>
+            Please enter it below:
+          </div>
+        {{else}}
+          <div >
+
+                    <span class="label success">
+                      <FaIcon @icon="check"/>
+                    </span>
+            The verification code has been sent to your email address: {{this.email}}.
+          </div>
+          <div >
+            Please enter it below:
+          </div>
+
+        {{/if}}
+      {{else}}
+        {{#if this.phoneSelected}}
+          <div>Enter your phone number below:</div>
+          <PhoneNumbers::Input @value={{this.phoneNumber}}
+                               @inputClass="form-control"
+                               @onPhoneValidation={{this.onPhoneValidation}}/>
+          <Users::SecurityCheck
+            @attempt={{this.securityAttempt}}
+            @onToken={{this.onSecurityToken}}
+            @onError={{this.onSecurityError}}
+          />
+        {{else}}
+          <div>Enter your email address below:</div>
+          <input class="form-control" id='identification' placeholder="Your Email Address" value={{this.email}} {{on "change" this.updateEmail}}>
+        {{/if}}
+      {{/if}}
+    </div>
+    <div class="col-sm-12">
+      {{#if this.codeSent}}
+        <input
+          class="form-control"
+          id='verification' placeholder="Verification Code" value={{this.verificationCode}} {{on "change" this.updateVerificationCode}}>
+      {{/if}}
+    </div>
+    <div class="col-sm-12 margin-top-20">
+      {{#if this.isLoading}}
+        <div class="text-center">
+          <FaIcon @icon="circle-notch" @spin={{true}}/> Loading...
+        </div>
+      {{else}}
+        {{#if this.codeSent}}
+          <button type="button" {{on "click" this.authenticate}}  class="btn btn-primary brand-bg-color py-4 w-100">LOGIN</button>
+        {{else}}
+          <button type="button" {{on "click" this.sendVerificationCode}} class="btn btn-primary brand-bg-color py-4 w-100">
+            SEND VERIFICATION CODE
+          </button>
+        {{/if}}
+      {{/if}}
+    </div>
+    {{else}}
+      <p class="margin-top-20">
+        This server can send neither text messages nor emails, so customers can not sign in here.
+        Please contact the business directly.
+      </p>
+    {{/if}}
+    <div class="col-sm-12 mt-2">
+      <LinkTo class="montserrat-light" @route="login" @model="v1">Login into business account?</LinkTo>
+    </div>
+
+    <div class="col-sm-12 margin-20">
+      {{#if this.errorMessage}}
+        <span class="badge badge-danger">
+                <FaIcon @icon="ban"/>&nbsp;
+                Something went wrong. Error:
+              </span>
+        <p>
+          {{this.errorMessage}}
+        </p>
+      {{/if}}
+    </div>
+
+  </div>
+</div>

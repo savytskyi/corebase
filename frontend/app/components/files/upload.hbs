@@ -1,0 +1,42 @@
+<div class="col-sm-12">
+  {{#if @multiple}}
+    {{#if @showImagesGrid}}
+      <div class="grid-container">
+        <div class="grid-x">
+          {{#each @imageParent.images key="id" as |obj|}}
+            <div class="cell small-4">
+              <img src={{obj.imageUrl}} alt="Preview"/>
+            </div>
+          {{/each}}
+        </div>
+      </div>
+    {{/if}}
+  {{else}}
+    {{#if @obj.imageUrl}}
+      <div class="user-photo-main">
+        <img src={{@obj.imageUrl}} alt="Preview"/>
+      </div>
+    {{/if}}
+  {{/if}}
+
+  {{#if this.features.fileUploads}}
+  {{#let (file-queue name="imageUrl" onFileAdded=this.upload) as |queue|}}
+    <div>
+      <label class="d-block" for={{this.inputId}}><b>{{@text}}</b></label>
+      <div>
+        {{#if this.uploading}}Uploading... <FaIcon @icon="circle-notch" @spin={{true}}/>{{/if}}
+      </div>
+      <input type="file" id={{this.inputId}} {{queue.selectFile}}>
+    </div>
+  {{/let}}
+  {{else}}
+    <div>
+      <b class="d-block">{{@text}}</b>
+      <small class="grey-text">This server is not set up for image uploads.</small>
+    </div>
+  {{/if}}
+
+  {{#if this.errorMessage}}
+    <p>{{this.errorMessage}}</p>
+  {{/if}}
+</div>

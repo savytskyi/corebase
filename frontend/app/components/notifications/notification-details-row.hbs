@@ -1,0 +1,19 @@
+<tr>
+  <td>
+    {{#if @obj.imageUrl}}
+      <img alt="" role="none" class="user-photo-list" src={{@obj.imageUrl}}/>
+    {{else}}
+      <span class="user-photo-list-empty"></span>
+    {{/if}}
+    <span class="user-photo-text">
+      {{@obj.fullName}}
+    </span></td>
+  <td class="secondary-info">{{@obj.email}}</td>
+  <td class="secondary-info">{{@obj.phoneNumber}}</td>
+  <td class="secondary-info">
+    {{this.deliveryStatus}}
+  </td>
+  <td class="secondary-info">
+    {{if this.notificationUser.isRead "✅" "🛑"}}
+  </td>
+</tr>

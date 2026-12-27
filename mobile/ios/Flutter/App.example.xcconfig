@@ -1,0 +1,12 @@
+// Copy to App.xcconfig (untracked) and fill in your own values.
+// Note: "//" starts a comment in xcconfig files.
+APP_BUNDLE_IDENTIFIER = com.example.corebase
+APP_DEVELOPMENT_TEAM =
+APP_DISPLAY_NAME = Corebase
+
+// Optional. Keep these equal to the values in config.json.
+GOOGLE_MAPS_API_KEY =
+FACEBOOK_APP_ID =
+FACEBOOK_CLIENT_TOKEN =
+// Reversed client ID from your Google iOS OAuth client.
+GOOGLE_REVERSED_CLIENT_ID = googlesignin-not-configured

@@ -1,0 +1,117 @@
+{{#if this.features.cardPayments}}
+<div class="col-lg-8">
+  {{#if this.errorMessage}}
+    <span class="badge badge-danger">
+      <FaIcon @icon="ban"/>
+      Something went wrong. Error:
+    </span>
+    <p>{{this.errorMessage}}</p>
+  {{/if}}
+  {{#if this.askPassword}}
+    <div class="mb-3">
+      <Users::CurrentPassword @value={{this.currentPassword}} @onInput={{this.updateCurrentPassword}}/>
+    </div>
+  {{/if}}
+  <div class="bg-white rounded-12 shadow-dark-80 mb-3">
+    {{#if this.model.business.stripeAccountId}}
+      <div class="grid-x">
+        <div class="col-sm-12 col-md-6padding-10">
+          {{#if this.model.business.considerAccountVerified}}
+            <div class="border-bottom border-gray-200 px-4 px-md-5 py-4 d-flex align-items-center">
+              <h5 class="mb-0">
+                <FaIcon @icon="shield-halved"/>
+                Business account is verified
+              </h5>
+            </div>
+
+          {{else}}
+            <div class="border-bottom border-gray-200 px-4 px-md-5 py-4 d-flex align-items-center">
+              <h5 class="mb-0">Please verify your business account</h5>
+            </div>
+            <div class="px-4 px-md-5 py-4">
+              <p>
+                To activate credit card payments for your customers, and to receive the payments for the services you provide
+                we need to verify your business account.
+              </p>
+              <p>
+                <b>Missing Details:</b>
+              </p>
+              <ul>
+                {{#each this.model.business.readableStripeFieldsNeeded as |value|}}
+                  <li>
+                    {{value}}
+                  </li>
+                {{/each}}
+              </ul>
+
+              {{#if this.redirectUrl}}
+                <div>
+                <span class="badge badge-warning">
+                  <FaIcon @icon="triangle-exclamation"/>
+                  Please tap on the button below to continue:
+                </span>
+                </div>
+                <a class="purple-link-button" href={{this.redirectUrl}}>Open Verification Page Now</a>
+              {{else}}
+                <button type="button" class="purple-link-button"  {{on "click" this.connectStripe}}>Provide additional details</button>
+              {{/if}}
+            </div>
+          {{/if}}
+        </div>
+      </div>
+    {{else}}
+      <div class="border-bottom border-gray-200 px-4 px-md-5 py-4 d-flex align-items-center">
+        <h5 class="mb-0">Business Verification</h5>
+      </div>
+      <div class="px-4 px-md-5 py-4">
+        <p>
+          To enable credit card payments, payouts, and other services, we have to verify each business.
+          The verification process (as well as payments and payouts) are handled by <a href="https://stripe.com">Stripe</a>.
+        </p>
+        <p>
+          To continue, please select your business country, and provide the related documentation.
+        </p>
+        <div class="margin-top-20">
+          <label for="business-country">Select your business country:</label>
+          <PowerSelect class="narrow-select"
+            @options={{this.availableCountries}}
+            @selected={{this.selectedCountry}}
+            @searchField="name"
+            @searchEnabled={{true}}
+            @onChange={{this.onCountryChange}} as |obj|>
+            {{obj.name}}
+          </PowerSelect>
+        </div>
+
+        <div class="margin-top-20">
+          {{#if this.loadingConnectAccount}}
+            <FaIcon @icon="circle-notch" @spin={{true}}/> Loading...
+          {{else}}
+            {{#if this.redirectUrl}}
+              <div>
+                <span class="badge badge-warning">
+                  <FaIcon @icon="triangle-exclamation"/>
+                  Please tap on the button below to continue:
+                </span>
+              </div>
+              <a class="purple-link-button" href={{this.redirectUrl}}>Open Verification Page Now</a>
+            {{else}}
+              <button type="button" class="purple-link-button" {{on "click" this.connectStripe}}>Start Verification Process</button>
+            {{/if}}
+          {{/if}}
+        </div>
+      </div>
+    {{/if}}
+
+  </div>
+</div>
+{{else}}
+  <div class="col-lg-8">
+    <div class="bg-white rounded-12 shadow-dark-80 mb-3 px-4 px-md-5 py-4">
+      <p class="mb-0">
+        This server is not set up for card payments, so there is nothing to do here.
+        Bookings are paid in cash.
+      </p>
+    </div>
+  </div>
+{{/if}}

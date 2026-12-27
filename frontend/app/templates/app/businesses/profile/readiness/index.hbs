@@ -1,0 +1,313 @@
+<div class="row">
+  <div class="col-12 mb-4">
+    <div class="card rounded-12 shadow-dark-80">
+      <div class="card-body px-3 px-md-4">
+        <div class="d-flex align-items-center pb-3 mb-2">
+          <div class="font-10pt">
+            <UiContainer::BackButton/>
+          </div>
+        </div>
+
+        <div class="align-items-start mb-2">
+          <div class="row">
+            <div class="col-12 col-md-8">
+              {{#if this.model.business.imageUrl}}
+                <div class="user-photo-main">
+                  <img src={{this.model.business.imageUrl}} alt={{this.model.business.displayName}}/>
+                </div>
+              {{/if}}
+              <h3 class="card-header-title mb-0">
+                {{this.model.business.displayName}}
+              </h3>
+              <small>
+                Make sure everything is setup before launching the app!
+              </small>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-xl-6 mb-4">
+    <div class="card rounded-12 shadow-dark-80">
+      <div class="card-body px-3 px-md-4">
+        <div class="d-flex align-items-center border-bottom border-gray-200 pb-3 mb-2">
+          <h6 class="card-header-title mb-0">Website</h6>
+        </div>
+        <div>
+          ⚠️ Don't forget to setup Web Widget on your Website.
+          <LinkTo @route="app.businesses.profile.web-widget.index">
+              <small>
+                <FaIcon @icon="wrench"/>
+                How To
+              </small>
+            </LinkTo>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-xl-6 mb-4">
+    <div class="card rounded-12 shadow-dark-80">
+      <div class="card-body px-3 px-md-4">
+        <div class="d-flex align-items-center border-bottom border-gray-200 pb-3 mb-2">
+          <h6 class="card-header-title mb-0">Payments Setup {{#if this.features.cardPayments}}<small>({{this.paymentsDone}}/2)</small>{{/if}}</h6>
+        </div>
+        {{#if this.features.cardPayments}}
+        <div>
+          {{#if this.hasBusinessVerified}}
+            ✅ Business is verified!
+          {{else}}
+            🛑 <b>Business is not yet verified.</b> Verification is only needed for card payments; cash bookings work without it.
+            <LinkTo @route="app.businesses.profile.verification.index">
+              <small>
+                <FaIcon @icon="wrench"/>
+                Fix
+              </small>
+            </LinkTo>
+          {{/if}}
+        </div>
+        <div>
+          {{#if this.hasPayoutMethods}}
+            ✅ Payout methods added!
+          {{else}}
+            🛑 <b>No payout methods added yet.</b> Only needed to receive card payments.
+            <LinkTo @route="app.businesses.profile.payouts.index">
+              <small>
+                <FaIcon @icon="wrench"/>
+                Fix
+              </small>
+            </LinkTo>
+          {{/if}}
+        </div>
+        {{else}}
+          This server is not set up for card payments. Bookings are paid in cash.
+        {{/if}}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-xl-6 mb-4">
+    <div class="card rounded-12 shadow-dark-80">
+      <div class="card-body px-3 px-md-4">
+        <div class="d-flex align-items-center border-bottom border-gray-200 pb-3 mb-2">
+          <h6 class="card-header-title mb-0">Business Data<small>({{this.businessDone}}/{{if this.features.fileUploads 4 3}})</small></h6>
+        </div>
+        <div>
+          {{#if this.hasBusinessDetails}}
+            ✅ Business details are all filled.
+          {{else}}
+            🛑 <b>Some business details are missing.</b>
+            <LinkTo @route="app.businesses.profile.update" @model={{this.model.business.id}}>
+              <small>
+                <FaIcon @icon="wrench"/>
+                Fix
+              </small>
+            </LinkTo>
+          {{/if}}
+        </div>
+        {{#if this.features.fileUploads}}
+        <div>
+          {{#if this.hasBusinessLogo}}
+            ✅ Business logo is set.
+          {{else}}
+            🛑 <b>No business logo yet.</b>
+            <LinkTo @route="app.businesses.profile.update" @model={{this.model.business.id}}>
+              <small>
+                <FaIcon @icon="wrench"/>
+                Fix
+              </small>
+            </LinkTo>
+          {{/if}}
+        </div>
+        {{/if}}
+        <div>
+          {{#if this.hasLegalDocs}}
+            ✅ All Legal Documents are present.
+          {{else}}
+            🛑 <b>Some legal documents were not yet created.</b>
+            <LinkTo @route="app.businesses.profile.legal-documents.index" @model={{this.model.business.id}}>
+              <small>
+                <FaIcon @icon="wrench"/>
+                Fix
+              </small>
+            </LinkTo>
+          {{/if}}
+        </div>
+        <div>
+          {{#if this.hasFaq}}
+            ✅ FAQs created
+          {{else}}
+            🛑 <b>FAQs were not yet created.</b>
+            <LinkTo @route="app.businesses.profile.legal-documents.faq" @model={{this.model.business.id}}>
+              <small>
+                <FaIcon @icon="wrench"/>
+                Fix
+              </small>
+            </LinkTo>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-xl-6 mb-4">
+    <div class="card rounded-12 shadow-dark-80">
+      <div class="card-body px-3 px-md-4">
+        <div class="d-flex align-items-center border-bottom border-gray-200 pb-3 mb-2">
+          <h6 class="card-header-title mb-0">Venues Data<small>({{this.venuesDone}}/{{if this.locationsRequired 4 3}})</small></h6>
+        </div>
+        <div>
+          {{#if this.hasVenues}}
+            ✅ Venues are created!
+          {{else}}
+            🛑 <b>No venues setup yet.</b>
+            <LinkTo @route="app.businesses.profile.venues.index" @model={{this.model.business.id}}>
+              <small>
+                <FaIcon @icon="wrench"/>
+                Fix
+              </small>
+            </LinkTo>
+          {{/if}}
+        </div>
+        <div>
+          {{#if this.hasVenueDetails}}
+            ✅ Venues details are all filled.
+          {{else}}
+            🛑 <b>Some venue details are missing.</b>
+            <LinkTo @route="app.businesses.profile.venues.index" @model={{this.model.business.id}}>
+              <small>
+                <FaIcon @icon="wrench"/>
+                Fix
+              </small>
+            </LinkTo>
+          {{/if}}
+        </div>
+        <div>
+          {{#if this.hasTimezones}}
+            ✅ All timezones are correct
+          {{else}}
+            🛑 <b>Venues don't have timezones set.</b>
+            <LinkTo @route="app.businesses.profile.venues.index" @model={{this.model.business.id}}>
+              <small>
+                <FaIcon @icon="wrench"/>
+                Fix
+              </small>
+            </LinkTo>
+          {{/if}}
+        </div>
+        {{#if this.locationsRequired}}
+        <div>
+          {{#if this.hasLocations}}
+            ✅ All locations are set
+          {{else}}
+            🛑 <b>Venues don't have locations set.</b>
+            <LinkTo @route="app.businesses.profile.venues.index" @model={{this.model.business.id}}>
+              <small>
+                <FaIcon @icon="wrench"/>
+                Fix
+              </small>
+            </LinkTo>
+          {{/if}}
+        </div>
+        {{/if}}
+
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-xl-6 mb-4">
+    <div class="card rounded-12 shadow-dark-80">
+      <div class="card-body px-3 px-md-4">
+        <div class="d-flex align-items-center border-bottom border-gray-200 pb-3 mb-2">
+          <h6 class="card-header-title mb-0">Services Data<small>({{this.servicesDone}}/2)</small></h6>
+        </div>
+        <div>
+          {{#if this.hasService}}
+            ✅ Services were created.
+          {{else}}
+            🛑 <b>No services were created yet.</b>
+            <LinkTo @route="app.businesses.profile.services.index" @model={{this.model.business.id}}>
+              <small>
+                <FaIcon @icon="wrench"/>
+                Fix
+              </small>
+            </LinkTo>
+          {{/if}}
+        </div>
+        <div>
+          {{#if this.hasServiceDetails}}
+            ✅ Service details are all filled.
+          {{else}}
+            🛑 <b>Some service details are missing.</b>
+            <LinkTo @route="app.businesses.profile.services.index" @model={{this.model.business.id}}>
+              <small>
+                <FaIcon @icon="wrench"/>
+                Fix
+              </small>
+            </LinkTo>
+          {{/if}}
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-xl-6 mb-4">
+    <div class="card rounded-12 shadow-dark-80">
+      <div class="card-body px-3 px-md-4">
+        <div class="d-flex align-items-center border-bottom border-gray-200 pb-3 mb-2">
+          <h6 class="card-header-title mb-0">Users Data <small>({{this.usersDone}}/3)</small></h6>
+        </div>
+        <div>
+          {{#if this.hasManagers}}
+            ✅ Managers were added to the team.
+          {{else}}
+            🛑 <b>No managers were added yet.</b>
+            <LinkTo @route="app.businesses.profile.managers.index" @model={{this.model.business.id}}>
+              <small>
+                <FaIcon @icon="wrench"/>
+                Fix
+              </small>
+            </LinkTo>
+          {{/if}}
+        </div>
+        <div>
+          {{#if this.hasEmployee}}
+            ✅ Employees were added to the team
+          {{else}}
+            🛑 <b>No employees were added yet.</b>
+            <LinkTo @route="app.businesses.profile.employees.index" @model={{this.model.business.id}}>
+              <small>
+                <FaIcon @icon="wrench"/>
+                Fix
+              </small>
+            </LinkTo>
+          {{/if}}
+        </div>
+
+        <div>
+          {{#if this.allSchedulesSet}}
+            ✅ All Employees have schedules.
+          {{else}}
+            🛑 <b>Some Employees don't have their Schedules set.</b> Your customers can't book them!
+            {{#each this.employeesWithoutSchedule as |employee|}}
+              <div>
+              <LinkTo @route="app.businesses.profile.employees.details.schedule" @model={{employee.id}}>
+                <small>
+                  <FaIcon @icon="wrench"/>
+                  Set Schedule for {{employee.fullName}}
+                </small>
+              </LinkTo>
+              </div>
+            {{/each}}
+          {{/if}}
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>

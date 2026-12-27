@@ -1,0 +1,93 @@
+<div class="col-lg-6">
+  <div class="bg-white rounded-12 shadow-dark-80 mb-3">
+    <div class="grid-x">
+      <div class="col-sm-12 col-md-6padding-10">
+        <div class="border-bottom border-gray-200 px-4 px-md-5 py-4 d-flex align-items-center">
+          <h5 class="mb-0">{{app-config "brand_name"}} widget <br> <small>for your website</small></h5>
+        </div>
+        <div class="px-4 px-md-5 py-4">
+          <p>
+            To allow your customers to make bookings online, view your services and manage their profiles,
+            you can add the {{app-config "brand_name"}} widget to your website using instructions below.
+          </p>
+          <p>
+            The widget is just one line of code that will start loading the {{app-config "brand_name"}} widget when user clicks on the
+            "Book Now" button. You can insert the code wherever you want the "Book Now" button to be on your website.
+          </p>
+          <p>
+            It is build to work with all main platforms, including
+            Wordpress, Wix, Squarespace, Weebly, Shopify, BigCommerce,
+            or just with a plain HTML or custom websites.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-12 shadow-dark-80 mb-3 mt-5">
+    <div class="grid-x">
+      <div class="col-sm-12 col-md-6padding-10">
+        <div class="border-bottom border-gray-200 px-4 px-md-5 py-4 d-flex align-items-center">
+          <h5 class="mb-0">Sample button:</h5>
+        </div>
+        {{#each (array this.model.business.id) key="@identity" as |id|}}
+          <div class="px-4 px-md-5 py-4" data-business={{id}} {{did-insert this.showSample}}>
+          </div>
+        {{/each}}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="col-lg-6">
+  <div class="bg-white rounded-12 shadow-dark-80 mb-3">
+    <div class="grid-x">
+      <div class="col-sm-12 col-md-6padding-10">
+        <div class="border-bottom border-gray-200 px-4 px-md-5 py-4 d-flex align-items-center">
+          <h5 class="mb-0">Installation instructions</h5>
+        </div>
+        <div class="px-4 px-md-5 py-4">
+          <p>
+            1. Copy the widget code below:
+          </p>
+
+          <Textarea
+            id="answer"
+            class="form-control mb-1"
+            @value={{this.widgetCode}}
+            readonly="readonly"
+            rows="10"
+          />
+          <button type="button" class="link-button" {{on "click" this.copyPubUrl}}>
+            {{#if this.showCopiedText}}
+              <span class="badge badge-success">Copied!</span>
+            {{else}}
+              <span class="badge badge-primary">
+                <FaIcon class="icon-before" @icon="copy"/>
+                Copy
+              </span>
+            {{/if}}
+          </button>
+          <p class="mt-3">
+            2. Decide where you would like to put your widget visually. For example, you might want to put it
+              into your header menu on the top of website. You can put the code above to the multiple places on the
+              page, and it will work fine.
+          </p>
+          <p>
+            3. Find the corresponding part of the code, and paste the widget code into it.
+          </p>
+          <p>
+            4. Refresh your page. You should see the "Book Now" button on your website. Try to click it,
+            and you should see a loading {{app-config "brand_name"}} widget.
+          </p>
+          {{#if (app-config "support_email")}}
+            <p>
+              This is it. If you need help with installation, please contact us at
+              <a href="mailto:{{app-config "support_email"}}">{{app-config "support_email"}}</a>
+            </p>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

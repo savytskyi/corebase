@@ -1,0 +1,111 @@
+<div class="bg-gray-100" {{did-update this.open @business.id @customerId}}>
+  <div class="row">
+    <div class="col-12 mb-4">
+      <div class="card rounded-12 shadow-dark-80">
+        <div class="card-body px-3 px-md-4">
+
+          <div class="d-flex align-items-center border-bottom border-gray-200 pb-3 mb-2">
+            {{#if @showTitle}}
+              <h6 class="card-header-title mb-0">{{@showTitle}}</h6>
+            {{/if}}
+              {{#if this.date}}
+                <span class="badge badge-secondary small mx-2">
+                  {{moment-format this.date 'MMM DD, YYYY'}}
+                </span>
+              {{/if}}
+            <div class="ms-auto d-none d-lg-block">
+              <Dates::DatePopover class="btn btn-primary brand-bg-color" @date={{this.date}} @onSelect={{this.setDate}}>
+                Show Calendar
+              </Dates::DatePopover>
+              <LinkTo class="btn btn-primary brand-bg-color" @route="customer.customer-home.bookings.create">
+                Create Booking
+              </LinkTo>
+            </div>
+          </div>
+
+            <div class="d-block d-lg-none">
+              <Dates::DatePopover class="btn btn-primary brand-bg-color" @date={{this.date}} @onSelect={{this.setDate}}>
+                Calendar
+              </Dates::DatePopover>
+              <LinkTo class="btn btn-primary brand-bg-color text-right align-end float-end" @route="customer.customer-home.bookings.create">
+                New Booking
+              </LinkTo>
+            </div>
+        </div>
+      </div>
+    </div>
+    {{#if this.bookings}}
+      {{#each this.bookings key="id" as |obj|}}
+
+        <div class="col-12 col-md-6 col-lg-4 col-xl-3 mb-4">
+          <LinkTo @route="customer.customer-home.bookings.details.profile" @model={{obj.id}}>
+            <figure class="card app-card mb-4 transition-3d-hover">
+              <div class="app-animation cover-photo">
+                <img src={{obj.firstImageUrl}} class="img-fluid w-100" alt="Booking Cover">
+              </div>
+              <figcaption class="p-4 text-black-600">
+                <h5 class="stretched-link">
+                  <Dates::FullDate @venue={{obj.venue}} @date={{obj.startAt}} @dateFormat="MMM DD, HH:mm"/>
+                </h5>
+                {{#if obj.cancelledAt}}
+                  <div class="col-sm-12 profile-form-container">
+                    <span class="badge badge-danger">
+                      <FaIcon @icon="ban"/>
+                      Cancelled on <Dates::FullDate @venue={{obj.venue}} @date={{obj.cancelledAt}} @dateFormat="MMM DD, HH:mm"/>
+                    </span>
+                  </div>
+                {{/if}}
+                <div class="col-sm-12 profile-form-container">
+                  <Booking::PaymentBadge @booking={{obj}} @business={{@business}}/>
+                </div>
+
+                <div class="col-sm-12 profile-form-container">
+                  <b>Venue:</b>
+                  {{obj.venue.displayName}}
+                </div>
+                <div class="col-sm-12 profile-form-container">
+                  <b>Payment:</b>
+                  {{#if obj.usesCash}}
+                    <FaIcon @icon="coins"/>
+                    {{if obj.cashReceipt "Paid in cash" "Cash on arrival"}}
+                  {{else}}
+                    <FaIcon @icon="credit-card"/>
+                    Card
+
+                  {{/if}}
+                </div>
+                <div class="col-sm-12 profile-form-container">
+                  <b>Services:</b>
+                  <ul>
+                    {{#each obj.bookingItems key="id" as |item|}}
+                      <li>
+                        {{item.service.displayName}}
+                      </li>
+                    {{/each}}
+                  </ul>
+                </div>
+              </figcaption>
+            </figure>
+          </LinkTo>
+        </div>
+
+      {{/each}}
+    {{else if this.list.isLoading}}
+      <div class="col-12 text-center"><FaIcon @icon="circle-notch" @spin={{true}}/></div>
+    {{else if (not this.list.error)}}
+
+      <div class="col-12 mb-4">
+        <div class="card rounded-12 shadow-dark-80">
+          <div class="card-body px-3 px-md-4">
+
+            <EmptyList::Placeholder @message="No bookings so far."
+                                    @createNewRoute="customer.customer-home.bookings.create"/>
+          </div>
+        </div>
+      </div>
+    {{/if}}
+    {{#if this.list}}
+      <div class="col-12"><Lists::Pager @list={{this.list}}/></div>
+    {{/if}}
+  </div>
+</div>

@@ -1,0 +1,21 @@
+<div class="grid-container">
+  <div class="row">
+    <div class="cell col-sm-12 text-center">
+      <div class="success-booking-background">
+      </div>
+
+      <h1 class="montserrat-bold">Done!</h1>
+      <p class="montserrat">Your booking is now confirmed.</p>
+      <p class="montserrat">
+        We will wait for you at
+        {{#if this.model.booking.venue.address1}}
+          {{this.model.booking.venue.address1}}
+        {{/if}}
+        <Dates::FullDate @venue={{this.model.booking.venue}}
+                         @date={{this.model.booking.startAt}}
+                         @dateFormat="MMM DD, HH:mm"/>.
+      </p>
+
+    </div>
+  </div>
+</div>

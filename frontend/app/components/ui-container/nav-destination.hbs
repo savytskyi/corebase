@@ -1,0 +1,11 @@
+<li class="nav-item">
+  <LinkTo class="nav-link workspace-link" @route={{@route}} @models={{@models}} title={{@label}}>
+    <FaIcon @icon={{@icon}} class="workspace-link-icon"/>
+    <span>{{@label}}</span>
+    {{#if @unread}}
+      <span class="unread-messages-dot" aria-label="Unread messages">
+        <FaIcon @icon="circle-dot"/>
+      </span>
+    {{/if}}
+  </LinkTo>
+</li>

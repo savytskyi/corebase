@@ -1,0 +1,63 @@
+{{page-title "Transaction Details"}}
+
+<div class="row">
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <b>Customer:</b>
+    <button class="link-button" type="button" {{on "click" this.openUser}}>{{this.model.transaction.user.fullName}}</button>
+  </div>
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <b>Booking Date:</b>
+    <Dates::FullDate @venue={{this.model.booking.venue}} @date={{this.model.booking.startAt}} @dateFormat="ddd, MMM DD, HH:mm"/>
+  </div>
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <b>Booking:</b>
+    <button class="link-button" type="button" {{on "click" this.openBooking}}>Open Booking Details</button>
+  </div>
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <b>Payment Status (Stripe):</b>
+    {{this.model.transaction.stripeStatus}}
+  </div>
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <b>Amount Paid:</b>
+    <Prices::show @currency={{this.model.business.currencySymbol}}
+                  @price={{this.model.transaction.amountInCents}}/>
+  </div>
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <b>Amount Received:</b>
+    <Prices::show @currency={{this.model.business.currencySymbol}}
+                  @price={{this.model.transaction.amountInCents}}/>
+  </div>
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <b>Stripe Receipt:</b>
+    {{#if this.model.transaction.stripeReceiptUrl}}
+      <a href={{this.model.transaction.stripeReceiptUrl}}>URL</a>
+    {{else}}
+      N/A
+    {{/if}}
+  </div>
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <b>Cleared:</b>
+    {{#if (eq this.model.transaction.paymentMethodType "cash")}}
+      Paid in cash ✅
+    {{else if this.model.transaction.isGivenBack}}
+      Refunded
+    {{else if this.model.transaction.stripeCleared}}
+      {{moment-format this.model.transaction.clearedAt 'MMM DD, HH:mm'}} ✅
+    {{else}}
+      🛑
+    {{/if}}
+  </div>
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <b>Paid with:</b>
+    {{#if (eq this.model.transaction.paymentMethodType "cash")}}Cash{{else if this.model.transaction.paymentMethod.lastDigits}}{{this.model.transaction.paymentMethod.readablePaymentMethodType}} (*{{this.model.transaction.paymentMethod.lastDigits}}){{else}}Card{{/if}}
+  </div>
+
+</div>

@@ -1,0 +1,34 @@
+<div class="margin-top-10">
+  {{#if this.isVerified}}
+    <span class="badge badge-success">
+      <FaIcon @icon="check"/>&nbsp;
+      Email address confirmed
+    </span>
+  {{else if (not this.features.email)}}
+    <div>This server does not send emails, so the address can not be confirmed here.</div>
+  {{else if this.isLoading}}
+    <FaIcon @icon="circle-notch" @spin={{true}}/> Loading...
+  {{else if this.codeSent}}
+    <label for="email_verification">Enter the code we sent to {{this.sentTo}}:</label>
+    <input
+      class="form-control"
+      id="email_verification"
+      value={{this.verificationCode}}
+      {{on "input" this.updateVerificationCode}}
+    />
+    <button type="button" {{on "click" this.verify}} class="btn btn-primary brand-bg-color py-1">Confirm</button>
+  {{else}}
+    <div>You can only sign in with this address once it is confirmed.</div>
+    {{#if this.askPassword}}
+      <Users::CurrentPassword @value={{this.currentPassword}} @onInput={{this.updateCurrentPassword}}/>
+    {{/if}}
+    <button type="button" {{on "click" this.sendCode}} class="btn btn-primary brand-bg-color py-1">
+      Confirm this address
+    </button>
+  {{/if}}
+  {{#if this.errorMessage}}
+    <div class="text-danger mt-2">
+      Error: {{this.errorMessage}}
+    </div>
+  {{/if}}
+</div>

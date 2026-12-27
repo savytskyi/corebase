@@ -1,0 +1,14 @@
+<div class="col-lg-6">
+  <Payments::PaymentMethods
+    @allCards={{this.paymentMethods}}
+  />
+</div>
+
+<div class="col-lg-6 col-lg-4">
+  <Payments::AddPaymentMethod
+    @showUnavailableMessage={{true}}
+    @business={{this.model.business}}
+    @createCard={{true}}
+    @onCardAdd={{this.onCardAdd}}
+  />
+</div>

@@ -1,0 +1,121 @@
+<div class="container">
+  <div class="row g-0 align-items-center margin-30">
+    <div class="col-md-12">
+      <div class="card border-gray-200 rounded-12 shadow-dark-80 p-4 p-md-5">
+        <div class="maintenance-left">
+          <h1 class="h2">Venue Details <small>(2 of 2)</small></h1>
+          <nav class="breadcrumb-arrows" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item active">1. Welcome</li>
+              <li class="breadcrumb-item active">2. Business Details</li>
+              <li class="breadcrumb-item text-primary" aria-current="page">2. Venue Details</li>
+            </ol>
+          </nav>
+
+          <p class="">Venue is the actual <b>(physical) place</b> where your customers come. Please provide the details below for your very first venue, and if you will need - you can always add more later.</p>
+          <div class="row">
+            <div class="col-sm-12 form-group">
+              <label class="form-label form-label-lg">Select Business</label>
+              <PowerSelect class="wide-select"
+                @searchField="displayName"
+                @searchEnabled={{true}}
+                @placeholder="Choose a business"
+                @options={{this.model.businesses}}
+                @selected={{this.selectedBusiness}}
+                @onChange={{this.onBusinessChange}} as |obj|>
+                {{obj.displayName}}
+              </PowerSelect>
+              <div class="margin-top-10">
+                <p class="mt-4">
+                  If your Venue data is the same as your Legal Business data, you can <b>fill it with one click</b>:
+                </p>
+                <button type="button" class="purple-link-button full-width" disabled={{not this.selectedBusiness}} {{on "click" this.fillData}}>Fill Venue data with Business Details</button>
+              </div>
+            </div>
+            <div class="col-sm-12 col-md-6 form-group">
+              <label class="form-label form-label-lg">Business Display Name</label>
+              <Input class="form-control form-control-xl" aria-label="Business Display Name" @value={{this.model.venue.displayName}} placeholder="Business Display Name"/>
+              <small class="grey-text">The name you would like your users to see</small>
+            </div>
+            <div class="col-sm-12 col-md-6 form-group">
+              <label class="form-label form-label-lg">Legal Name</label>
+              <Input class="form-control form-control-xl" aria-label="Legal Name" @value={{this.model.venue.legalName}} placeholder="Legal Name"/>
+              <small class="grey-text">Actual company name (Later used to connect to bank accounts)</small>
+            </div>
+
+            <div class="col-sm-12 col-md-6 form-group">
+              <label class="form-label form-label-lg">Business Country</label>
+              <Businesses::CountrySelector
+                @currentCountry={{this.model.venue.country}}
+                @onCountryChange={{this.onCountryChange}}/>
+            </div>
+            <div class="col-sm-12 col-md-6 form-group">
+              <label class="form-label form-label-lg">Business State</label>
+
+              <Businesses::StateSelector @currentState={{this.model.venue.state}}
+                                         @country={{this.model.venue.country}}
+                                         @onStateChange={{this.onStateChange}}/>
+            </div>
+            <div class="col-sm-12 col-md-6 form-group">
+              <label class="form-label form-label-lg">Business City</label>
+              <Input class="form-control form-control-xl" aria-label="Business City" @value={{this.model.venue.city}} placeholder="Business City"/>
+            </div>
+            <div class="col-sm-12 col-md-6 form-group">
+              <label class="form-label form-label-lg">ZIP</label>
+              <Input class="form-control form-control-xl" aria-label="ZIP" @value={{this.model.venue.zip}} placeholder="ZIP"/>
+            </div>
+            <div class="col-sm-12 col-md-6 form-group">
+              <label class="form-label form-label-lg">Address 1</label>
+              <Input class="form-control form-control-xl" aria-label="Address 1" @value={{this.model.venue.address1}} placeholder="Address 1"/>
+            </div>
+            <div class="col-sm-12 col-md-6 form-group">
+              <label class="form-label form-label-lg">Address 2</label>
+              <Input class="form-control form-control-xl" aria-label="Address 2" @value={{this.model.venue.address2}} placeholder="Address 2"/>
+            </div>
+            <div class="col-sm-12 col-md-6 form-group">
+              <label class="form-label form-label-lg">Contact Phone Number</label>
+              <PhoneNumbers::Input @object={{this.model.venue}} @inputClass="form-control form-control-xl" @onPhoneValidation={{this.onPhoneValidation}}/>
+            </div>
+            <div class="col-sm-12 col-md-6 form-group">
+              <label class="form-label form-label-lg">Contact Email Address</label>
+              <Input class="form-control form-control-xl" aria-label="Contact Email Address" @value={{this.model.venue.email}} placeholder="Contact Email Address"/>
+            </div>
+            <div class="col-sm-12 col-md-6 form-group">
+              <label class="form-label form-label-lg">
+                Timezone:
+              </label>
+              <Venues::EditTimezone
+                @venue={{this.model.venue}}/>
+              <span class="badge badge-warning mt-2">
+                  <FaIcon @icon="triangle-exclamation" class="me-2"/>
+                  make sure Timezone is set to your Venue's timezone
+                </span>
+            </div>
+            <div class="col-sm-12">
+              <label class="form-label form-label-lg">
+                Please select the venue location:
+              </label>
+
+              <GoogleMaps::Display
+                @editable={{true}}
+                @venue={{this.model.venue}}/>
+            </div>
+            <div class="col-sm-12">
+              {{#if this.errorMessage}}
+                <p role="alert">{{this.errorMessage}}</p>
+              {{/if}}
+              <button type="button" disabled={{or (not this.selectedBusiness) this.isLoading}} {{on "click" this.saveData}} class="purple-link-button full-width">
+                {{#if this.isLoading}}
+                  <FaIcon @icon="circle-notch" @spin={{true}}/> Saving...
+                {{else}}
+                  CONTINUE
+                {{/if}}
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,125 @@
+<div class="row">
+  <div class="col-12">
+    <div class="d-flex align-items-center">
+      <div class="thumbnail">
+        <Users::AvatarInitials @user={{this.model.employee}} @size="100px" @class="d-flex align-self-center mb-2 margin-auto"/>
+      </div>
+      <div>
+        <div>
+          <h2>{{this.model.employee.fullName}}</h2>
+        </div>
+        <div>
+          <Reviews::Stars @rating={{this.averageRating}}/>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-12 profile-form-container">
+    {{#if this.model.employee.employeeShortDescription}}
+      <div class="mb-2">
+        <p>
+          <b>About me:</b> {{this.model.employee.employeeShortDescription}}
+        </p>
+      </div>
+    {{/if}}
+    {{#if this.model.employee.employeeLongDescription}}
+      <div class="mb-2">
+        <p>
+          {{this.model.employee.employeeLongDescription}}
+        </p>
+      </div>
+    {{/if}}
+  </div>
+</div>
+
+{{#if this.model.employee.services}}
+  <div class="row">
+    <div class="col-12">
+      <h2>
+        Services
+        <small>provided by {{this.model.employee.fullName}}</small>
+      </h2>
+    </div>
+    <div>
+      <div class="row mt-3">
+        {{#each this.model.employee.services key="id" as |obj|}}
+
+          <div class="col-sm-6 col-md-4 col-lg-2">
+            <LinkTo @route="customer.customer-home.services.details.profile" @model={{obj.id}}>
+              <div class="text-center pb-3 min-width-150">
+                <Users::AvatarInitials @user={{obj}} @size="100px" @class="d-flex align-self-center mb-2 margin-auto"/>
+                <div class="text-center text-black">
+                  {{obj.displayName}}
+                </div>
+              </div>
+
+            </LinkTo>
+          </div>
+        {{/each}}
+      </div>
+    </div>
+    <div class="col-12 mb-5 p-4 text-center">
+      <LinkTo class="btn btn-primary brand-bg-color py-4 px-5" @route="customer.customer-home.bookings.create">
+        Make a booking
+      </LinkTo>
+    </div>
+  </div>
+{{else}}
+  <div class="card rounded-12 shadow-dark-80">
+    <div class="card-body px-3 px-md-4">
+      <EmptyList::Placeholder @message="{{this.model.employee.fullName}} does not offer any services yet."/>
+    </div>
+  </div>
+{{/if}}
+
+<div class="row justify-content-center">
+  <h2>Portfolio:</h2>
+  {{#each this.model.images key="id" as |obj|}}
+    <div class="col-6 col-md-3 col-lg-2">
+      <div class="card card-body max-height-300">
+        <img class="w-100 h-auto"  src={{obj.imageUrl}} alt="Screenshot"/>
+      </div>
+    </div>
+  {{/each}}
+</div>
+
+{{#if this.model.reviews}}
+  <div class="row mt-5">
+    <div class="col-12">
+      <h2>
+        Reviews
+        <small>for {{this.model.employee.fullName}}</small>
+      </h2>
+    </div>
+    <div>
+      <div class="row mt-3">
+        {{#each this.model.reviews key="id" as |obj|}}
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card card-body m-2">
+              <div class="d-flex align-items-center">
+                <div class="thumbnail-small">
+                  <Users::AvatarInitials @user={{obj.customer}} @size="50px" @class="d-flex align-self-center mb-2 margin-auto"/>
+                </div>
+                <div>
+                  <div>
+                    <Reviews::Stars @rating={{obj.rating}}/>
+                  </div>
+                  <div>
+                    {{obj.comments}}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        {{/each}}
+      </div>
+    </div>
+    <div class="col-12 mb-5 p-4">
+      <LinkTo class="w-100 btn btn-primary brand-bg-color py-4" @route="customer.customer-home.bookings.create">
+        Make a booking
+      </LinkTo>
+    </div>
+  </div>
+{{/if}}

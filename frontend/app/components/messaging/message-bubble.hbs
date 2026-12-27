@@ -1,0 +1,33 @@
+{{#if this.isMe}}
+  <div class="d-flex flex-row justify-content-end">
+    <div>
+      <p class="small p-2 me-3 mb-1 text-white rounded-3 bg-primary">
+        {{@msg.messageBody}}
+      </p>
+      <p class="small me-3 mb-3 rounded-3 text-muted float-end">
+        {{moment-format @msg.createdAt 'HH:mm | MMM DD'}}
+      </p>
+    </div>
+    {{#if @user.imageUrl}}
+      <img alt="" role="none" src={{@user.imageUrl}} class="chat-avatar">
+    {{else}}
+      <Users::AvatarPlaceholder @user={{@user}} @size="44px"/>
+    {{/if}}
+  </div>
+{{else}}
+  <div class="d-flex flex-row justify-content-start">
+    {{#if @msg.user.imageUrl}}
+      <img alt="" role="none" src={{@msg.user.imageUrl}} class="chat-avatar">
+    {{else}}
+      <Users::AvatarPlaceholder @user={{@msg.user}} @size="44px"/>
+    {{/if}}
+    <div>
+      <p class="small p-2 ms-3 mb-1 rounded-3 chat-bubble">
+        {{@msg.messageBody}}
+      </p>
+      <p class="small ms-3 mb-3 rounded-3 text-muted">
+        {{moment-format @msg.createdAt 'HH:mm | MMM DD'}}
+      </p>
+    </div>
+  </div>
+{{/if}}

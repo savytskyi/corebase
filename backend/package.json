@@ -1,0 +1,59 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Corebase API",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/savytskyi/corebase.git",
+    "directory": "backend"
+  },
+  "license": "AGPL-3.0-only",
+  "main": "app.js",
+  "scripts": {
+    "dev": "node --watch app.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "migrate": "NODE_ENV=production node migrate.js",
+    "start": "sh start.sh",
+    "test": "node --test \"tests/*.test.js\"",
+    "test:integration": "node tests/integration/run.js",
+    "test:security": "node tests/security/run.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1197.0",
+    "@aws-sdk/lib-storage": "^3.1197.0",
+    "@koa/cors": "^5.0.0",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.0.3",
+    "firebase-admin": "^14.7.0",
+    "google-libphonenumber": "^3.2.31",
+    "ioredis": "^4.14.1",
+    "knex": "^3.1.0",
+    "koa": "^2.16.4",
+    "koa-body": "^8.0.1",
+    "koa-helmet": "^6.1.0",
+    "koa-passport": "^6.0.0",
+    "koa-router": "^12.0.1",
+    "mailgun.js": "^14.1.2",
+    "mixpanel": "^0.17.0",
+    "moment": "^2.31.0",
+    "moment-timezone": "^0.5.38",
+    "passport-anonymous": "^1.0.1",
+    "passport-http-bearer": "^1.0.1",
+    "pg": "^8.12.0",
+    "rollbar": "^2.26.5",
+    "stripe": "^11.13.0",
+    "twilio": "^4.23.0",
+    "verify-apple-id-token": "^3.1.2",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

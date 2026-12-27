@@ -1,0 +1,48 @@
+<div class="row">
+  <div class="col-12 mb-4">
+    <div class="card rounded-12 shadow-dark-80">
+      <div class="card-body px-3 px-md-4">
+        <div class="d-flex align-items-center pb-3 mb-2">
+          <div class="font-10pt">
+            <UiContainer::BackButton/>
+          </div>
+          <div class="ms-auto">
+            <Messaging::GoToChat @class="btn btn-primary brand-bg-color"  @meId={{this.model.me.id}} @user={{this.model.user}}  @business={{this.model.business}} @chatScreenRoute="app.businesses.profile.messaging.chat.index">
+                <FaIcon @icon="message" class="me-2"/>
+                Chat
+              </Messaging::GoToChat>
+          </div>
+        </div>
+
+        <div class="align-items-center border-bottom border-gray-200 pb-3 mb-2">
+          <div class="row">
+            {{#if this.model.user.imageUrl}}
+              <div class="col-12 col-md-auto">
+
+                <div class="user-photo-main">
+                  <img src={{this.model.user.imageUrl}} alt={{this.model.user.fullName}}/>
+                </div>
+              </div>
+            {{else}}
+              <div class="col-12 col-md-auto">
+                <div class="user-photo-main monogram" aria-hidden="true">{{initials this.model.user.fullName}}</div>
+              </div>
+            {{/if}}
+            <div class="col-12 col-md">
+              <h3 class="card-header-title mb-0">{{this.model.user.fullName}}</h3>
+              <div class="d-flex align-items-center">
+                <div class="btn-group margin-top-10" role="group" aria-label="Basic example">
+                  <LinkTo class="btn btn-primary brand-bg-color profile-link"  @route="app.businesses.profile.users.details.profile" @model={{this.model}}>Main Data</LinkTo>
+                  <LinkTo class="btn btn-primary brand-bg-color profile-link"  @route="app.businesses.profile.users.details.bookings" @model={{this.model}}>Bookings</LinkTo>
+                  <LinkTo class="btn btn-primary brand-bg-color profile-link"  @route="app.businesses.profile.users.details.reviews" @model={{this.model}}>Reviews</LinkTo>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {{outlet}}
+      </div>
+    </div>
+  </div>
+</div>

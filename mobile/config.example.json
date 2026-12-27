@@ -1,0 +1,19 @@
+{
+  "API_BASE_URL": "http://10.0.2.2:3000/api/v1/",
+  "BUSINESS_ID": 1,
+  "APP_ID": "com.example.corebase",
+  "APP_NAME": "Corebase",
+  "BRAND_NAME": "Corebase",
+  "SUPPORT_EMAIL": "",
+  "ENVIRONMENT_LABEL": "",
+  "STRIPE_PUBLISHABLE_KEY": "",
+  "MIXPANEL_TOKEN": "",
+  "GOOGLE_MAPS_API_KEY": "",
+  "FACEBOOK_APP_ID": "",
+  "FACEBOOK_CLIENT_TOKEN": "",
+  "GOOGLE_SIGN_IN_ENABLED": false,
+  "GOOGLE_IOS_CLIENT_ID": "",
+  "APPLE_SIGN_IN_ENABLED": false,
+  "APPLE_SERVICE_ID": "",
+  "APPLE_REDIRECT_URI": ""
+}

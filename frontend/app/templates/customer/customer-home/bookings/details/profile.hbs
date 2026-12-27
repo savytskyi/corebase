@@ -1,0 +1,135 @@
+<div class="row">
+  <div class="col-12 col-xl-6 mb-4">
+    <div class="card rounded-12 shadow-dark-80">
+      <div class="card-body px-3 px-md-4">
+        <div class="align-items-center border-bottom border-gray-200 pb-3 mb-2">
+          <div class="row">
+            <div class="col-12 col-md-8">
+              <h3 class="card-header-title mb-0">Booking Details</h3>
+
+              {{#if this.model.booking.cancelledAt}}
+                <span class="badge badge-danger">
+                  <FaIcon @icon="ban"/>
+                  Cancelled
+                </span>
+              {{/if}}
+              <div class="cell col-sm-12">
+                <div class="cell col-sm-12">
+                  <div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-12 col-md-6 profile-form-container">
+          <b>Venue:</b>
+          {{this.model.booking.venue.displayName}}
+        </div>
+
+        <div class="col-sm-12 col-md-6 profile-form-container">
+          <b>Comments:</b>
+          {{#if this.model.booking.comments}}
+            {{this.model.booking.comments}}
+          {{else}}
+            <span class="secondary-info font-10pt">N/A</span>
+          {{/if}}
+        </div>
+
+        <div class="col-sm-12 col-md-6 profile-form-container">
+          <b>Start Time:</b>
+          <Dates::FullDate @venue={{this.model.booking.venue}} @date={{this.model.booking.startAt}}/>
+        </div>
+
+        <div class="col-sm-12 col-md-6 profile-form-container">
+          <b>End Time:</b>
+          <Dates::FullDate @venue={{this.model.booking.venue}} @date={{this.model.booking.endAt}}/>
+        </div>
+
+        {{#if this.model.booking.cancelledAt}}
+          <div class="col-sm-12 col-md-6 profile-form-container">
+            <b>Cancelled on:</b>
+            <Dates::FullDate @venue={{this.model.booking.venue}} @date={{this.model.booking.cancelledAt}}/>
+          </div>
+        {{/if}}
+      </div>
+    </div>
+
+    {{#if this.model.booking.isPastBooking}}
+      <div class="card rounded-12 shadow-dark-80 margin-top-30">
+        <div class="card-body px-3 px-md-4">
+          <div class="align-items-center border-bottom border-gray-200 pb-3 mb-2">
+            <div class="col">
+              {{#if this.model.booking.review}}
+                <h4 class="card-header-title mb-0">Your review:</h4>
+              {{else}}
+                <h4 class="card-header-title mb-0">No review yet!</h4>
+              {{/if}}
+            </div>
+          </div>
+
+          {{#if this.model.booking.review}}
+            <div class="col-sm-12 profile-form-container">
+              <Reviews::Stars @rating={{this.model.booking.review.rating}}/>
+            </div>
+            <div class="col-sm-12 profile-form-container">
+              {{this.model.booking.review.comments}}
+            </div>
+          {{else}}
+            <div class="col-sm-12 profile-form-container">
+
+              <div class="col-sm-12 col-md-6 profile-form-container">
+                <label for="rating">Rating:</label>
+                <Reviews::Stars @rating={{this.rating}} @editable={{true}} @onRatingChange={{this.onRatingChange}}/>
+              </div>
+
+              <div class="col-sm-12 col-md-6 profile-form-container">
+                <label for="comments">Comments:</label>
+                <Input class="form-control" id="comments" @value={{this.comment}}/>
+              </div>
+
+              {{#if this.reviewLoading}}
+                <div>
+                  <FaIcon @icon="circle-notch" @spin={{true}}/>
+                  Saving...
+                </div>
+              {{else}}
+                <button type="button" class="purple-link-button" {{on "click" this.createReview}}>Send review!</button>
+              {{/if}}
+              {{#if this.errorMessage}}
+                <div class="col-sm-12 margin-20">
+                  <span class="badge badge-danger">
+                    <FaIcon @icon="ban"/>
+                    Something went wrong. Error:
+                  </span>
+                  <p>
+                    {{this.errorMessage}}
+                  </p>
+                </div>
+              {{/if}}
+            </div>
+          {{/if}}
+        </div>
+      </div>
+    {{/if}}
+  </div>
+
+  <div class="col-12 col-xl-6 mb-4">
+
+    <Booking::ServicesCard
+      @booking={{this.model.booking}}
+      @business={{this.model.business}}
+      @redirectTo="customer.customer-home.bookings.index"
+
+    />
+
+    <Booking::PaymentCard
+      @booking={{this.model.booking}}
+      @business={{this.model.business}}
+      @paymentMethods={{this.paymentMethods}}
+      @user={{this.model.user}}
+    />
+
+  </div>
+</div>

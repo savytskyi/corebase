@@ -1,0 +1,13 @@
+<div class="col-sm-12 margin-top-30">
+  <h3>About your business:</h3>
+  <p>Below you can provide information about your business for your users. This information is available for all your clients in Settings / About in all your app.</p>
+  <Textarea aria-label="About the business"
+    class="form-control"
+    @value={{this.document.aboutBusiness}}
+    rows="10"
+  />
+  <button type="button" class="purple-link-button" {{on "click" this.save}}>Save</button>
+  {{#if this.isLoading}}
+    <FaIcon @icon="circle-notch" @spin={{true}}/> Saving...
+  {{/if}}
+</div>

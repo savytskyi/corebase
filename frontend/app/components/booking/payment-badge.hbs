@@ -1,0 +1,24 @@
+{{#if (eq @booking.paymentState "paid")}}
+  all paid ✅
+{{else if (eq @booking.paymentState "refunded")}}
+  <span class="badge badge-danger">
+    refunded
+    <FaIcon @icon="rotate-left"/>
+  </span>
+{{else if (eq @booking.paymentState "refund_pending")}}
+  <span class="badge badge-warning">the refund is on its way</span>
+{{else if (eq @booking.paymentState "refund_failed")}}
+  <span class="badge badge-danger">refund failed. Please contact support</span>
+{{else if (eq @booking.paymentState "not_charged")}}
+  {{#if @booking.hasExpired}}
+    cancelled, because it was not paid in time. Nothing was charged
+  {{else}}
+    nothing was charged
+  {{/if}}
+{{else if (eq @booking.paymentState "processing")}}
+  <span class="badge badge-warning">the payment is being processed</span>
+{{else if (eq @booking.paymentState "unpaid")}}
+  <span class="badge badge-danger">
+    not paid yet (<Prices::show @currency={{@business.currencySymbol}} @price={{@booking.totalPrice}}/>) 🛑
+  </span>
+{{/if}}

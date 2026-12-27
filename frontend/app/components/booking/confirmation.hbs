@@ -1,0 +1,84 @@
+<div class="bg-white rounded-12 shadow-dark-80 mb-3">
+  <div class="border-bottom border-gray-200 px-4 px-md-5 py-4 d-flex align-items-center">
+    <h5 class="mb-0">Booking Confirmation</h5>
+    <div class="ms-auto">
+    </div>
+  </div>
+  <div class="px-4 px-md-5 py-4">
+    <div class="d-flex align-items-center">
+      <div class="pe-2">
+        <h6 class="font-weight-normal">Date:</h6>
+      </div>
+      <div class="ms-auto">
+        {{#if (and @booking.startAt @booking.endAt)}}
+        <div>
+          <h6 class="font-weight-normal d-block d-md-none">
+            <Dates::FullDate @venue={{@booking.venue}}
+                                           @startAt={{@booking.startAt}}
+                                           @endAt={{@booking.endAt}}
+                                           @startAtFormat="MMM DD, HH:mm"
+                                           @endAtFormat="HH:mm"/>
+          </h6>
+                        <span class="h5 d-none d-md-block">
+                          <Dates::FullDate @venue={{@booking.venue}}
+                                           @startAt={{@booking.startAt}}
+                                           @endAt={{@booking.endAt}}
+                                           @startAtFormat="MMM DD, HH:mm"
+                                           @endAtFormat="HH:mm"/>
+                        </span>
+        </div>
+        {{else}}
+          <span>Choose an appointment time</span>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+  <div class="px-4 px-md-5 py-4">
+    <div class="d-flex align-items-center">
+      <div class="pe-2">
+        <h6 class="font-weight-normal">Venue:</h6>
+      </div>
+      <div class="ms-auto">
+        <div>
+          <h6 class="font-weight-normal d-block d-md-none">{{@booking.venue.displayName}}</h6>
+                        <span class="h5 d-none d-md-block">
+                          {{@booking.venue.displayName}}
+                        </span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="px-4 px-md-5 py-4">
+    <div class="d-flex align-items-center">
+      <div class="pe-2">
+        <h6 class="font-weight-normal">Services #</h6>
+      </div>
+      <div class="ms-auto">
+        <div>
+          <h6 class="font-weight-normal d-block d-md-none">{{@booking.bookingItems.length}}</h6>
+                        <span class="h5 d-none d-md-block">
+                          {{@booking.bookingItems.length}}
+                        </span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr class="bg-gray-200 my-0">
+  <div class="px-4 px-md-5 py-4">
+    <div class="row">
+      <div class="col">
+        <h5 class="mb-0">Total:</h5>
+
+      </div>
+      <div class="col">
+        <h5 class="text-end">
+
+          <Prices::show @currency={{@business.currencySymbol}}
+                        @price={{@total}}/>
+        </h5>
+
+      </div>
+
+    </div>
+  </div>
+</div>

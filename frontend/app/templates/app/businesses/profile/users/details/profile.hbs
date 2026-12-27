@@ -1,0 +1,26 @@
+<div class="row">
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <b>Full name:</b>
+    {{this.model.user.fullName}}
+  </div>
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <b>Email Address:</b>
+    {{this.model.user.email}}
+  </div>
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <b>Phone Number:</b>
+    {{this.model.user.phoneNumber}}
+  </div>
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <b>Verified Email Address:</b>
+    {{if this.model.user.isEmailVerified "✅" "🛑"}}
+  </div>
+
+  <div class="col-sm-12 col-md-6 profile-form-container">
+    <b>Verified Phone Number:</b>
+    {{if this.model.user.isPhoneVerified "✅" "🛑"}}
+  </div>
+</div>

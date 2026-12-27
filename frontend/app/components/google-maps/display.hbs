@@ -1,0 +1,6 @@
+{{#if this.isEnabled}}
+  {{#if @editable}}
+    <button type="button" class="white-link-button full-width" {{on "click" this.setFromAddress}}>Set from address</button>
+  {{/if}}
+  <div class="ember-google-map" {{did-insert this.setUp}}></div>
+{{/if}}

@@ -1,0 +1,65 @@
+<div class="col-sm-12 margin-top-20">
+  {{#if this.codeSent}}
+    <div>
+      <span class="label success"><FaIcon @icon="check"/></span>
+      The verification code has been sent to your phone number: {{this.phoneNumber}}.
+      <br/>
+      Please enter it below:
+    </div>
+    <input
+      class="form-control"
+      id='phone_verification'
+      placeholder="Verification Code"
+      value={{this.verificationCode}}
+      {{on "change" this.updateVerificationCode}}
+    />
+  {{else}}
+    <div>Enter your phone number below:</div>
+    <PhoneNumbers::Input
+      @value={{this.phoneNumber}}
+      @inputClass="form-control"
+      @onPhoneValidation={{this.onPhoneValidation}}
+    />
+    {{#if (and this.features.sms (not this.isPhoneVerified))}}
+      <Users::SecurityCheck
+            @attempt={{this.securityAttempt}}
+            @onToken={{this.onSecurityToken}}
+            @onError={{this.onSecurityError}}
+          />
+    {{/if}}
+  {{/if}}
+
+  {{#if this.isPhoneVerified}}
+    <span class="badge badge-success">
+          <FaIcon @icon="check"/>&nbsp;
+          Phone number verified
+        </span>
+  {{else if (not this.features.sms)}}
+    <div class="mt-2">
+      This server does not send text messages, so the number can not be confirmed here.
+    </div>
+  {{else}}
+    {{#if this.isLoading}}
+      <div class="text-center">
+        <FaIcon @icon="circle-notch" @spin={{true}}/> Loading...
+      </div>
+    {{else}}
+      {{#if this.askPassword}}
+        <Users::CurrentPassword @value={{this.currentPassword}} @onInput={{this.updateCurrentPassword}}/>
+      {{/if}}
+      {{#if this.codeSent}}
+        <button type="button" {{on "click" this.verify}}  class="btn btn-primary brand-bg-color py-1">Verify</button>
+      {{else}}
+        <button type="button" {{on "click" this.sendVerificationCode}} class="btn btn-primary brand-bg-color py-1">
+          Send verification
+        </button>
+      {{/if}}
+    {{/if}}
+  {{/if}}
+
+  {{#if this.errorMessage}}
+    <div class="text-danger mt-2">
+      Error: {{this.errorMessage}}
+    </div>
+  {{/if}}
+</div>

@@ -1,0 +1,12 @@
+{{#if this.shouldShowPicker}}
+  <PowerSelect class="wide-select"
+    @options={{this.states}}
+    @selected={{this.selectedState}}
+    @searchField="name"
+    @searchEnabled={{true}}
+    @onChange={{this.onStateChange}} as |obj|>
+    {{obj.name}}
+  </PowerSelect>
+{{else}}
+  <Input class="form-control" id="state" @value={{@currentState}}/>
+{{/if}}

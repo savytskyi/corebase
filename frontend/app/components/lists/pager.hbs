@@ -1,0 +1,15 @@
+{{#if @list.error}}
+  <div class="text-center p-3">
+    <span class="badge badge-danger">
+      <FaIcon @icon="triangle-exclamation"/>&nbsp;
+      {{this.errorMessage}}
+    </span>
+  </div>
+{{/if}}
+{{#if (gt @list.pageCount 1)}}
+  <nav class="d-flex align-items-center justify-content-center font-10pt p-3" aria-label="Pages">
+    <button type="button" class="btn btn-primary brand-bg-color" disabled={{or @list.isLoading @list.isFirstPage}} {{on "click" this.previous}}>Previous</button>
+    <span class="mx-3">Page {{@list.page}} of {{@list.pageCount}}</span>
+    <button type="button" class="btn btn-primary brand-bg-color" disabled={{or @list.isLoading @list.isLastPage}} {{on "click" this.next}}>Next</button>
+  </nav>
+{{/if}}

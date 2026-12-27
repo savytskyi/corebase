@@ -1,0 +1,54 @@
+<div class="row">
+  {{#if this.features.push}}
+  <div class="col-sm-12 col-md-6">
+    <div class="form-group">
+      <label for="push-title">Push Title:</label>
+      <Input id="push-title" maxlength="60" class="form-control" @value={{this.title}}/>
+    </div>
+
+    <div class="form-group">
+      <label for="push-message">Push Message:</label>
+      <Input id="push-message" maxlength="150" class="form-control" @value={{this.message}}/>
+    </div>
+  </div>
+  {{else}}
+    <div class="col-sm-12 col-md-6">
+      This server is not set up for push notifications.
+    </div>
+  {{/if}}
+  {{#if this.features.email}}
+  <div class="col-sm-12 col-md-6 form-group">
+
+    <div class="form-group">
+      <label for="email-subject">Email Subject:</label>
+      <Input id="email-subject" maxlength="150" class="form-control" @value={{this.emailSubject}}/>
+    </div>
+    <div class="form-group">
+      <label for="email-body">Email Text:</label>
+      <Textarea id="email-body"
+        class="form-control"
+        @value={{this.emailBody}}
+        rows="7"
+      />
+    </div>
+  </div>
+  {{else}}
+    <div class="col-sm-12 col-md-6">
+      This server does not send emails.
+    </div>
+  {{/if}}
+
+      {{#if this.errorMessage}}
+      <span class="label alert">
+      <FaIcon @icon="triangle-exclamation"/>
+      Error:
+        {{this.errorMessage}}
+    </span>
+    {{/if}}
+
+  {{#if this.canSend}}
+  <div class="col-sm-12 col-md-6 form-group">
+    <button type="button" class="btn btn-primary brand-bg-color" {{on "click" this.send}}>Send</button>
+  </div>
+  {{/if}}
+</div>

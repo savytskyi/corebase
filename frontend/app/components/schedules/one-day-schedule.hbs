@@ -1,0 +1,68 @@
+<h2 class="accordion-header" id="accordion-{{@day}}">
+  <button
+    class="accordion-button collapsed text-capitalize"
+    type="button"
+    data-bs-toggle="collapse"
+    data-bs-target="#collapse-{{@day}}"
+    aria-controls="collapse-{{@day}}"
+  >
+    {{#if this.isOpen}}
+      <span class="badge bg-success me-2 schedule-badge">Open</span>
+    {{else}}
+      <span class="badge bg-danger me-2 schedule-badge">Closed</span>
+    {{/if}}
+    {{@day}}
+  </button>
+</h2>
+
+<div
+  id="collapse-{{@day}}"
+  class="accordion-collapse collapse"
+  aria-labelledby="accordion-{{@day}}"
+  data-bs-parent="#schedule-days"
+>
+  <div class="accordion-body">
+    {{#each this.timeframes key="startKey" as |timeframe|}}
+      <div class="row">
+        <div class="input-group mb-3">
+          <span class="input-group-text">From</span>
+          <EmberFlatpickr
+            aria-label="From"
+            class="form-control bg-white"
+            @locale="en"
+            @noCalendar={{true}}
+            @enableTime={{true}}
+            @time_24hr={{true}}
+            @date={{timeframe.start}}
+            @onChange={{fn this.updateTime timeframe.startKey}}
+          />
+          <span class="input-group-text">to</span>
+          <EmberFlatpickr
+            aria-label="To"
+            class="form-control bg-white"
+            @locale="en"
+            @noCalendar={{true}}
+            @enableTime={{true}}
+            @time_24hr={{true}}
+            @date={{timeframe.end}}
+            @onChange={{fn this.updateTime timeframe.endKey}}
+          />
+          <button
+            type="button"
+            class="btn btn-danger ps-3"
+            aria-label="Remove"
+            {{on "click" (fn this.clear timeframe)}}
+          >
+            <FaIcon @icon="trash" />
+          </button>
+        </div>
+      </div>
+    {{/each}}
+    {{#if this.canAdd}}
+      <button type="button" class="btn btn-success" {{on "click" this.add}}>
+        <FaIcon @icon="circle-plus" class="me-2" />
+        Add Timeframe
+      </button>
+    {{/if}}
+  </div>
+</div>

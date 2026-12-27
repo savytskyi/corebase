@@ -1,0 +1,8 @@
+<PowerSelect
+  @searchField="name"
+  @searchEnabled={{true}}
+  @options={{this.timezoneOptions}}
+  @selected={{this.venueTimezoneName}}
+  @onChange={{this.updateTimezone}} as |obj|>
+  {{obj.displayName}}
+</PowerSelect>

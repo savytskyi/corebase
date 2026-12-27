@@ -1,0 +1,241 @@
+<div class="col-sm-12"
+  {{did-insert this.watchCalendar}}
+  {{did-insert this.scheduleCalendarRefresh this.calendar}}
+  {{did-update this.scheduleCalendarRefresh this.calendar}}
+  {{will-destroy this.stopCalendarRefresh}}
+  {{will-destroy this.unwatchCalendar}}
+>
+  <div class="grid-container fluid">
+    <div class="row">
+      <Booking::Create::CreateCustomerModal
+        @business={{@business}}
+        @onCustomerCreate={{this.onCustomerCreate}}
+      />
+
+      {{#if this.isFirstStep}}
+        <div class="col-sm-12">
+          {{#if (and @booking.venue (not @original))}}
+            <Booking::TimezoneWarning @venue={{@booking.venue}}/>
+          {{/if}}
+        </div>
+
+        <div class="col-sm-12 col-md-6 col-xl-6">
+          <Booking::Create::CustomerSelection
+            @customerMode={{@customerMode}}
+            @currentCustomer={{@currentCustomer}}
+            @customers={{this.allCustomers}}
+            @booking={{@booking}}
+          />
+        </div>
+
+        <div class="col-sm-12 col-md-6">
+          <Booking::Create::VenueSelection
+            @venues={{@venues}}
+            @booking={{@booking}}
+            @onVenueUpdate={{this.onVenueUpdate}}
+          />
+        </div>
+
+        {{#if @booking.venueId}}
+          <div class="col-sm-12 col-md-12 mb-4">
+
+            <Booking::Create::ServiceSelector
+              @services={{@services}}
+              @business={{@business}}
+              @employees={{@employees}}
+              @eligibleEmployees={{this.eligibleEmployees}}
+              @onServicesUpdate={{this.onServicesUpdate}}
+              @booking={{@booking}}/>
+          </div>
+          {{#if (and @original (not @booking.bookingItems.length))}}
+            <p role="alert">Keep at least one service, or return to booking details to cancel the appointment.</p>
+            <div class="col-sm-12">
+              <button type="button" class="link-button" {{on "click" this.onCancel}}>Return to booking details</button>
+            </div>
+          {{/if}}
+        {{/if}}
+
+        {{#if @booking.venueId}}
+          {{#if @booking.bookingItems.length}}
+            <div class="col-sm-12 col-md-6 col-xl-4 ">
+              <Booking::Create::EmployeeSelection
+                @selectedEmployee={{this.selectedEmployee}}
+                @employees={{this.eligibleEmployees}}
+                @onEmployeeUpdate={{this.onEmployeeUpdate}}
+                @booking={{@booking}}/>
+            </div>
+
+            <div class="col-sm-12 col-md-6 col-xl-4">
+              <Booking::Create::CommentSelector
+                @booking={{@booking}}/>
+            </div>
+
+            {{#if (and this.isAuthorized (not @original))}}
+              <div class="col-sm-12 col-md-6 col-xl-4">
+                <Booking::Create::PaymentMethods
+                  @allowCreate={{this.needsCard}}
+                  @booking={{@booking}}
+                  @customerMode={{@customerMode}}
+                  @paymentMethods={{@paymentMethods}}
+                  @business={{@business}}
+                  @downloadedPaymentMethods={{this.downloadedPaymentMethods}}
+                  @selected={{this.selectedPaymentMethod}}
+                  @onPaymentMethodSelect={{this.onPaymentMethodSelect}}
+                />
+              </div>
+            {{/if}}
+
+            <div class="col-sm-12 margin-10">
+              <hr>
+            </div>
+
+            <div
+              class="col-12 col-xl-4 align-center text-center mb-5 mb-xl-3 d-flex justify-content-center"
+            >
+              {{#if this.availability}}
+                <Booking::Create::Calendar
+                  @venue={{@booking.venue}}
+                  @date={{this.shownDate}}
+                  @dates={{this.calendar.dates}}
+                  @onSelect={{this.onDateSelect}}
+                />
+              {{else if this.availabilityError}}
+                <div>
+                  <p role="alert">Available times could not be loaded.</p>
+                  <button type="button" class="link-button" {{on "click" this.retryAvailability}}>Retry times</button>
+                </div>
+              {{/if}}
+            </div>
+
+            <div class="col-12 col-xl-8 mb-4">
+              <Booking::Create::TimeSelector
+                @booking={{@booking}}
+                @business={{@business}}
+                @date={{this.shownDate}}
+                @slots={{this.slots}}
+                @selectedSlot={{this.selectedSlot}}
+                @selectedEmployee={{this.selectedEmployee}}
+                @onSelect={{this.onSlotSelect}}
+                @onReset={{this.onSlotReset}}
+              />
+            </div>
+
+            <div class="col-sm-12 margin-10">
+              <hr>
+            </div>
+
+            {{#if this.isAuthorized}}
+              {{#if @customerMode}}
+                {{#if this.needsPhoneConfirmation}}
+                  <h2>Please confirm your phone number:</h2>
+                  <Users::PhoneVerification
+                    @user={{@currentCustomer}}
+                    @business={{@business}}/>
+                {{else}}
+                  <div class="col-lg-8">
+                    <Booking::Confirmation
+                      @booking={{@booking}}
+                      @business={{@business}}
+                      @total={{this.totalPrice}}
+                    />
+                  </div>
+                {{/if}}
+              {{else}}
+                <div class="col-lg-8">
+                  <Booking::Confirmation
+                    @booking={{@booking}}
+                    @business={{@business}}
+                    @total={{this.totalPrice}}
+                  />
+                </div>
+              {{/if}}
+            {{/if}}
+
+          {{/if}}
+        {{/if}}
+
+      {{else}}
+
+        {{#if this.isAuthorized}}
+          {{#if this.needsPhoneConfirmation}}
+            <h2>Please confirm your phone number:</h2>
+            <Users::PhoneVerification
+              @user={{this.freshlyLoggedInUser}}
+              @business={{@business}}/>
+          {{else}}
+
+            <div class="col-12 col-xl-6">
+              <Booking::Confirmation
+                @booking={{@booking}}
+                @business={{@business}}
+                @total={{this.totalPrice}}
+              />
+            </div>
+
+            <div class="col-sm-12 col-md-6 p-0">
+              <Booking::Create::PaymentMethods
+                @showLargeHeader={{true}}
+                @allowCreate={{true}}
+                @booking={{@booking}}
+                @customerMode={{@customerMode}}
+                @business={{@business}}
+                @paymentMethods={{@paymentMethods}}
+                @downloadedPaymentMethods={{this.downloadedPaymentMethods}}
+                @selected={{this.selectedPaymentMethod}}
+                @onPaymentMethodSelect={{this.onPaymentMethodSelect}}
+              />
+            </div>
+
+          {{/if}}
+
+        {{else}}
+
+          <Users::CustomerLogin
+            @businessUrlHandle={{@business.urlHandle}}
+            @businessId={{@business.id}}
+            @onLogin={{this.onLogin}}
+            @disableSessionRedirect={{true}}
+          />
+
+        {{/if}}
+      {{/if}}
+
+      {{#if this.canShowFinalizeButton}}
+        <div class="col-sm-12 margin-30">
+          <hr>
+        </div>
+
+        <div class="col-sm-12">
+          {{#if this.errorMessage}}
+            <span class="label alert">
+                  <FaIcon @icon="triangle-exclamation"/>
+                  Error:
+              {{this.errorMessage}}
+                </span>
+          {{/if}}
+        </div>
+
+        <div class="col-sm-12 col-md-6">
+          {{#if this.savingBookingData}}
+            <div class="text-center">
+              <FaIcon @icon="circle-notch" @spin={{true}}/> Saving Booking Data...
+            </div>
+          {{else if (not-eq this.revisedQuote null)}}
+            <p class="booking-quote" role="alert">The price changed to {{this.revisedPrice}}. Confirm the new total to book.</p>
+            <button type="button" class="purple-link-button full-width" {{on "click" this.acceptQuote}}>
+              Confirm {{this.revisedPrice}}
+            </button>
+          {{else if (or @original @booking.isNew)}}
+            <button type="button" class="purple-link-button full-width" {{on "click" (fn this.onDone this.totalPrice)}}>{{@buttonText}}</button>
+          {{/if}}
+          {{#if (and @transitionToCancel (not this.savingBookingData))}}
+            <div class="text-center margin-20">
+              <button class="link-button" type="button" {{on "click" this.onCancel}}><FaIcon @icon="xmark"/> Cancel</button>
+            </div>
+          {{/if}}
+        </div>
+      {{/if}}
+
+    </div>
+  </div>
+</div>

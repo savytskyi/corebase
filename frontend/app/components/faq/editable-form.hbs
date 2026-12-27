@@ -1,0 +1,35 @@
+<div class="col-sm-12 col-md-6">
+
+  <div class="card padding-10">
+    {{#if this.editMode}}
+
+      <label for="question">Question</label>
+      <Input class="form-control" id="question" @value={{@faq.question}}/>
+      <label for="answer">Answer</label>
+      <Textarea id="answer"
+                @value={{@faq.answer}}
+                rows="3"
+      />
+      <button type="button" class="main-button" {{on "click" this.save}}>Save</button>
+
+    {{else}}
+      <div>
+        <b>{{@faq.question}}</b>
+      </div>
+      <div>
+        {{@faq.answer}}
+      </div>
+
+    {{/if}}
+    <div>
+      <button type="button" class="link-button font-10pt secondary-info" {{on "click" this.toggleEdit}}>
+        <FaIcon @icon="pencil"/>
+        Edit
+      </button>
+      <button type="button" class="link-button font-10pt secondary-info row-action" {{on "click" this.removeRecord}}>
+        <FaIcon @icon="trash"/>
+        Remove
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,134 @@
+<div class="card rounded-12 shadow-dark-80 margin-top-30">
+  <div class="card-body px-3 px-md-4">
+    <div class="d-flex align-items-center border-bottom border-gray-200 pb-3 mb-2">
+      <div class="col">
+
+        <h4 class="card-header-title mb-0">Payment Data:</h4>
+        <small><Booking::PaymentBadge @booking={{@booking}} @business={{@business}}/></small>
+      </div>
+    </div>
+
+    {{#if @booking.usesCash}}
+      <div class="col-sm-12 col-md-6 profile-form-container">
+        <b>Payment Type:</b>
+        <FaIcon @icon="coins"/>
+        {{if @booking.cashReceipt "Paid in cash" "Cash on Arrival"}}
+      </div>
+      {{#if @booking.cashReceipt}}
+        <div class="col-sm-12 col-md-6 profile-form-container">
+          <b>Amount Paid:</b>
+          <Prices::show @currency={{@business.currencySymbol}}
+                        @price={{@booking.cashReceipt.amountInCents}}/>
+        </div>
+      {{/if}}
+    {{else if @booking.finalTransaction}}
+      <div class="col-sm-12 col-md-6 profile-form-container">
+        <b>Payment Status (Stripe):</b>
+        {{@booking.finalTransaction.stripeStatus}}
+      </div>
+
+      <div class="col-sm-12 col-md-6 profile-form-container">
+        <b>Amount Paid:</b>
+        <Prices::show @currency={{@business.currencySymbol}}
+                      @price={{@booking.finalTransaction.amountInCents}}/>
+      </div>
+
+      <div class="col-sm-12 col-md-6 profile-form-container">
+        <b>Stripe Receipt:</b>
+        {{#if @booking.finalTransaction.stripeReceiptUrl}}
+          <a href={{@booking.finalTransaction.stripeReceiptUrl}}>URL</a>
+        {{else}}
+          N/A
+        {{/if}}
+      </div>
+
+      <div class="col-sm-12 col-md-6 profile-form-container">
+        <b>Cleared:</b>
+        {{moment-format @booking.finalTransaction.clearedAt 'MMM DD, HH:mm'}}
+        ✅
+      </div>
+
+      {{#if this.paidWith}}
+        <div class="col-sm-12 col-md-6 profile-form-container">
+          <b>Paid with:</b>
+          {{this.paidWith.readablePaymentMethodType}} (*{{this.paidWith.lastDigits}})
+        </div>
+      {{/if}}
+    {{/if}}
+
+    {{#if @booking.stripeRefundId}}
+      <div class="col-sm-12 col-md-6 profile-form-container">
+        <b>Refund ID:</b>
+        {{@booking.stripeRefundId}}
+      </div>
+    {{/if}}
+
+    {{#if this.canPay}}
+      <p>
+        Your booking is saved, but it has not been paid for.
+        {{#if this.acceptsCards}}
+          You can pay by card{{#if @business.isCashPaymentsAvailable}}, or choose to pay in cash when you arrive{{/if}}.
+        {{else}}
+          Card payments are not available right now.
+          {{#if @business.isCashPaymentsAvailable}}
+            You can pay in cash when you arrive.
+          {{/if}}
+        {{/if}}
+        {{#if @booking.paymentDueAt}}
+          We keep your time until {{moment-format @booking.paymentDueAt 'MMM DD, HH:mm'}}; after that the booking is cancelled.
+        {{/if}}
+      </p>
+
+      {{#if this.isLoading}}
+        <span><FaIcon @icon="circle-notch" @spin={{true}}/> Loading...</span>
+      {{else}}
+        {{#if (and this.acceptsCards this.cards.length)}}
+          <div class="col-sm-12 col-md-6 profile-form-container">
+            <div class="w-100">
+              <b>Select payment method:</b>
+            </div>
+            <PowerSelect
+              @searchEnabled={{true}}
+              @options={{this.cards}}
+              @selected={{this.selectedPaymentMethod}}
+              @onChange={{this.onPaymentMethodChange}} as |obj|>
+              *{{obj.lastDigits}}
+            </PowerSelect>
+          </div>
+          <button type="button" class="purple-link-button full-width" {{on "click" this.retryPayment}}>Pay by card</button>
+        {{/if}}
+        {{#if @business.isCashPaymentsAvailable}}
+          <button type="button" class="link-button margin-top-10" {{on "click" this.payInCash}}>Pay in cash on arrival</button>
+        {{/if}}
+      {{/if}}
+    {{/if}}
+
+    {{#if (eq @booking.paymentState "refund_failed")}}
+      <button type="button" class="link-button margin-top-10" disabled={{this.isLoading}} {{on "click" this.retryRefund}}>
+        Try the refund again
+      </button>
+    {{/if}}
+
+    {{#if this.errorMessage}}
+      <div class="col-sm-12 margin-20">
+        <span class="badge badge-danger">
+          <FaIcon @icon="ban"/>
+          Something went wrong. Error:
+        </span>
+        <p>
+          {{this.errorMessage}}
+        </p>
+      </div>
+    {{/if}}
+  </div>
+</div>
+
+{{#if (and this.canPay this.acceptsCards)}}
+  <div class="margin-top-30">
+    <Payments::AddPaymentMethod
+      @business={{@business}}
+      @createCard={{true}}
+      @onCardAdd={{this.onCardAdd}}
+    />
+  </div>
+{{/if}}

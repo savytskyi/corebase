@@ -1,0 +1,108 @@
+<div class="row">
+  <div class="col-12 col-xl-6 mb-4">
+    <div class="card rounded-12 shadow-dark-80">
+      <div class="card-body px-3 px-md-4">
+        <div class="align-items-center border-bottom border-gray-200 pb-3 mb-2">
+          <div class="row">
+            <div class="col-12 col-md-4">
+              {{#if this.model.booking.customer.imageUrl}}
+
+                <div class="user-photo-main">
+                  <LinkTo @route="app.businesses.profile.users.details.profile" @model={{this.model.booking.customer.id}}>
+                    <img src={{this.model.booking.customer.imageUrl}} alt={{this.model.booking.customer.fullName}}/>
+                  </LinkTo>
+                </div>
+              {{/if}}
+            </div>
+            <div class="col-12 col-md-8">
+              <h3 class="card-header-title mb-0">Booking Details</h3>
+
+              {{#if this.model.booking.cancelledAt}}
+                <span class="badge badge-danger">
+                  <FaIcon @icon="ban"/>
+                  Cancelled
+                </span>
+              {{else}}
+                <LinkTo class="btn btn-primary brand-bg-color" @route="app.businesses.profile.bookings.details.update" @model={{this.model.booking.id}}>
+                  <FaIcon @icon="pencil"/>
+                  Change booking
+                </LinkTo>
+              {{/if}}
+              <div class="cell col-sm-12">
+                <div class="cell col-sm-12">
+                  <div>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-12 col-md-6 profile-form-container">
+          <b>Customer:</b>
+
+          <button class="link-button" type="button" {{on "click" this.openUser}}>{{this.model.booking.customer.fullName}}</button>
+
+        </div>
+
+        <div class="col-sm-12 col-md-6 profile-form-container">
+          <b>Venue:</b>
+          {{this.model.booking.venue.displayName}}
+        </div>
+
+        <div class="col-sm-12 col-md-6 profile-form-container">
+          <b>Comments:</b>
+          {{#if this.model.booking.comments}}
+            {{this.model.booking.comments}}
+          {{else}}
+            <span class="secondary-info font-10pt">N/A</span>
+          {{/if}}
+        </div>
+
+        <div class="col-sm-12 col-md-6 profile-form-container">
+          <b>Review:</b>
+          {{#if this.model.booking.review}}
+            <Reviews::Stars @rating={{this.model.booking.review.rating}}/>
+            <br/>
+            {{this.model.booking.review.comments}}
+          {{else}}
+            No review yet
+          {{/if}}
+        </div>
+
+        <div class="col-sm-12 col-md-6 profile-form-container">
+          <b>Start Time:</b>
+          <Dates::FullDate @venue={{this.model.booking.venue}} @date={{this.model.booking.startAt}}/>
+        </div>
+
+        <div class="col-sm-12 col-md-6 profile-form-container">
+          <b>End Time:</b>
+          <Dates::FullDate @venue={{this.model.booking.venue}} @date={{this.model.booking.endAt}}/>
+        </div>
+
+        {{#if this.model.booking.cancelledAt}}
+          <div class="col-sm-12 col-md-6 profile-form-container">
+            <b>Cancelled on:</b>
+            <Dates::FullDate @venue={{this.model.booking.venue}} @date={{this.model.booking.cancelledAt}}/>
+          </div>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-xl-6 mb-4">
+    <Booking::ServicesCard
+      @booking={{this.model.booking}}
+      @business={{this.model.business}}
+      @redirectTo='app.businesses.profile.bookings'
+    />
+
+    <Booking::PaymentCard
+      @user={{this.model.user}}
+      @booking={{this.model.booking}}
+      @business={{this.model.business}}
+    />
+
+  </div>
+</div>

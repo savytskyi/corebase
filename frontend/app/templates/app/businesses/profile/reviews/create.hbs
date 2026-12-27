@@ -1,0 +1,24 @@
+<div class="grid-container">
+  <div class="row">
+    <div class="cell col-sm-12">
+      <div class="font-10pt">
+        <UiContainer::BackButton/>
+      </div>
+
+      <div class="margin-20"></div>
+      <div>
+        <h1 class="form-header montserrat-bold">CREATE NEW REVIEW</h1>
+      </div>
+      <div class="col-sm-12"></div>
+      <div class="margin-20"></div>
+    </div>
+    <Reviews::EditableForm
+      @venues={{this.venues}}
+      @services={{this.services}}
+      @bookings={{this.bookings}}
+      @review={{this.model.review}}
+      @transitionTo='app.businesses.profile.reviews'
+      @transitionToCancel='app.businesses.profile.reviews'
+      @buttonText="Create"/>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+<div class="col-sm-12 margin-20">
+  <h3>Venue Photos</h3>
+</div>
+
+<Files::Display
+  @images={{this.model.venue.images}}
+  />
+
+<div class="col-sm-12">
+  <hr>
+</div>
+
+<Files::Upload
+  @multiple="true"
+  @showImagesGrid={{false}}
+  @imageParent={{this.model.venue}}
+  @imageIdKey="venueId"
+  @imageKey="venue"
+  @text="Upload New Venue Image"
+  @business={{this.model.business}}
+  />

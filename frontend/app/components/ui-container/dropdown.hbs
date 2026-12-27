@@ -1,0 +1,31 @@
+<header class="d-flex align-items-center justify-content-between gap-3 p-md-3 workspace-heading">
+  <h1 class="h4 mb-0 px-3 ps-md-4">{{@currentPage}}</h1>
+  <div class="dropdown d-none d-md-block pe-2">
+    <button type="button" aria-label="Account menu"
+            class="btn p-0 profile-photo workspace-account-trigger rounded-circle"
+            data-bs-toggle="dropdown" aria-expanded="false" id="workspace-account">
+      {{#if @user.imageUrl}}
+        <img alt="" role="none" src={{@user.imageUrl}}>
+      {{else}}
+        <span class="monogram">{{initials @user.fullName}}</span>
+      {{/if}}
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="workspace-account">
+      {{#unless @isCustomerSide}}
+        <li><LinkTo class="dropdown-item" @route="app.businesses" @model={{@app_mode}}>Businesses List</LinkTo></li>
+        <li><LinkTo class="dropdown-item" @route="app.businesses.profile.account.index" @models={{this.businessAppLinkModel}}>Profile</LinkTo></li>
+      {{/unless}}
+      {{#if this.session.isAuthenticated}}
+        <li>
+          <button type="button" class="dropdown-item" {{on "click" this.logout}}>
+            <FaIcon @icon="arrow-right-from-bracket" class="me-2"/>
+            Logout
+          </button>
+        </li>
+      {{else if @isCustomerSide}}
+        <li><LinkTo class="dropdown-item" @route="customer.customer-login" @model={{@business.urlHandle}}>Login</LinkTo></li>
+      {{/if}}
+    </ul>
+  </div>
+</header>
+<hr class="my-3 bg-gray-200">

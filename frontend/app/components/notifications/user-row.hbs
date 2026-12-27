@@ -1,0 +1,22 @@
+<tr class="clickable-row">
+  <td class="select-cell">
+    <input type="checkbox" class="row-action" aria-label="Select {{@obj.fullName}}" checked={{this.isSelected}} {{on "change" (fn @onRowCheck @obj.id)}}/>
+  </td>
+  <td class="clickable-table-row">
+<LinkTo class="row-link stretched-link" @route={{@route}} @model={{@obj.id}}>
+{{#if @obj.imageUrl}}
+      <img alt="" role="none" class="user-photo-list" src={{@obj.imageUrl}}/>
+    {{else}}
+      <span class="user-photo-list-empty"></span>
+    {{/if}}
+    <span class="user-photo-text">
+      {{@obj.fullName}}
+    </span>
+</LinkTo>
+</td>
+  <td class="secondary-info clickable-table-row">{{@obj.email}}</td>
+  <td class="secondary-info clickable-table-row">{{@obj.phoneNumber}}</td>
+  <td class="secondary-info clickable-table-row">
+    Push?
+  </td>
+</tr>

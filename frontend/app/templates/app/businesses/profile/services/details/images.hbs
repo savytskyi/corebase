@@ -1,0 +1,21 @@
+<div class="col-sm-12 margin-20">
+  <h3>Service Photos</h3>
+</div>
+
+<Files::Display
+  @images={{this.model.service.images}}
+  />
+
+<div class="col-sm-12">
+  <hr>
+</div>
+
+<Files::Upload
+  @multiple="true"
+  @showImagesGrid={{false}}
+  @imageParent={{this.model.service}}
+  @imageIdKey="serviceId"
+  @imageKey="service"
+  @text="Upload New Service Image"
+  @business={{this.model.business}}
+  />

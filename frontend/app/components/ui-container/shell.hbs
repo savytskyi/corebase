@@ -1,0 +1,25 @@
+<div class="workspace {{if this.compact "workspace-compact"}} {{if this.menuOpen "workspace-menu-open"}}"
+     {{did-insert this.listen}} {{will-destroy this.unlisten}}>
+  <UiContainer::NavBar
+    @user={{@user}}
+    @business={{@business}}
+    @app_mode={{@app_mode}}
+    @isCustomerSide={{@isCustomerSide}}
+    @compact={{this.compact}}
+    @menuOpen={{this.menuOpen}}
+    @toggleCompact={{this.toggleCompact}}
+    @toggleMenu={{this.toggleMenu}}
+  />
+  <main class="workspace-main">
+    <UiContainer::Dropdown
+      @user={{@user}}
+      @business={{@business}}
+      @app_mode={{@app_mode}}
+      @currentPage={{@currentPage}}
+      @isCustomerSide={{@isCustomerSide}}
+    />
+    <div class="container-fluid px-md-4 pt-2 pt-lg-3 pb-md-3">
+      <div class="row">{{yield}}</div>
+    </div>
+  </main>
+</div>

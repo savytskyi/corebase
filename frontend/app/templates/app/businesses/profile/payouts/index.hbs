@@ -1,0 +1,132 @@
+{{#if this.features.cardPayments}}
+<div class="col-lg-4">
+  <div class="bg-white rounded-12 shadow-dark-80 mb-3">
+    <div class="border-bottom border-gray-200 px-4 px-md-5 py-4 d-flex align-items-center">
+      <h5 class="mb-0">
+        Payouts
+      </h5>
+    </div>
+    <div class="px-4 px-md-5 py-4">
+      {{#if this.model.business.stripeAccountId}}
+        {{#if this.model.business.considerAccountVerified}}
+          <p>
+            Please provide Payout Accounts Data. We will use it to transfer you the money from your customers.
+          </p>
+        {{else}}
+          <h6>Please verify your business account first</h6>
+          <p>
+            To activate credit card payments from your customers, and to receive the payments for the services you provide
+            we need to verify your business account.
+            You can do it here:
+            <LinkTo @route="app.businesses.profile.verification.index" @model={{this.model.business.id}}>Business Verification</LinkTo>
+          </p>
+        {{/if}}
+      {{else}}
+        <p>
+          To enable credit card payments and payouts, we have to verify each business.
+          The verification process (as well as payments and payouts) are handled by <a href="https://stripe.com">Stripe</a>.
+        </p>
+        <p>
+          You can start the process here:
+        </p>
+        <LinkTo @route="app.businesses.profile.verification.index" @model={{this.model.business.id}}>Business Verification</LinkTo>
+      {{/if}}
+    </div>
+  </div>
+</div>
+{{#if this.model.business.stripeAccountId}}
+  {{#if this.model.business.considerAccountVerified}}
+    <div class="col-lg-8">
+      <div class="bg-white rounded-12 shadow-dark-80 mb-3">
+        <div class="border-bottom border-gray-200 px-4 px-md-5 py-4 d-flex align-items-center">
+          <h5 class="mb-0">Add new Payout Bank Account:</h5>
+        </div>
+        <div class="px-4 px-md-5 py-4">
+          <AddPaymentMethod::EditableForm
+            @business={{this.model.business}}
+            @createIban={{true}}
+            @onCreate={{this.onPayoutMethodAdd}}
+          />
+        </div>
+      </div>
+    </div>
+
+  {{/if}}
+{{/if}}
+
+{{#if this.allPayouts}}
+  <div class="bg-white rounded-12 shadow-dark-80 mb-3 col-lg-8">
+    <div class="border-bottom border-gray-200 px-4 px-md-5 py-4 d-flex align-items-center">
+      <h5 class="mb-0">Payout Accounts</h5>
+    </div>
+    <div class="px-4 px-md-5 py-4">
+      {{#if this.askPassword}}
+        <Users::CurrentPassword @value={{this.currentPassword}} @onInput={{this.updateCurrentPassword}}/>
+      {{/if}}
+      {{#each this.allPayouts key="id" as |obj|}}
+        <div class="d-flex align-items-center">
+          <div class="d-md-flex align-items-center">
+          <span class="me-3 mb-2">
+            <FaIcon @icon="building-columns"/>
+          </span>
+            <div>
+              <h6 class="font-weight-normal">
+                {{obj.currency}} Bank Account, ending in {{obj.lastDigits}} ({{obj.country}})
+              </h6>
+              <small>
+                <button type="button" class="link-button grey-text" {{on "click" (fn this.removePayout obj)}}>
+                  {{#if this.loadingRemovePayout}}
+                    <FaIcon @icon="circle-notch" @spin={{true}}/> Removing...
+                  {{else}}
+                    <FaIcon @icon="trash"/>
+                    Remove
+                  {{/if}}
+                </button>
+              </small>
+            </div>
+          </div>
+          <hr class="bg-gray-200 my-4">
+        </div>
+      {{else}}
+        <div class="col-sm-12 padding-10">
+          <div>
+            No payment methods added yet. You can add one above.
+          </div>
+        </div>
+
+      {{/each}}
+    </div>
+  </div>
+{{/if}}
+
+{{#if this.model.business.stripeAccountId}}
+  {{#if this.model.business.considerAccountVerified}}
+
+    <div class="col-lg-4">
+      <div class="bg-white rounded-12 shadow-dark-80 mb-3">
+        <div class="border-bottom border-gray-200 px-4 px-md-5 py-4 d-flex align-items-center">
+          <h5 class="mb-0">Current Balances:</h5>
+        </div>
+        <div class="px-4 px-md-5 py-4">
+          <b>Available:</b>
+          <Prices::show @currency={{this.model.business.stripeBalanceAvailableCurrency}}
+                        @price={{this.model.business.stripeBalanceAvailable}}/>
+          <b>Pending:</b>
+          <Prices::show @currency={{this.model.business.stripeBalancePendingCurrency}}
+                        @price={{this.model.business.stripeBalancePending}}/>
+        </div>
+      </div>
+    </div>
+
+  {{/if}}
+{{/if}}
+{{else}}
+  <div class="col-lg-8">
+    <div class="bg-white rounded-12 shadow-dark-80 mb-3 px-4 px-md-5 py-4">
+      <p class="mb-0">
+        This server is not set up for card payments, so there is nothing to do here.
+        Bookings are paid in cash.
+      </p>
+    </div>
+  </div>
+{{/if}}
