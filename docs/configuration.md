@@ -46,6 +46,10 @@ Rate limits count an IPv6 /64 network as one client.
 
 ## Other websites (CORS)
 
+Use an HTTP or HTTPS origin for `PUBLIC_URL` and each entry in `CORS_ORIGINS`.
+A port and a trailing slash are optional. Omit credentials, paths, query strings and fragments.
+The API appends links to the public address, and browser permissions apply to the entire origin.
+
 Browsers let only the web app (`PUBLIC_URL`, with `FULL_DOMAIN_FRONTEND` as a fallback) read the API. Add others to
 `CORS_ORIGINS`, such as `https://www.example.com,https://app.example.com`; `*` is refused. The booking
 widget, the mobile apps and servers need no entry. Development also allows HTTP on any port of `localhost` or `127.0.0.1`.
