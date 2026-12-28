@@ -17,17 +17,21 @@ class CustomBackButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap ?? () => Navigator.pop(context),
-      child: Container(
-        width: 34,
-        height: 34,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(17),
-          color: onPicture ? AppColors.white : null,
+    return Semantics(
+      button: true,
+      label: MaterialLocalizations.of(context).backButtonTooltip,
+      child: InkWell(
+        onTap: onTap ?? () => Navigator.pop(context),
+        child: Container(
+          width: 34,
+          height: 34,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(17),
+            color: onPicture ? AppColors.white : null,
+          ),
+          child: FaIcon(FontAwesomeIcons.chevronLeft, size: 18, color: color ?? AppColors.ink),
         ),
-        child: FaIcon(FontAwesomeIcons.chevronLeft, size: 18, color: color ?? AppColors.ink),
       ),
     );
   }
