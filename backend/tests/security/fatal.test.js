@@ -1,6 +1,6 @@
 'use strict';
 // What a process leaves behind when it dies. The real entry points run in processes of their own.
-const {test} = require('node:test');
+const {before, test} = require('node:test');
 const assert = require('node:assert');
 const {spawnSync} = require('child_process');
 const fs = require('fs');
@@ -41,6 +41,14 @@ function assertSafe({status, signal, output}, expected = /Broken for \[email\][\
 
 const later = (code) => `setTimeout(() => { ${code} }, 100);`;
 
+// Background jobs start with the API. Without the schema their errors can
+// replace the failure captured by the fake reporter when this file runs alone.
+before(() => {
+    const {status, output} = run('migrate.js', '');
+    assert.strictEqual(status, 0, output);
+    assert.match(output, /migrations? applied|up to date/i);
+});
+
 test('an exception that nobody catches', () => {
     assertSafe(run('app.js', later(`throw ${ERROR};`)));
 });
@@ -58,11 +66,11 @@ test('an error while the server starts', () => {
 });
 
 test('an error outside of any middleware, such as a response that breaks off', () => {
-    const {output} = run('app.js', later(`const app = require(${JSON.stringify(path.join(root, 'app.js'))});
+    const result = run('app.js', later(`const app = require(${JSON.stringify(path.join(root, 'app.js'))});
         app.callback();
         app.emit('error', ${ERROR});
         process.exit(1);`));
-    assertSafe({status: 1, signal: null, output});
+    assertSafe(result);
 });
 
 test('the error reporting service hears of it before the process ends, without the secrets', () => {
@@ -93,10 +101,8 @@ test('a migration that fails while the server starts', () => {
     assert.doesNotMatch(result.output, /UNEXPECTED API LISTENER/);
 });
 
-test('migrations run, and say so', () => {
-    for (const expected of [/migrations? applied|up to date/i, /up to date/i]) {
-        const {status, output} = run('migrate.js', '');
-        assert.strictEqual(status, 0, output);
-        assert.match(output, expected);
-    }
+test('a second migration reports an up-to-date database', () => {
+    const {status, output} = run('migrate.js', '');
+    assert.strictEqual(status, 0, output);
+    assert.match(output, /up to date/i);
 });
