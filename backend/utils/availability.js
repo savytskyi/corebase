@@ -56,16 +56,30 @@ function intersect(first, second) {
     return merge(result);
 }
 
-function subtract(free, busy) {
-    let result = free;
-    for (const [from, to] of busy) {
-        result = result.flatMap(([start, end]) => {
-            if (to <= start || from >= end) return [[start, end]];
-            const parts = [];
-            if (from > start) parts.push([start, from]);
-            if (to < end) parts.push([to, end]);
-            return parts;
-        });
+// Both inputs are merged. Busy can span a year while free covers just one day.
+function subtractMerged(free, busy) {
+    if (!free.length || !busy.length) return free;
+    // Find the first booking that ends after the first shift begins.
+    let low = 0;
+    let high = busy.length;
+    while (low < high) {
+        const mid = Math.floor((low + high) / 2);
+        if (busy[mid][1] <= free[0][0]) low = mid + 1;
+        else high = mid;
+    }
+
+    const result = [];
+    for (const [start, end] of free) {
+        let cursor = start;
+        while (low < busy.length && busy[low][0] < end) {
+            const [from, to] = busy[low];
+            if (from > cursor) result.push([cursor, from]);
+            cursor = Math.max(cursor, to);
+            // The same booking may also cover the beginning of the next shift.
+            if (to >= end) break;
+            low++;
+        }
+        if (cursor < end) result.push([cursor, end]);
     }
     return result;
 }
@@ -73,4 +87,4 @@ function subtract(free, busy) {
 const overlaps = (a, b) => a[0] < b[1] && a[1] > b[0];
 const contains = (intervals, [start, end]) => intervals.some(([from, to]) => from <= start && to >= end);
 
-module.exports = {DATE, zoneOf, weekday, addDays, hasHours, dayIntervals, merge, intersect, subtract, overlaps, contains};
+module.exports = {DATE, zoneOf, weekday, addDays, hasHours, dayIntervals, merge, intersect, subtractMerged, overlaps, contains};

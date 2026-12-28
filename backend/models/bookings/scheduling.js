@@ -129,12 +129,15 @@ async function getAvailable(user, businessId, venueId, employeeId, startDate, en
     const busy = await busyTimes(knex, [...byEmployee.keys()],
         Date.parse(time.addDays(first, -1)), Date.parse(time.addDays(last, 2)), exceptItemIds);
 
+    // Reuse each employee's ordered intervals for every day in the range.
+    for (const [id, intervals] of busy) busy.set(id, time.merge(intervals));
+
     const result = [];
     for (let i = 0; i < days; i++) {
         const date = time.addDays(first, i);
         const day = {date, dayOfWeek: time.weekday(date), venues: {}, businessHasAvailableEmployee: false};
         for (const [id, rows] of byEmployee) {
-            const free = time.subtract(workingTimes(venue, rows, date, zone), busy.get(id));
+            const free = time.subtractMerged(workingTimes(venue, rows, date, zone), busy.get(id));
             day.venues[venue.id] ||= {employee: {}, venueHasAvailableEmployee: false};
             const entry = day.venues[venue.id];
             entry.employee[id] = {
