@@ -48,13 +48,6 @@ async function call(name, method, url, options = {}) {
     return res;
 }
 
-// Notifications are sent after the response.
-async function delivered(id) {
-    while (await h.knex('notification_users').where({notification_id: id, is_sent: false, is_failed: false}).first()) {
-        await new Promise((resolve) => setTimeout(resolve, 20));
-    }
-}
-
 async function rows(name, table, columns) {
     const found = await h.knex(table).select(columns).orderBy(columns);
     recorded[name] = stable(found);
@@ -277,7 +270,7 @@ test('business resources', async () => {
     await call('notify', 'POST', '/notifications', {token, body: attrs(notification)});
     await call('notify incomplete', 'POST', '/notifications', {token, body: attrs({business_id: B})});
     await call('notify refused', 'POST', '/notifications', {token: a.employee.token, body: attrs(notification)});
-    await delivered(1);
+    await h.waitForDelivery(1);
     await call('read notification', 'GET', '/notifications/1', {token: a.customer.token});
     await call('delete notification', 'DELETE', '/notifications/1', {token});
     const room = {data: {attributes: {business_id: B, title: 't'}, relationships: {users: {data: [{id: String(a.customer.id)}]}}}};

@@ -19,16 +19,6 @@ const notify = (userIds, extra = {}) => h.api('POST', '/notifications', {token: 
     is_push: true, is_email: true, user_ids: JSON.stringify(userIds), ...extra}}}});
 const device = (user, token) => h.insert('device_tokens', {business_id: a.business.id, user_id: user.id, platform: 'ios', token});
 
-// Delivery goes on after the response: waits until everybody has a result.
-async function delivered(id) {
-    for (let i = 0; i < 600; i++) {
-        const open = await h.knex('notification_users').where({notification_id: id, is_sent: false, is_failed: false}).first();
-        if (!open) return h.knex('notifications').where({id}).first();
-        await new Promise((resolve) => setTimeout(resolve, 50));
-    }
-    throw new Error('The notification was not delivered');
-}
-
 test('the counters and the recipients say what really happened', async () => {
     await device(a.customer, 'good');
     await device(a.employee, 'gone');
@@ -40,7 +30,7 @@ test('the counters and the recipients say what really happened', async () => {
     });
     const res = await notify([a.customer.id, a.employee.id, a.admin.id]);
     assert.strictEqual(res.status, 201, res.text);
-    const sent = await delivered(res.body.data.id);
+    const sent = await h.waitForDelivery(res.body.data.id);
     assert.deepStrictEqual([sent.push_success, sent.push_errors, sent.email_success, sent.email_errors, sent.sms_success], [1, 1, 1, 1, 0]);
     const people = await h.knex('notification_users').orderBy('user_id');
     const result = Object.fromEntries(people.map((p) => [p.user_id, [p.is_sent, p.is_failed, p.error]]));
@@ -53,7 +43,7 @@ test('the counters and the recipients say what really happened', async () => {
 
 test('nothing is recorded as sent when email is not configured', async () => {
     h.on('mail.send', async () => null);
-    const sent = await delivered((await notify([a.customer.id])).body.data.id);
+    const sent = await h.waitForDelivery((await notify([a.customer.id])).body.data.id);
     assert.deepStrictEqual([sent.email_success, sent.email_errors], [0, 1]);
 });
 
@@ -65,14 +55,14 @@ test('text messages are refused, and never recorded as sent', async () => {
     // What the web client used to send with every notification.
     const old = await notify([a.customer.id], {is_sms: true});
     assert.strictEqual(old.status, 201);
-    assert.strictEqual((await delivered(old.body.data.id)).is_sms, false);
+    assert.strictEqual((await h.waitForDelivery(old.body.data.id)).is_sms, false);
 });
 
 test('people who left or whose membership is switched off are not contacted', async () => {
     await h.knex('user_businesses').where({user_id: a.customer.id}).update({enabled: false});
     assert.strictEqual((await notify([a.customer.id])).status, 400);
     const res = await notify([a.customer.id, a.employee.id]);
-    await delivered(res.body.data.id);
+    await h.waitForDelivery(res.body.data.id);
     assert.deepStrictEqual((await h.knex('notification_users')).map((r) => r.user_id), [a.employee.id]);
     assert.deepStrictEqual(h.called('mail.send').map((c) => c.args[0].to), [a.employee.email]);
 });
@@ -83,7 +73,7 @@ test('a notification reaches more people than one statement has room for', async
     await h.knex.raw('insert into user_businesses (user_id, business_id, is_customer) select unnest(?::int[]), ?, true', [ids, a.business.id]);
     const res = await notify(ids, {is_email: false});
     assert.strictEqual(res.status, 201, res.text.slice(0, 300));
-    await delivered(res.body.data.id);
+    await h.waitForDelivery(res.body.data.id);
     assert.strictEqual((await h.knex('notification_users')).length, 7000);
 });
 
@@ -124,7 +114,7 @@ async function pushedTo(user) {
     const before = h.called('push.sendPush').length;
     const res = await notify([user.id], {is_email: false});
     assert.strictEqual(res.status, 201, res.text);
-    await delivered(res.body.data.id);
+    await h.waitForDelivery(res.body.data.id);
     return h.called('push.sendPush').slice(before).flatMap(({args}) => args[1]);
 }
 
@@ -201,6 +191,6 @@ for (const stage of ['before', 'accepted']) {
             const row = await delivery();
             assert.deepEqual([row.delivery_state, row.is_sent, row.is_failed], ['uncertain', false, false]);
             assert.equal((await h.knex('notification_users').where({id: neverStarted.id}).first()).delivery_state, 'interrupted');
-            assert.equal((await delivered((await notify([a.customer.id], {is_push: false})).body.data.id)).email_success, 1);
+            assert.equal((await h.waitForDelivery((await notify([a.customer.id], {is_push: false})).body.data.id)).email_success, 1);
         });
 }
