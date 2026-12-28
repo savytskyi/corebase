@@ -44,9 +44,9 @@ test('a provider that quotes the recipient does not put them in the logs', async
     await h.api('POST', '/users/email-login', {body: {email: 'private@synthetic.test'}});
     await h.api('POST', '/users', {token: a.owner.token, body: attrs({email: 'hire@synthetic.test', temp_business_id: a.business.id, is_employee: true})});
     await h.api('DELETE', `/bookings/${a.booking.id}`, {token: a.owner.token});
-    await h.api('POST', '/notifications', {token: a.owner.token, body: attrs({business_id: a.business.id, user_ids: [a.customer.id],
+    const notification = await h.api('POST', '/notifications', {token: a.owner.token, body: attrs({business_id: a.business.id, user_ids: [a.customer.id],
         push_title: '', push_message: '', email_subject: 'Hi', email_body: 'Hi', is_email: true})});
-    await new Promise((resolve) => setTimeout(resolve, 200));
+    await h.waitForDelivery(notification.body.data.id);
     const text = assertClean('@synthetic.test', '555-0123');
     assert.match(text, /not valid/);
 });

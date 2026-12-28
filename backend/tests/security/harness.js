@@ -261,6 +261,16 @@ async function createBusiness(key) {
 const finishBooking = ({id}) => knex('bookings').where({id})
     .update({start_at: new Date(Date.now() - 7200000), end_at: new Date(Date.now() - 3600000)});
 
+// Delivery goes on after the response: waits until everybody has a result.
+async function waitForDelivery(id) {
+    for (let i = 0; i < 600; i++) {
+        const open = await knex('notification_users').where({notification_id: id, is_sent: false, is_failed: false}).first();
+        if (!open) return knex('notifications').where({id}).first();
+        await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+    throw new Error('The notification was not delivered');
+}
+
 async function reset() {
     const {rows} = await knex.raw("select tablename from pg_tables where schemaname='public' and tablename not like 'knex%'");
     await knex.raw(`truncate ${rows.map((r) => `"${r.tablename}"`).join(',')} restart identity cascade`);
@@ -279,7 +289,7 @@ async function seed() {
 }
 
 module.exports = {
-    start, stop, seed, reset, finishBooking, signedInLongAgo, api, url: () => baseUrl, knex, insert, createUser, calls, PASSWORD,
+    start, stop, seed, reset, waitForDelivery, finishBooking, signedInLongAgo, api, url: () => baseUrl, knex, insert, createUser, calls, PASSWORD,
     signWebhook: (payload, secret = 'whsec_test_mock') => realWebhooks.generateTestHeaderString({payload, secret}),
     on(name, handler) { handlers[name] = handler; },
     called(prefix) { return calls.filter((c) => c.name.startsWith(prefix)); },

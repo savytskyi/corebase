@@ -345,5 +345,6 @@ test('a notification can go to hundreds of people', async () => {
     await h.knex('user_businesses').insert(people.map(({id}) => ({user_id: id, business_id: a.business.id, is_customer: true})));
     const res = await h.api('POST', '/notifications', {token, body: attrs({...valid()['/notifications'], user_ids: people.map(({id}) => id)})});
     assert.strictEqual(res.status, 201, res.text);
+    await h.waitForDelivery(res.body.data.id);
     assert.strictEqual((await h.knex('notification_users').where({notification_id: res.body.data.id})).length, 300);
 });

@@ -344,8 +344,10 @@ test('reviews: public list exposes no customer contact details and authorship ca
 
 test('notifications: cannot target users of another business', async () => {
     const {a, b} = w;
-    await send('POST', a.manager, '/notifications', {business_id: a.business.id, push_title: 't', push_message: 'm', email_subject: 's', email_body: 'b', is_email: true, user_ids: JSON.stringify([a.customer.id, b.customer.id])});
-    assert.strictEqual((await h.knex('notification_users').where({user_id: b.customer.id})).length, 0);
+    const res = await send('POST', a.manager, '/notifications', {business_id: a.business.id, push_title: 't', push_message: 'm', email_subject: 's', email_body: 'b', is_email: true, user_ids: JSON.stringify([a.customer.id, b.customer.id])});
+    assert.strictEqual(res.status, 201, res.text);
+    await h.waitForDelivery(res.body.data.id);
+    assert.deepStrictEqual((await h.knex('notification_users')).map((row) => row.user_id), [a.customer.id]);
 });
 
 test('reviews and images are only listed within a scope the caller names', async () => {
@@ -415,6 +417,7 @@ test('notifications: a recipient is not told who else received it', async () => 
     const {a} = w;
     await send('POST', a.manager, '/notifications', {business_id: a.business.id, push_title: 'title', push_message: 'm', email_subject: 's', email_body: 'b', is_email: true, user_ids: [a.customer.id, a.employee.id]});
     const {id} = await h.knex('notifications').first();
+    await h.waitForDelivery(id);
     for (const url of [`/notifications?business_id=${a.business.id}&received=true`, `/notifications/${id}`]) {
         const res = await get(a.customer, url);
         has(res, 'title');

@@ -153,6 +153,7 @@ test('messages, notifications, reviews, images and devices', async () => {
 
     await ok('POST', a.manager, '/notifications', {business_id: id, push_title: 't', push_message: 'm', email_subject: 's', email_body: 'b', is_email: true, user_ids: JSON.stringify([a.customer.id])});
     const notification = await h.knex('notifications').first();
+    await h.waitForDelivery(notification.id);
     const seen = await ok('GET', a.manager, `/notifications/${notification.id}`);
     assert.ok(!seen.text.includes('$2a$'));
     await ok('GET', a.customer, `/notifications/${notification.id}`);
