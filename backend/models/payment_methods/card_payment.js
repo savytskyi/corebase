@@ -151,6 +151,10 @@ async function confirmIntent(paymentIntentId, paymentMethodId, bookingId, localP
     }
 
     if (recorded && pending.status !== 'requires_confirmation') return settle(recorded.id, pending);
+    // The request that inserted the claim may still be on its way to Stripe.
+    // Report the same pending state as a concurrent insert that lost the claim.
+    // A new checkout can cancel an abandoned claim through releaseAbandoned.
+    if (recorded?.stripe_status === 'confirming') return pending;
     requireBeforeDeadline(booking);
     await requireNewCharge(business);
 

@@ -64,6 +64,25 @@ test('authentication: asking again after the bank approved completes the same re
     assert.deepStrictEqual((await rows()).map((r) => r.stripe_status), ['succeeded']);
 });
 
+test('a duplicate arriving after the claim but before the charge does not confirm again', async () => {
+    const stripe = fakeStripe(h);
+    const {body} = await createIntent();
+    const held = stripe.hold('paymentIntents.confirm', {before: true});
+    const first = confirm(body.id);
+    await held.reached;
+    let duplicate;
+    try {
+        duplicate = await confirm(body.id);
+    } finally {
+        held.release();
+    }
+    assert.strictEqual((await first).body.status, 'succeeded');
+    assert.strictEqual(duplicate.body.status, 'requires_confirmation');
+    assert.strictEqual((await confirm(body.id)).body.status, 'succeeded');
+    assert.strictEqual(confirms(), 1);
+    assert.deepStrictEqual((await rows()).map((row) => row.stripe_status), ['succeeded']);
+});
+
 test('duplicates: repeated and simultaneous requests charge once', async () => {
     fakeStripe(h);
     const [one, two] = [(await createIntent()).body.id, (await createIntent()).body.id];
