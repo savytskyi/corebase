@@ -45,6 +45,13 @@ export default class PagedList {
       // A slow answer to an earlier question must not replace a later one.
       if (request === this.#latestRequest) {
         const { meta } = records;
+        // A deletion can remove the requested page while the pager is visible.
+        if (!records.length && page > 1 && meta?.page_size > 0) {
+          const lastPage = Math.max(1, Math.ceil(meta.total / meta.page_size));
+          if (lastPage < page) {
+            return this.load(lastPage);
+          }
+        }
         this.records = records;
         this.page = page;
         this.total = meta?.total ?? records.length;

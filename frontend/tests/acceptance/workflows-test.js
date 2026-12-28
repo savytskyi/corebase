@@ -364,6 +364,23 @@ module('Acceptance | workflows', function (hooks) {
     assert.dom('.clickable-row').exists({ count: 1 });
   });
 
+  test('a deleted last page returns to the remaining bookings', async function (assert) {
+    const booking = this.records.bookings[1];
+    this.records.bookings = copies(booking, 51);
+    await visit(`${PROFILE}/bookings`);
+    lists(this.server, 'bookings');
+
+    this.records.bookings = copies(booking, 49);
+    await click(button(this.element, 'Next'));
+
+    assert.deepEqual(
+      lists(this.server, 'bookings').map(({ page }) => page),
+      [2, 1],
+    );
+    assert.dom('.clickable-row').exists({ count: 49 });
+    assert.dom('[aria-label=Pages]').doesNotExist();
+  });
+
   test('a page that fails to load is reported', async function (assert) {
     const { error } = console;
     console.error = () => {};
