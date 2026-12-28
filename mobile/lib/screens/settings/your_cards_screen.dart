@@ -104,7 +104,8 @@ class _YourCardsScreenState extends State<YourCardsScreen> with ScreenActions, L
                   children: [
                     Text(_selecting ? 'Select Payment\nMethod' : 'Your Cards',
                         style: AppTextStyles.header),
-                    if (_acceptsCards) RoundIconButton(icon: FontAwesomeIcons.plus, onTap: _addCard),
+                    if (_acceptsCards)
+                      RoundIconButton(label: 'Add card', icon: FontAwesomeIcons.plus, onTap: _addCard),
                   ],
                 ),
                 const SizedBox(height: 8),

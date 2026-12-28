@@ -67,6 +67,7 @@ class _VenuesListScreenState extends State<VenuesListScreen> with ScreenActions,
                   children: [
                     Text('Venues', style: AppTextStyles.header),
                     RoundIconButton(
+                      label: 'Search venues',
                       icon: FontAwesomeIcons.magnifyingGlass,
                       onTap: () {
                         Analytics.track('Venues List Screen: toggleSearch');

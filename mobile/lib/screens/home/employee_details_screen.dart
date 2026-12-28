@@ -168,6 +168,7 @@ class _EmployeeDetailsScreenState extends State<EmployeeDetailsScreen>
               Expanded(child: Text(_employee.fullName ?? '', style: AppTextStyles.header)),
               if (email != null && email.isNotEmpty)
                 RoundIconButton(
+                    label: 'Email employee',
                     icon: FontAwesomeIcons.solidEnvelope, onTap: () => _sendEmail(email)),
             ],
           ),

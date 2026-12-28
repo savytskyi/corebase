@@ -126,6 +126,7 @@ class _HomeScreenState extends State<HomeScreen> with ScreenActions, LoadsData {
                       children: [
                         Text('Services', style: AppTextStyles.header),
                         RoundIconButton(
+                            label: 'Search services',
                             icon: FontAwesomeIcons.magnifyingGlass, onTap: _openServices),
                       ],
                     ),

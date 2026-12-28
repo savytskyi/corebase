@@ -65,13 +65,18 @@ class _SearchFieldState extends State<SearchField> {
         hintText: widget.hint,
         hintStyle: AppTextStyles.searchField.copyWith(color: AppColors.almostWhite),
         contentPadding: const EdgeInsets.fromLTRB(16, 5, 16, 16),
-        suffixIcon: IconButton(
-          onPressed: _onCross,
-          icon: Icon(Icons.clear,
-              color: _controller.text.isEmpty
-                  ? AppColors.textSubtitle
-                  : Environment().brandColor()),
-        ),
+        suffixIcon: _controller.text.isEmpty && widget.onClose == null
+            ? null
+            : IconButton(
+                tooltip: _controller.text.isEmpty ? 'Close search' : 'Clear search',
+                onPressed: _onCross,
+                icon: Icon(
+                  Icons.clear,
+                  color: _controller.text.isEmpty
+                      ? AppColors.textSubtitle
+                      : Environment().brandColor(),
+                ),
+              ),
       ),
     );
   }

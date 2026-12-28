@@ -30,6 +30,7 @@ import 'package:corebase/utils/features.dart';
 import 'package:corebase/utils/navigation_service.dart';
 import 'package:corebase/utils/optional_permission.dart';
 import 'package:corebase/widgets/list_row.dart';
+import 'package:corebase/widgets/search_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
@@ -181,6 +182,18 @@ void main() {
 
   tearDown(Hive.close);
 
+  testWidgets('a permanent search offers clear only when there is text', (tester) async {
+    final queries = <String>[];
+    await tester.pumpWidget(MaterialApp(home: Scaffold(body: SearchField(onChanged: queries.add))));
+    expect(find.byType(IconButton), findsNothing);
+    await tester.enterText(find.byType(TextField), 'Mary');
+    await tester.pump();
+    await tester.tap(find.byTooltip('Clear search'));
+    await tester.pump();
+    expect(queries, ['Mary', '']);
+    expect(find.byType(IconButton), findsNothing);
+  });
+
   /// Opens [home] in a tab and runs [body] against [server].
   void screenTest(String name, _Server server, Widget home,
           Future<void> Function(WidgetTester tester) body, {VoidCallback? beforeMount}) =>
@@ -214,6 +227,31 @@ void main() {
   final slotStart = DateTime.now().toUtc().add(const Duration(days: 2)).copyWith(
       hour: 8, minute: 0, second: 0, millisecond: 0, microsecond: 0);
   final slotEnd = slotStart.add(const Duration(minutes: 30));
+
+  final multipleVenues = _Server({
+    'GET businesses/1': (_) => _Server.json({
+      'data': _record('business', _business['attributes'], {
+        'venues': [
+          ..._business['relationships']['venues']['data'],
+          _record('venue', {'id': 3, 'business_id': 1, 'display_name': 'Salon'}),
+        ],
+      }),
+    }),
+  });
+  screenTest('venue search distinguishes clearing from closing', multipleVenues,
+      const VenuesListScreen(), (tester) async {
+    await tester.tap(find.bySemanticsLabel('Search venues'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Salon');
+    await tester.pumpAndSettle();
+    expect(find.text('Main street'), findsNothing);
+    await tester.tap(find.byTooltip('Clear search'));
+    await tester.pumpAndSettle();
+    expect(find.text('Main street'), findsOneWidget);
+    await tester.tap(find.byTooltip('Close search'));
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('Search venues'), findsOneWidget);
+  });
 
   screenTest('CB-15 provider-free sign-in explains how to book', _Server({
     'GET features': (_) => _Server.json({'data': {
