@@ -7,7 +7,22 @@ const base = {NODE_ENV: 'production', PUBLIC_URL: 'https://booking.example.com',
 
 assert.deepStrictEqual(checkConfig(base), {errors: [], warnings: []});
 assert.strictEqual(checkConfig({NODE_ENV: 'production'}).errors.length, 2);
-assert.strictEqual(checkConfig({...base, PUBLIC_URL: 'booking.example.com'}).errors.length, 1);
+for (const value of ['booking.example.com', 'https://user:secret@example.com', 'https://example.com/path',
+    'https://example.com?', 'https://example.com#fragment', 'https://example.com:65536', 'https://a\nb.test',
+    'https:example.com', 'https://example.com/../', '   ']) {
+    for (const name of ['PUBLIC_URL', 'CORS_ORIGINS']) {
+        if (name === 'CORS_ORIGINS' && !value.trim()) continue;
+        const {errors} = checkConfig({...base, [name]: value});
+        assert.strictEqual(errors.length, 1, `${name}=${value}`);
+        assert.ok(!errors[0].includes('secret'));
+    }
+}
+for (const value of ['http://localhost:4200/', 'https://[::1]:8443', 'https://booking.example.com']) {
+    assert.deepStrictEqual(checkConfig({...base, PUBLIC_URL: value, CORS_ORIGINS: value}).errors, []);
+}
+const fallback = {...base, PUBLIC_URL: '', FULL_DOMAIN_FRONTEND: 'booking.example.com:8443'};
+assert.deepStrictEqual(checkConfig(fallback).errors, []);
+assert.strictEqual(checkConfig({...fallback, FULL_DOMAIN_FRONTEND: 'user:secret@example.com'}).errors.length, 1);
 assert.strictEqual(checkConfig({...base, PORT: 'abc'}).errors.length, 1);
 for (const [value, errors] of [['true', 0], ['false', 0], ['2', 0], ['', 0], ['yes', 1], ['10.0.0.1', 1]]) {
     assert.strictEqual(checkConfig({...base, TRUST_PROXY: value}).errors.length, errors, `TRUST_PROXY=${value}`);

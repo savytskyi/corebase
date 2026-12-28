@@ -3,7 +3,7 @@
 const fs = require('fs');
 const {hasStripeCredentials, stripeReady, webhookSecretName} = require('./stripe_config');
 const {proxyCount} = require('./request_ip');
-const {configuredOrigins, originOf} = require('./cors');
+const {configuredOrigins} = require('./cors');
 const {holdMinutes, MAX_MINUTES} = require('./payment_hold');
 
 const INTEGRATIONS = [
@@ -12,21 +12,27 @@ const INTEGRATIONS = [
     {name: 'Facebook sign-in', vars: ['FACEBOOK_APP_ID', 'FACEBOOK_APP_SECRET']},
 ];
 
+// Links are appended to the original string. URL parsing alone would silently
+// accept credentials, normalize paths and discard control characters.
+function isWebOrigin(value) {
+    return /^https?:\/\/[^/\\@?#\s]+\/?$/i.test(value) && URL.canParse(value);
+}
+
 function checkConfig(env = process.env) {
     const errors = [];
     const warnings = [];
     const production = env.NODE_ENV === 'production';
     const set = (name) => Boolean(env[name] && env[name].trim());
 
-    if (set('PUBLIC_URL')) {
-        let url = null;
-        try {
-            url = new URL(env.PUBLIC_URL);
-        } catch { /* reported below */ }
-        if (!url || !['http:', 'https:'].includes(url.protocol)) {
-            errors.push('PUBLIC_URL must be a full URL such as https://booking.example.com');
+    if (env.PUBLIC_URL) {
+        if (!isWebOrigin(env.PUBLIC_URL)) {
+            errors.push('PUBLIC_URL must be an HTTP or HTTPS origin such as https://booking.example.com');
         }
-    } else if (production && !set('FULL_DOMAIN_FRONTEND')) {
+    } else if (env.FULL_DOMAIN_FRONTEND) {
+        if (!isWebOrigin(`https://${env.FULL_DOMAIN_FRONTEND}`)) {
+            errors.push('FULL_DOMAIN_FRONTEND must be a host name with an optional port');
+        }
+    } else if (production) {
         errors.push('PUBLIC_URL is required: it is used in emailed links and the booking widget');
     }
 
@@ -41,8 +47,8 @@ function checkConfig(env = process.env) {
     if (proxyCount(env.TRUST_PROXY) === null) {
         errors.push('TRUST_PROXY must be true, false or the number of reverse proxies in front of the server');
     }
-    if (configuredOrigins(env.CORS_ORIGINS).some((address) => !/^https?:/.test(originOf(address) ?? ''))) {
-        errors.push('CORS_ORIGINS must list full addresses such as https://app.example.com, separated by commas');
+    if (configuredOrigins(env.CORS_ORIGINS).some((address) => !isWebOrigin(address))) {
+        errors.push('CORS_ORIGINS must list HTTP or HTTPS origins such as https://app.example.com, separated by commas');
     }
     if (holdMinutes(env.PAYMENT_HOLD_MINUTES ?? '') === null) {
         errors.push(`PAYMENT_HOLD_MINUTES must be a whole number from 0 (never) to ${MAX_MINUTES}`);
