@@ -30,7 +30,7 @@
     "google-libphonenumber": "^3.2.31",
     "ioredis": "^4.14.1",
     "knex": "^3.1.0",
-    "koa": "^2.16.4",
+    "koa": "^3.3.1",
     "koa-body": "^8.0.1",
     "koa-helmet": "^6.1.0",
     "koa-passport": "^6.0.0",
