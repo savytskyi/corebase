@@ -7,7 +7,16 @@ const net = require('net');
 const os = require('os');
 const path = require('path');
 
-const pgBin = process.env.PG_BIN || '/opt/homebrew/opt/postgresql@18/bin';
+function postgresDirectory() {
+    if (process.env.PG_BIN) return process.env.PG_BIN;
+    // Debian keeps server tools outside PATH. A client-only pg_config may
+    // point to a directory without initdb, so also try Homebrew and PATH.
+    const config = spawnSync('pg_config', ['--bindir'], {encoding: 'utf8'});
+    const candidates = [config.stdout?.trim(), '/opt/homebrew/opt/postgresql@18/bin', '/usr/local/opt/postgresql@18/bin'];
+    return candidates.find((dir) => dir && fs.existsSync(path.join(dir, 'initdb')) && fs.existsSync(path.join(dir, 'pg_ctl'))) || '';
+}
+
+const pgBin = postgresDirectory();
 const redisBin = process.env.REDIS_SERVER_BIN || 'redis-server';
 
 function freePort() {
@@ -24,6 +33,9 @@ function startPostgres(command, args, log) {
     try {
         execFileSync(path.join(pgBin, command), args, {encoding: 'utf8', stdio: 'pipe'});
     } catch (error) {
+        if (error.code === 'ENOENT') {
+            throw new Error(`Cannot find ${command}. Set PG_BIN to the directory containing initdb and pg_ctl.`, {cause: error});
+        }
         const output = [error.stdout, error.stderr, log && fs.existsSync(log) ? fs.readFileSync(log, 'utf8') : null];
         throw new Error(output.filter(Boolean).join('\n') || error.message, {cause: error});
     }

@@ -2,13 +2,16 @@
 
 Use Node 24 (`.nvmrc`), Yarn Classic (1.x), PostgreSQL 18, and Redis. Start PostgreSQL and Redis before running these commands. Install Chrome for web tests.
 
+Make sure the PostgreSQL commands are on your `PATH`. For Homebrew's versioned formula, run
+`export PATH="$(brew --prefix postgresql@18)/bin:$PATH"`. Run `make check` before creating the database.
+
 Copy the example environment, then enable the local development settings. Replace the Compose
 `PUBLIC_URL` with `http://localhost:4200` so emailed links point to Ember's development server.
 The API prefix can be written as `/api/v1` or `api/v1`.
 
+    make check
     cp -n .env.example .env   # enable the local block and set DATABASE_PASSWORD
     createuser --pwprompt corebase && createdb --owner=corebase corebase
-    make check
     make setup
     make migrate
     make backend              # terminal 1, http://localhost:3000
@@ -30,8 +33,10 @@ a development instance.
 Database-backed suites and real-API integration tests start the API with production settings by default.
 `tests/security/development.test.js` covers those exceptions, in both modes.
 
-`test:security` blocks non-local network access. Set `PG_BIN` if the PostgreSQL
-binaries are not in the Homebrew default location.
+`test:security` blocks non-local network access. The suites look for `initdb` and `pg_ctl` using
+`pg_config --bindir`, Homebrew PostgreSQL 18, then `PATH`. Set `PG_BIN` to override discovery,
+for example `PG_BIN=/usr/lib/postgresql/18/bin make test`. Use `REDIS_SERVER_BIN` to override
+`redis-server`. The tests start their own services on loopback.
 
 ### Clients against the real API
 

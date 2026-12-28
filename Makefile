@@ -1,10 +1,14 @@
 # Local development without Docker. Settings come from ./.env.
-ENV = set -a; [ ! -f $(CURDIR)/.env ] || . $(CURDIR)/.env; set +a;
+ENV = set -ea; if [ -f ./.env ]; then . ./.env; fi; set +a;
 
 .PHONY: check setup setup-mobile migrate backend frontend lint test check-mobile test-integration up down
 
 check:
-	@node -v; yarn -v; psql --version; redis-server --version
+	@node -v
+	@node -e 'if (Number(process.versions.node.split(".")[0]) < 24) { console.error("Use Node 24 or newer"); process.exit(1); }'
+	@yarn -v
+	@psql --version
+	@redis-server --version
 
 setup:
 	cd backend && yarn install --frozen-lockfile
