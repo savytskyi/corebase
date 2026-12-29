@@ -154,6 +154,23 @@ Follow the [first-account setup](docs/self-hosting.md#first-account) and [first 
 
 The default installation runs locally and supports staff-created cash bookings without external providers. For public access, HTTPS and optional integrations, follow the [self-hosting guide](docs/self-hosting.md).
 
+## 📜 Project History
+
+Corebase was originally developed as a commercial white-label booking and business management platform under MOVA.IO.
+
+The project has undergone several generations of development, covering backend infrastructure, web dashboards, mobile applications, booking systems, payments, and business management workflows.
+
+| Period | Milestone |
+| :--- | :--- |
+| 2020 | Initial commercial product development |
+| 2020–2024 | Commercial product development and evolution |
+| 2026 | Modernization and preparation for open-source distribution |
+| December 2026 | Public open-source release |
+
+Following the commercial phase, Corebase was reworked and released as an independent, self-hosted open-source platform.
+
+The public repository begins with a clean Git history. Earlier commercial development history, private configurations, and internal materials are not included.
+
 ## Architecture
 
 Corebase is a monorepo with a shared Koa API, an Ember web application and a Flutter mobile client. PostgreSQL stores business and booking data, while Redis handles rate limiting. External providers are configured as needed.
