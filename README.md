@@ -4,6 +4,7 @@
   <img src="docs/assets/barbershop/barbershop.gif" alt="Corebase. Big tech for little shops. For free. Animated pixel-art barbershop with customers waiting, getting haircuts, and paying." width="640">
   <p><strong>Open-source booking and business management platform</strong></p>
   <p>
+    <a href="https://corebase.savytskyi.com">Website</a> ·
     <a href="#product-tour">Product tour</a> ·
     <a href="#quick-start">Quick start</a> ·
     <a href="#architecture">Architecture</a> ·
