@@ -1,0 +1,13 @@
+# Language statistics shown on GitHub (github-linguist).
+# These attributes only affect GitHub's display, not builds or checkouts.
+
+# Flutter platform projects: mostly generated scaffolding, not application code.
+mobile/ios/** linguist-vendored
+mobile/android/** linguist-vendored
+
+# Third-party code. GitHub already detects these; listed to keep it explicit.
+frontend/vendor/** linguist-vendored
+frontend/public/assets/js/intl_tel_input_utils.js linguist-vendored
+
+# json_serializable / build_runner output.
+*.g.dart linguist-generated
