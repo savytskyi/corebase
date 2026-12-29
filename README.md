@@ -248,7 +248,7 @@ For vulnerability reports, follow the [private reporting process](SECURITY.md).
 
 ## License
 
-Copyright © 2022–2026 Kyrylo Savytskyi
+Copyright © 2020–2026 Kyrylo Savytskyi
 
 Corebase is licensed under the [GNU Affero General Public License, version 3 only](LICENSE) (AGPL-3.0-only). Bundled third-party material retains the terms listed in the [third-party notices](THIRD_PARTY_NOTICES.md).
 
