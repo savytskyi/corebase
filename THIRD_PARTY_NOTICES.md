@@ -17,8 +17,10 @@
 
 The web build copies the files in `frontend/public/third-party-licenses/` to
 the output directory. Packages resolved by Yarn, Dart, CocoaPods, Swift Package
-Manager, Gradle and Bundler carry their own terms and notices. Include the
-applicable notices when redistributing built apps or container images.
+Manager, Gradle and Bundler carry their own terms and notices. The container
+images include those of their npm packages. For what else applies when you
+redistribute images, see [self-hosting](docs/self-hosting.md#if-you-pass-on-images).
+Include the applicable notices when redistributing built apps.
 
 The frontend toolchain resolves `caniuse-lite` 1.0.30001835, based on the
 Can I Use data by Alexis Deveria and contributors, under

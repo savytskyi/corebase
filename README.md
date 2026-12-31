@@ -242,7 +242,7 @@ Integration tests use disposable PostgreSQL and Redis instances, with external p
 
 ## Contributing
 
-Bug reports, feature requests and contributions are welcome. Include the affected application, version or commit, and reproduction steps when reporting bugs. For code contributions, follow the [development guide](docs/development.md) and include relevant tests.
+Bug reports, feature requests and contributions are welcome. Include the affected application, version or commit, and reproduction steps when reporting bugs. For code contributions, follow the [contribution guide](CONTRIBUTING.md) and include relevant tests. Contributors keep their ownership and additionally license their own work under Apache-2.0, see the [contribution terms](CONTRIBUTION_TERMS.md).
 
 For vulnerability reports, follow the [private reporting process](SECURITY.md).
 
@@ -250,7 +250,9 @@ For vulnerability reports, follow the [private reporting process](SECURITY.md).
 
 Copyright © 2020–2026 Kyrylo Savytskyi
 
-Corebase is licensed under the [GNU Affero General Public License, version 3 only](LICENSE) (AGPL-3.0-only). Bundled third-party material retains the terms listed in the [third-party notices](THIRD_PARTY_NOTICES.md).
+Corebase is licensed under the [GNU Affero General Public License, version 3 only](LICENSE) (AGPL-3.0-only). Bundled third-party material retains the terms listed in the [third-party notices](THIRD_PARTY_NOTICES.md). [NOTICE](NOTICE) covers attribution and trademarks.
+
+Self-hosting and commercial use are permitted under the AGPL. [Commercial use](COMMERCIAL.md) also describes alternative arrangements with MOVA.IO d.o.o.
 
 If you run a modified Corebase over a network, prominently offer its Corresponding Source to users who interact with it, including customers using your booking pages and staff using your dashboard.
 

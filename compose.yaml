@@ -27,7 +27,11 @@ services:
 
   # Runs the database migrations on every start, then the API. Keep one replica.
   backend:
-    build: ./backend
+    build:
+      context: ./backend
+      # The license and notices for the image
+      additional_contexts:
+        legal: .
     restart: unless-stopped
     env_file: .env
     environment:
@@ -52,6 +56,8 @@ services:
   web:
     build:
       context: ./frontend
+      additional_contexts:
+        legal: .
       args:
         API_HOST: ${PUBLIC_URL:?set PUBLIC_URL in .env}
         API_PREFIX: api/v1

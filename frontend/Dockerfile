@@ -19,8 +19,10 @@ ARG ROLLBAR_ACCESS_TOKEN
 ARG ROLLBAR_ENDPOINT
 ARG FIREBASE_CONFIG
 ARG META_PIXEL_ID
-RUN yarn build
+RUN yarn build && node scripts/write-npm-notices.js dist/third-party-licenses/npm-packages.txt
 
 FROM nginx:1.28-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
+# The license and notices of Corebase. Those of the packages are served at /third-party-licenses/.
+COPY --from=legal LICENSE NOTICE THIRD_PARTY_NOTICES.md /usr/share/doc/corebase/

@@ -1,6 +1,6 @@
 # Self-hosting with Docker Compose
 
-Requirements: Docker with Compose v2, about 4 GB of memory to build the web app.
+Requirements: Docker with Compose 2.17 or newer, about 4 GB of memory to build the web app.
 
 ## Install
 
@@ -115,6 +115,24 @@ The container runs as user `node` (uid 1000), which must be able to read it.
 Back up (see [database](database.md)), update the source, then
 `docker compose up -d --build`. Migrations run on start. To roll back past a
 migration, restore the backup.
+
+## If you pass on images
+
+Running Corebase for your own business needs nothing from this section. If you modify it and let others use it over a network, offer them the source of your version, see the [license section](../README.md#license).
+
+Both images contain `LICENSE`, `NOTICE` and `THIRD_PARTY_NOTICES.md` in `/usr/share/doc/corebase/`. The packages of the API keep their license files in `/app/node_modules`. About 25 of them ship none and only name their license in `package.json`, or in the readme for `pause`. Add those texts when you pass on the image. The web image serves the notices of the web app at `/third-party-licenses/`. `npm-packages.txt` there covers every installed npm package, including build tools that are not in the bundle.
+
+To build an image without Compose, name the folder with these files:
+
+    docker build --build-context legal=. ./backend
+
+If you give images to others, for example through a public registry, you also have to provide what the images do not contain:
+
+- **The Corresponding Source of Corebase** for exactly that image, under section 6 of the AGPL: the source with your changes, the lockfiles, both Dockerfiles, `compose.yaml` and the build settings. Publish the commit next to the image and keep it available as long as the license asks.
+- **The source and license texts of the base images.** The API uses `node:24-bookworm-slim` (Debian), and the web app uses `nginx:1.28-alpine` (Alpine). Both contain GPL and LGPL programs. Debian keeps its notices in `/usr/share/doc`. Alpine mostly leaves license texts out. Record the image digests, and get the matching source packages from the distributions.
+- **PostgreSQL and Redis** if you ship them too. Compose downloads their official images unchanged. They have their own terms.
+
+The project publishes no images itself.
 
 ## Security notes
 
